@@ -5,4 +5,4 @@
 - Jacob Giasson
 - Justin Bourdon
 - Justin Lachapelle-Lévesque
-- Amélie Hénault
+- 

@@ -1,0 +1,80 @@
+{{ define "title" }}Crèmeries{{ end }}
+
+{{ define "scripts" }}
+<script type="module" src="/static/js/search.js"></script>
+{{ end }}
+
+{{ define "main" }}
+<h1>Crèmeries</h1>
+
+<form method="get" action="/" role="search">
+	<div>
+		<label for="search">Rechercher</label>
+		<input
+			type="search"
+			id="search"
+			name="search"
+			value="{{ .Form.Search }}"
+			placeholder="Rechercher une crèmerie"
+			autocomplete="off"
+		>
+	</div>
+
+	<div>
+		<label for="city">Ville</label>
+		<select id="city" name="city_id">
+			<option value="">Toutes les villes</option>
+			{{ range .Cities }}
+				<option
+					value="{{ .ID }}"
+					{{ if eq $.Form.CityID .ID }}selected{{ end }}
+				>
+					{{ .Name }}
+				</option>
+			{{ end }}
+		</select>
+	</div>
+
+	<fieldset>
+		<legend>Catégories</legend>
+		{{ range .Categories }}
+			<div>
+				<input
+					type="checkbox"
+					id="category-{{ .ID }}"
+					name="categories"
+					value="{{ .ID }}"
+					{{ if $.Form.HasCategory .ID }}checked{{ end }}
+				>
+				<label for="category-{{ .ID }}">{{ .Name }}</label>
+			</div>
+		{{ end }}
+	</fieldset>
+
+	<div>
+		<label for="sort">Trier par</label>
+		<select id="sort" name="sort">
+			<option value="name" {{ if eq .Form.Sort "name" }}selected{{ end }}>
+				Nom (A à Z)
+			</option>
+			<option
+				value="rating"
+				{{ if eq .Form.Sort "rating" }}selected{{ end }}
+			>
+				Note (plus élevée d'abord)
+			</option>
+			<option
+				value="newest"
+				{{ if eq .Form.Sort "newest" }}selected{{ end }}
+			>
+				Date d'ajout (plus récente d'abord)
+			</option>
+		</select>
+	</div>
+
+	<button type="submit">Appliquer</button>
+	<a href="/">Effacer</a>
+</form>
+
+{{ template "shop-list" . }}
+{{ end }}

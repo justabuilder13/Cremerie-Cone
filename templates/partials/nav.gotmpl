@@ -1,0 +1,21 @@
+{{ define "nav" }}
+<nav>
+	<a href="/">Cone</a>
+	<ul>
+		{{ if .IsAuthenticated }}
+			<li><a href="/shops/favorites">Mes favoris</a></li>
+			<li><a href="/shops/create">Ajouter une crèmerie</a></li>
+			<li><a href="/shops/owned">Mes crèmeries</a></li>
+			<li><a href="/user">Compte</a></li>
+			<li>
+				<form method="post" action="/logout">
+					<button type="submit">Se déconnecter</button>
+				</form>
+			</li>
+		{{ else }}
+			<li><a href="/login">Se connecter</a></li>
+			<li><a href="/register">Créer un compte</a></li>
+		{{ end }}
+	</ul>
+</nav>
+{{ end }}

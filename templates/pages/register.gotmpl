@@ -1,0 +1,71 @@
+{{ define "title" }}Créer un compte{{ end }}
+
+{{ define "scripts" }}
+<script type="module" src="/static/js/password.js"></script>
+{{ end }}
+
+{{ define "main" }}
+<h1>Créer un compte</h1>
+
+<form method="post" action="/register">
+
+	{{ with .Form }}
+		{{ with .NonFieldErrors }}
+			<ul>
+				{{ range . }}<li>{{ . }}</li>{{ end }}
+			</ul>
+		{{ end }}
+
+		<div>
+			<label for="email">Courriel</label>
+			<input
+				type="email"
+				id="email"
+				name="email"
+				value="{{ .Email }}"
+				autocomplete="email"
+				required
+			>
+			{{ with index .FieldErrors "email" }}
+				<p>{{ . }}</p>
+			{{ end }}
+		</div>
+
+		<div>
+			<label for="name">Nom</label>
+			<input
+				type="text"
+				id="name"
+				name="name"
+				value="{{ .Name }}"
+				autocomplete="name"
+				required
+			>
+			{{ with index .FieldErrors "name" }}
+				<p>{{ . }}</p>
+			{{ end }}
+		</div>
+
+		<div>
+			<label for="password">
+				Mot de passe
+				<span>
+					(au moins 8 caractères, une lettre majuscule et un chiffre)
+				</span>
+			</label>
+			<input
+				type="password"
+				id="password"
+				name="password"
+				autocomplete="new-password"
+				required
+			>
+			{{ with index .FieldErrors "password" }}
+				<p>{{ . }}</p>
+			{{ end }}
+		</div>
+	{{ end }}
+
+	<button type="submit">Créer le compte</button>
+</form>
+{{ end }}

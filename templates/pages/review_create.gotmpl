@@ -1,0 +1,42 @@
+{{ define "title" }}Écrire un avis sur {{ .Shop.Name }}{{ end }}
+
+{{ define "main" }}
+<h1>Écrire un avis sur {{ .Shop.Name }}</h1>
+
+<form method="post" action="/shops/{{ .Shop.ID }}/reviews">
+
+    {{ with .Form }}
+        {{ with .NonFieldErrors }}
+            <ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+        {{ end }}
+
+        <div>
+            <label for="rating">Note</label>
+            <select id="rating" name="rating" required>
+                <option value="">Choisir une note</option>
+                <option value="1" {{ if eq .Rating 1 }}selected{{ end }}>1/5</option>
+                <option value="2" {{ if eq .Rating 2 }}selected{{ end }}>2/5</option>
+                <option value="3" {{ if eq .Rating 3 }}selected{{ end }}>3/5</option>
+                <option value="4" {{ if eq .Rating 4 }}selected{{ end }}>4/5</option>
+                <option value="5" {{ if eq .Rating 5 }}selected{{ end }}>5/5</option>
+            </select>
+            {{ with index .FieldErrors "rating" }}<p>{{ . }}</p>{{ end }}
+        </div>
+
+        <div>
+            <label for="text">Avis</label>
+            <textarea
+                id="text"
+                name="text"
+                rows="8"
+                required
+            >
+                {{- .Text -}}
+            </textarea>
+            {{ with index .FieldErrors "text" }}<p>{{ . }}</p>{{ end }}
+        </div>
+    {{ end }}
+
+    <button type="submit">Publier l'avis</button>
+</form>
+{{ end }}

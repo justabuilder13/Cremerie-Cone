@@ -1,0 +1,15 @@
+{{ define "title" }}Détails du compte{{ end }}
+
+{{ define "main" }}
+<h1>Détails du compte</h1>
+
+<dl>
+    <dt>Courriel</dt>
+    <dd>{{ .User.Email }}</dd>
+
+    <dt>Nom</dt>
+    <dd>{{ .User.Name }}</dd>
+</dl>
+
+<a href="/user/edit">Modifier le compte</a>
+{{ end }}

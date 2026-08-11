@@ -1,0 +1,83 @@
+{{ define "title" }}{{ .Shop.Name }}{{ end }}
+
+{{ define "main" }}
+<article>
+    <header>
+        <h1>{{ .Shop.Name }}</h1>
+        {{ if .CanEdit }}
+        <a href="/shops/{{ .Shop.ID }}/edit">Modifier la crèmerie</a>
+        {{ end }}
+        {{ if .IsAuthenticated }}
+        <form method="post" action="/shops/{{ .Shop.ID }}/favorites{{ if .IsFavorite }}/delete{{ end }}">
+            <button type="submit">
+                {{ if .IsFavorite }}Retirer des favoris{{ else }}Ajouter aux favoris{{ end }}
+            </button>
+        </form>
+        {{ end }}
+    </header>
+
+    <section>
+        <h2>Adresse</h2>
+        {{ template "shop-address" .Shop.Address }}
+    </section>
+
+    {{ with .Shop.Images }}
+    <section>
+        <h2>Photos</h2>
+        <ul>
+            {{ range . }}
+            <li>
+                <figure>
+                    <img src="{{ .URL }}" alt="{{ .Caption }}" loading="lazy">
+                    <figcaption>{{ .Caption }}</figcaption>
+                </figure>
+            </li>
+            {{ end }}
+        </ul>
+    </section>
+    {{ end }}
+
+    {{ with .Shop.Description }}
+    <section>
+        <h2>Description</h2>
+        <p>{{ . }}</p>
+    </section>
+    {{ end }}
+
+    {{ with .Shop.Categories }}
+    <section>
+        <h2>Catégories</h2>
+        <ul>{{ range . }}<li>{{ .Name }}</li>{{ end }}</ul>
+    </section>
+    {{ end }}
+</article>
+
+<section>
+    <h2>Avis</h2>
+    {{ with .Reviews }}
+    <p>Note moyenne : {{ printf "%.1f" $.Shop.AverageRating }}/5</p>
+    <ol>
+        {{ range . }}
+        <li>
+            <article>
+                <header>
+                    <p>{{ .Author }}</p>
+                    <p>{{ .Rating }}/5</p>
+                    <time datetime="{{ .Created.Format "2006-01-02" }}">
+                        {{ humanDate .Created }}
+                    </time>
+                </header>
+                <p>{{ .Text }}</p>
+            </article>
+        </li>
+        {{ end }}
+    </ol>
+    {{ else }}
+    <p>Aucun avis pour le moment.</p>
+    {{ end }}
+
+    {{ if .CanReview }}
+    <a href="/shops/{{ .Shop.ID }}/reviews/create">Écrire un avis</a>
+    {{ end }}
+</section>
+{{ end }}

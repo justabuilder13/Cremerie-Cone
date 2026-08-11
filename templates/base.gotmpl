@@ -1,0 +1,26 @@
+{{ define "base" }}
+<!DOCTYPE html>
+<html lang="fr-CA">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>{{ template "title" . }} - Cone</title>
+        <script type="module" src="/static/js/nav.js"></script>
+		{{ block "scripts" . }}{{ end }}
+	</head>
+	<body>
+		<header>
+			{{ template "nav" . }}
+		</header>
+
+		<main>
+			{{ template "messages" . }}
+			{{ template "main" . }}
+		</main>
+
+		<footer>
+			<p>&copy; Cone</p>
+		</footer>
+	</body>
+</html>
+{{ end }}

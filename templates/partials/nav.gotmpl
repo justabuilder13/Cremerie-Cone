@@ -1,21 +1,30 @@
 {{ define "nav" }}
 <nav>
-	<a href="/">Cone</a>
-	<ul>
-		{{ if .IsAuthenticated }}
-			<li><a href="/shops/favorites">Mes favoris</a></li>
-			<li><a href="/shops/create">Ajouter une crèmerie</a></li>
-			<li><a href="/shops/owned">Mes crèmeries</a></li>
-			<li><a href="/user">Compte</a></li>
-			<li>
-				<form method="post" action="/logout">
-					<button type="submit">Se déconnecter</button>
-				</form>
-			</li>
-		{{ else }}
-			<li><a href="/login">Se connecter</a></li>
-			<li><a href="/register">Créer un compte</a></li>
-		{{ end }}
-	</ul>
+    <a href="/">
+        <img src="/static/img/Crèmerie-Fraise-logo.svg" alt="Logo officiel Cône Fraise" width="150">
+    </a>
+
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <ul id="nav-menu">
+        {{ if .IsAuthenticated }}
+            <li><a href="/shops/favorites">Mes favoris</a></li>
+            <li><a href="/shops/create">Ajouter une crèmerie</a></li>
+            <li><a href="/shops/owned">Mes crèmeries</a></li>
+            <li><a href="/user">Compte</a></li>
+            <li>
+                <form method="post" action="/logout">
+                    <button type="submit">Se déconnecter</button>
+                </form>
+            </li>
+        {{ else }}
+            <li><a href="/login">Se connecter</a></li>
+            <li><a href="/register">Créer un compte</a></li>
+        {{ end }}
+    </ul>
 </nav>
 {{ end }}

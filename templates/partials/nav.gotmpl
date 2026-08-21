@@ -1,21 +1,22 @@
 {{ define "nav" }}
 <nav>
-    <a href="/">
-        <img src="/static/img/Crèmerie-Fraise-logo.svg" alt="Logo officiel Cône Fraise" width="150">
+    <a href="/" class="logo">
+        <img src="/static/img/Cone-Logo-White.svg" alt="Logo officiel Cône Fraise" width="150">
     </a>
 
-    <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label for="nav-toggle" class="nav-toggle-label" aria-label="Menu">
         <span></span>
         <span></span>
         <span></span>
-    </button>
+    </label>
 
     <ul id="nav-menu">
         {{ if .IsAuthenticated }}
             <li><a href="/shops/favorites">Mes favoris</a></li>
-            <li><a href="/shops/create">Ajouter une crèmerie</a></li>
             <li><a href="/shops/owned">Mes crèmeries</a></li>
             <li><a href="/user">Compte</a></li>
+            <li><a href="/shops/create" class="nav-cta">Ajouter une crèmerie</a></li>
             <li>
                 <form method="post" action="/logout">
                     <button type="submit">Se déconnecter</button>
@@ -23,7 +24,7 @@
             </li>
         {{ else }}
             <li><a href="/login">Se connecter</a></li>
-            <li><a href="/register">Créer un compte</a></li>
+            <li><a href="/register" class="nav-cta">Créer un compte</a></li>
         {{ end }}
     </ul>
 </nav>

@@ -17,8 +17,8 @@ Ce document présente la répartition des tâches pour les volets UX/UI et progr
 | Membre | Contribution |
 | --- | --- |
 | **Justin Lachapelle-Lévesque** | Réalisation et direction de la charte graphique : sélection des typographies et des tailles de police, création de la palette de couleurs avec les codes HEX, RVB et CMJN, ainsi que conception des composants du système de boutons. Il a également créé le persona représentant la clientèle cible et celui représentant le propriétaire de l’entreprise. Il a finalement contribué à la structure et à la construction du style CSS. |
-| **Jacob Giasson** | Création des combinaisons de couleurs et de contrastes respectant les normes d’accessibilité de niveau AA des WCAG pour les thèmes clair et sombre. Il a aussi contribué à la structure et à la construction du style CSS de Cône Fraise ainsi qu’à la conception d’une grille de mise en page adaptée aux différents formats d’écran. |
-| **Dmytro Makarenko** | Réalisation de la grille de mise en page 4 × 4 utilisée pour l’affichage des crèmeries ainsi que conception des modules regroupant les petits éléments de l’interface. |
+| **Jacob Giasson** | Création des combinaisons de couleurs et de contrastes respectant les normes d’accessibilité de niveau AA des WCAG pour les thèmes clair et sombre ainsi que la conception d’une grille de mise en page adaptée aux différents formats d’écran. |
+| **Dmytro Makarenko** | Réalisation des petits éléments de l’interface du site web. |
 
 > **NOTE :** Justin Bourdon ne fait pas partie de l’équipe UX/UI et n’a participé à aucune tâche liée à la conception visuelle, à la charte graphique, aux personas ou au design de l’interface. Sa contribution au projet se limite au volet programmation présenté ci-dessous.
 

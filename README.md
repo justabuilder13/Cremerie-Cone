@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Cône (équipe Fraise)
 
 ## Membres
@@ -23,3 +24,33 @@
 - Affichage des mots de passe — `password.js` *(bientôt disponible)*
 
 > Ce document sera mis à jour selon l’avancement du projet.
+=======
+# Cone
+
+Pour démarrer le serveur :
+
+```sh
+docker compose up
+```
+
+Pour peupler la base de données :
+
+```sh
+docker compose run --rm seed
+```
+
+Les comptes de démonstration utilisent tous le mot de passe `demo1234` :
+
+| Nom              | Courriel              |
+| ---------------- | --------------------- |
+| Camille Tremblay | `camille@example.com` |
+| Alex Nguyen      | `alex@example.com`    |
+| Sofia Benali     | `sofia@example.com`   |
+| Thomas Roy       | `thomas@example.com`  |
+
+Pour réinitialiser la base de données :
+
+```sh
+docker compose run --rm reset
+```
+>>>>>>> feature/code-base

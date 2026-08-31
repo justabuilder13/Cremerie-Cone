@@ -1,0 +1,43 @@
+x-app: &app
+  build: .
+  working_dir: /app
+  volumes:
+    - .:/app
+    - go-mod-cache:/go/pkg/mod
+    - go-build-cache:/root/.cache/go-build
+
+services:
+  server:
+    <<: *app
+    command: go run ./cmd/server
+    init: true
+    ports:
+      - "3000:3000"
+
+  seed:
+    <<: *app
+    profiles:
+      - tasks
+    command:
+      - sh
+      - -ec
+      - |
+        rm -f db.sqlite db.sqlite-shm db.sqlite-wal
+        sqlite3 db.sqlite < internal/database/cities.sql
+        sqlite3 db.sqlite < internal/database/schema.sql
+        sqlite3 db.sqlite < scripts/seed.sql
+
+  reset:
+    <<: *app
+    profiles:
+      - tasks
+    command:
+      - rm
+      - -f
+      - db.sqlite
+      - db.sqlite-shm
+      - db.sqlite-wal
+
+volumes:
+  go-mod-cache:
+  go-build-cache:

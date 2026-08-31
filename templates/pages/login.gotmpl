@@ -1,0 +1,45 @@
+{{ define "title" }}Se connecter{{ end }}
+
+{{ define "scripts" }}
+<script type="module" src="/static/js/password.js"></script>
+{{ end }}
+
+{{ define "main" }}
+<h1>Se connecter</h1>
+
+<form method="post" action="/login">
+
+    {{ with .Form }}
+        {{ with .NonFieldErrors }}
+            <ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+        {{ end }}
+
+        <div>
+            <label for="email">Courriel</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                value="{{ .Email }}"
+                autocomplete="email"
+                required
+            >
+            {{ with index .FieldErrors "email" }}<p>{{ . }}</p>{{ end }}
+        </div>
+
+        <div>
+            <label for="password">Mot de passe</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                autocomplete="current-password"
+                required
+            >
+            {{ with index .FieldErrors "password" }}<p>{{ . }}</p>{{ end }}
+        </div>
+    {{ end }}
+
+    <button type="submit">Se connecter</button>
+</form>
+{{ end }}

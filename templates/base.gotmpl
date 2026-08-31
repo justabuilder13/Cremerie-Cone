@@ -1,0 +1,27 @@
+{{ define "base" }}
+<!DOCTYPE html>
+<html lang="fr-CA">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>{{ template "title" . }} - Cône Fraise</title>
+		<script type="module" src="/static/js/nav.js"></script>
+		<link rel="stylesheet" href="/static/css/style.css">
+		{{ block "scripts" . }}{{ end }}
+	</head>
+	<body>
+		<header>
+			{{ template "nav" . }}
+		</header>
+
+		<main>
+			{{ template "messages" . }}
+			{{ template "main" . }}
+		</main>
+
+		<footer>
+			<p>&copy; Cône Fraise</p>
+		</footer>
+	</body>
+</html>
+{{ end }}

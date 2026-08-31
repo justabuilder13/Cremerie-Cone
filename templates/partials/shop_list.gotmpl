@@ -1,0 +1,37 @@
+{{ define "shop-list" }}
+{{ if .Shops }}
+	<p>{{ len .Shops }} crèmerie(s)</p>
+	<ol>
+		{{ range .Shops }}
+			<li>
+				<article>
+					{{ $shop := . }}
+					{{ with .Images }}
+						{{ with index . 0 }}
+							<figure>
+								<a href="/shops/{{ $shop.ID }}">
+									<img src="{{ .URL }}" alt="{{ .Caption }}" loading="lazy">
+								</a>
+								<figcaption>{{ .Caption }}</figcaption>
+							</figure>
+						{{ end }}
+					{{ end }}
+					<h2><a href="/shops/{{ .ID }}">{{ .Name }}</a></h2>
+					{{ template "shop-address" .Address }}
+					{{ if .AverageRating }}
+						<p>Note moyenne : {{ printf "%.1f" .AverageRating }}/5</p>
+					{{ end }}
+					{{ with .Description }}<p>{{ . }}</p>{{ end }}
+					{{ with .Categories }}
+						<ul>
+							{{ range . }}<li>{{ .Name }}</li>{{ end }}
+						</ul>
+					{{ end }}
+				</article>
+			</li>
+		{{ end }}
+	</ol>
+{{ else }}
+	<p>Aucune crèmerie trouvée.</p>
+{{ end }}
+{{ end }}

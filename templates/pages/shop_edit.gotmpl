@@ -1,0 +1,77 @@
+{{ define "title" }}Modifier {{ .Shop.Name }}{{ end }}
+
+{{ define "scripts" }}
+<script type="module" src="/static/js/images.js"></script>
+{{ end }}
+
+{{ define "main" }}
+<h1>Modifier {{ .Shop.Name }}</h1>
+
+<form method="post" action="/shops/{{ .Shop.ID }}/edit">
+	{{ $form := .Form }}
+	{{ with $form }}
+		{{ with .NonFieldErrors }}
+			<ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+		{{ end }}
+
+		<div>
+			<label for="name">Nom</label>
+			<input
+				type="text"
+				id="name"
+				name="name"
+				value="{{ .Name }}"
+				required
+			>
+			{{ with index .FieldErrors "name" }}<p>{{ . }}</p>{{ end }}
+		</div>
+
+		<div>
+			<label for="description">Description</label>
+			<textarea
+				id="description"
+				name="description"
+				rows="8"
+			>
+				{{- .Description -}}
+			</textarea>
+			{{ with index .FieldErrors "description" }}
+				<p>{{ . }}</p>
+			{{ end }}
+		</div>
+
+		{{ template "shop-address-fields" $ }}
+
+		{{ template "shop-image-fields" . }}
+	{{ end }}
+
+	{{ with .Categories }}
+		<fieldset>
+			<legend>Catégories (au moins une)</legend>
+			{{ range . }}
+				<div>
+					<input
+						type="checkbox"
+						id="category-{{ .ID }}"
+						name="categories"
+						value="{{ .ID }}"
+						{{ if $form.HasCategory .ID }}checked{{ end }}
+					>
+					<label for="category-{{ .ID }}">{{ .Name }}</label>
+				</div>
+			{{ end }}
+		</fieldset>
+	{{ end }}
+	{{ with index $form.FieldErrors "categories" }}<p>{{ . }}</p>{{ end }}
+
+	<button type="submit">Enregistrer les modifications</button>
+</form>
+
+<section>
+	<h2>Supprimer la crèmerie</h2>
+	<p>Cette action supprimera définitivement la crèmerie.</p>
+	<form method="post" action="/shops/{{ .Shop.ID }}/delete">
+		<button type="submit">Supprimer la crèmerie</button>
+	</form>
+</section>
+{{ end }}

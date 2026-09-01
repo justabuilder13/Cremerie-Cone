@@ -17,14 +17,40 @@ addButton.textContent = "Ajouter une image";
 
 fieldset.append(addButton);
 
+// console.log("images.js fonctionne"); test personnel pas besoin
+
+// etape 3 ici, ajouter - supprimer une image
+const removeButton = document.createElement("button");
+removeButton.type = "button";
+removeButton.textContent = "Supprimer une image";
+removeButton.hidden = true;
+
+fieldset.append(removeButton);
+
+//etape 4 apparaitre - supprimer lors ajout
 addButton.addEventListener("click", () => {
   if (numberOfImages < 3) {
     imageFields[numberOfImages].hidden = false;
     numberOfImages++;
+    removeButton.hidden = false;
   }
 
   if (numberOfImages === 3) {
     addButton.hidden = true;
   }
 });
-// console.log("images.js fonctionne"); test personnel pas besoin
+
+removeButton.hidden = false;
+
+//etape 5 devoir programmer suppression
+removeButton.addEventListener("click", () => {
+  if (numberOfImages > 1) {
+    numberOfImages--;
+    imageFields[numberOfImages].hidden = true;
+    addButton.hidden = false;
+  }
+
+  if (numberOfImages === 1) {
+    removeButton.hidden = true;
+  }
+});

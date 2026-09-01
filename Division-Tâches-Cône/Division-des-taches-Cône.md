@@ -16,9 +16,9 @@ Ce document présente la répartition des tâches pour les volets UX/UI et progr
 
 | Membre | Contribution |
 | --- | --- |
-| **Justin Lachapelle-Lévesque** | Réalisation et direction de la charte graphique : sélection des typographies et des tailles de police, création de la palette de couleurs avec les codes HEX, RVB et CMJN, ainsi que conception des composants du système de boutons. Il a également créé le persona représentant la clientèle cible et celui représentant le propriétaire de l’entreprise. Il a finalement contribué à la structure et à la construction du style CSS. |
-| **Jacob Giasson** | Création des combinaisons de couleurs et de contrastes respectant les normes d’accessibilité de niveau AA des WCAG pour les thèmes clair et sombre ainsi que la conception d’une grille de mise en page adaptée aux différents formats d’écran. |
-| **Dmytro Makarenko** | Réalisation des petits éléments de l’interface du site web. |
+| **Justin Lachapelle-Lévesque** | Réalisation et direction de la charte graphique : sélection des typographies et des tailles de police, création de la palette de couleurs avec les codes HEX, RVB et CMJN, ainsi que conception des composants du système de boutons. Il a également créé le persona représentant la clientèle cible et celui représentant le propriétaire de l’entreprise. Il a finalement contribué à la structure et à la construction du style CSS. Conception et intégration de la page 'cities.js' |
+| **Jacob Giasson** | Création des combinaisons de couleurs et de contrastes respectant les normes d’accessibilité de niveau AA des WCAG pour les thèmes clair et sombre ainsi que la conception d’une grille de mise en page adaptée aux différents formats d’écran. Conception et intégration de la page 'reviews.js' |
+| **Dmytro Makarenko** | Réalisation des petits éléments de l’interface du site web. Conception et intégration de la page 'favorite.js' |
 
 > **NOTE :** Justin Bourdon ne fait pas partie de l’équipe UX/UI et n’a participé à aucune tâche liée à la conception visuelle, à la charte graphique, aux personas ou au design de l’interface. Sa contribution au projet se limite au volet programmation présenté ci-dessous.
 

@@ -20,7 +20,8 @@
 - [Thèmes clair et sombre — `nav.js`](https://teaching.maximepigeon.com/32f-ma/cone-fraise/src/branch/feature/nav.js)
 - [Historique de recherche — `search.js`](https://teaching.maximepigeon.com/32f-ma/cone-fraise/src/branch/feature/search.js)
 - Gestion des images — `images.js` *(bientôt disponible)*
-- Affichage des mots de passe — `password.js` *(bientôt disponible)*
+- [Affichage des mots de passe — `password.js`](https://teaching.maximepigeon.com/32f-ma/cone-fraise/src/branch/feature/password.js)
+- [Pages Supplémentaires — `cities.js`, `favorite.js`, `reviews.js` ](https://teaching.maximepigeon.com/32f-ma/cone-fraise/src/branch/prof/etape-2)
 
 > Ce document sera mis à jour selon l’avancement du projet.
 =======

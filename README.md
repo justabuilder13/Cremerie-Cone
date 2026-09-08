@@ -19,7 +19,7 @@
 - [CSS global du site Web](https://teaching.maximepigeon.com/32f-ma/cone-fraise/src/branch/prof/ajouter-css)
 - [Thèmes clair et sombre — `nav.js`](https://teaching.maximepigeon.com/32f-ma/cone-fraise/src/branch/feature/nav.js)
 - [Historique de recherche — `search.js`](https://teaching.maximepigeon.com/32f-ma/cone-fraise/src/branch/feature/search.js)
-- Gestion des images — `images.js` *(bientôt disponible)*
+- [Gestion des images — `images.js`](https://teaching.maximepigeon.com/32f-ma/cone-fraise/src/branch/feature/images.js)
 - [Affichage des mots de passe — `password.js`](https://teaching.maximepigeon.com/32f-ma/cone-fraise/src/branch/feature/password.js)
 - [Pages Supplémentaires — `cities.js`, `favorite.js`, `reviews.js` ](https://teaching.maximepigeon.com/32f-ma/cone-fraise/src/branch/prof/etape-2)
 

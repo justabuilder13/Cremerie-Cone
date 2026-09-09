@@ -1,0 +1,193 @@
+/* Détail d'une crèmerie (ex:/shops/ID) */
+
+main > article > header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+}
+
+main > article > header h1 {
+    margin-bottom: 0;
+    margin-right: auto;
+}
+
+main > article > header a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 0.0625rem solid var(--color-border);
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+        color var(--transition-fast),
+        background-color var(--transition-fast),
+        border-color var(--transition-fast),
+        transform var(--transition-fast);
+}
+
+main > article > header a:hover {
+    color: var(--white);
+    background-color: var(--black-strawberry);
+    border-color: var(--black-strawberry);
+    transform: translateY(-0.125rem);
+}
+
+main > article > header form {
+    margin: 0;
+}
+
+main > article > header form button {
+    width: auto;
+    height: auto;
+    min-height: 2.75rem;
+}
+
+/* Sections de contenu */
+
+main > article > section {
+    margin-bottom: var(--space-lg);
+}
+
+main > article > section > h2 {
+    margin-bottom: var(--space-sm);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+main > article > section address {
+    font-size: 1rem;
+    font-style: normal;
+    line-height: 1.5;
+}
+
+/* Galerie photos */
+main > article > section > ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: var(--grid-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+main > article > section > ul figure {
+    margin: 0;
+    overflow: hidden;
+    background-color: var(--color-surface);
+    border-radius: var(--radius-sm);
+}
+
+main > article > section > ul figure img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 300ms ease;
+}
+
+main > article > section > ul figure:hover img {
+    transform: scale(1.025);
+}
+
+main > article > section > ul figcaption {
+    padding: var(--space-2xs) var(--space-xs);
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+
+/* Catégories en pilules (liste sans figure) */
+main > article > section > ul:not(:has(figure)) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    grid-template-columns: none;
+}
+
+main > article > section > ul:not(:has(figure)) li {
+    padding: 0.4375rem 0.75rem;
+    border: 0.0625rem solid currentColor;
+    border-radius: var(--radius-pill);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* Avis */
+
+main > section {
+    margin-top: var(--space-xl);
+}
+
+main > section > h2 {
+    margin-bottom: var(--space-sm);
+}
+
+main > section > ol {
+    display: grid;
+    gap: var(--grid-gap);
+    margin: var(--space-sm) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+main > section > ol article {
+    padding: var(--space-sm);
+    background-color: var(--color-surface);
+    border: 0.0625rem solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+main > section > ol article > header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2xs) var(--space-sm);
+    margin-bottom: var(--space-2xs);
+}
+
+main > section > ol article > header p:first-child {
+    font-weight: 700;
+}
+
+main > section > ol article > header time {
+    margin-left: auto;
+    font-size: 0.875rem;
+    opacity: 0.75;
+}
+
+main > section > ol article > p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+main > section > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    margin-top: var(--space-sm);
+    padding: 0.75rem 1.5rem;
+    color: var(--white);
+    background-color: var(--black-strawberry);
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+        background-color var(--transition-fast),
+        transform var(--transition-fast);
+}
+
+main > section > a:hover {
+    background-color: #4a2028;
+    transform: translateY(-0.125rem);
+}
+
+@media (max-width: 38.75rem) {
+    main > article > header h1 {
+        margin-right: 0;
+        flex-basis: 100%;
+    }
+}

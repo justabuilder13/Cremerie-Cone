@@ -1,0 +1,28 @@
+/* ===== Favoris ===== */
+
+.favorite-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    color: var(--black-strawberry);
+    background-color: var(--white);
+    border: 0.0625rem solid var(--color-border);
+    border-radius: 50%;
+    cursor: pointer;
+    transition:
+        color var(--transition-fast),
+        background-color var(--transition-fast),
+        transform var(--transition-fast);
+}
+
+.favorite-action:hover {
+    transform: translateY(-0.125rem);
+}
+
+.favorite-action[aria-pressed="true"] {
+    color: var(--white);
+    background-color: var(--lobster-pink);
+}

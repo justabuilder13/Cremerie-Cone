@@ -1,0 +1,128 @@
+main > ol {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+    row-gap: clamp(var(--space-lg), 7vw, var(--space-2xl));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+main > ol > li {
+    container-type: inline-size;
+    min-width: 0;
+}
+
+main > ol article {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+main > ol figure {
+    margin: 0;
+    overflow: hidden;
+    background-color: var(--color-surface);
+    border-radius: var(--radius-sm);
+}
+
+main > ol figure img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    transition: transform 300ms ease;
+}
+
+main > ol article:hover figure img {
+    transform: scale(1.025);
+}
+
+main > ol figcaption {
+    position: absolute;
+    width: 0.0625rem;
+    height: 0.0625rem;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+main > ol h2 {
+    margin: var(--space-sm) 0 var(--space-xs);
+    overflow-wrap: anywhere;
+    font-size: clamp(1.25rem, 8cqw, 1.75rem);
+    font-weight: 300;
+    line-height: 1.1;
+}
+
+main > ol h2 a {
+    text-decoration-thickness: 0.0625rem;
+    text-decoration-color: transparent;
+    transition: text-decoration-color var(--transition-fast);
+}
+
+main > ol h2 a:hover {
+    text-decoration-color: currentColor;
+}
+
+main > ol address {
+    margin: 0;
+    font-size: 0.875rem;
+    font-style: normal;
+    line-height: 1.5;
+}
+
+main > ol article > p {
+    margin: var(--space-xs) 0 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+main > ol article > p:first-of-type {
+    font-weight: 700;
+}
+
+main > ol article > p:not(:first-of-type) {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+main > ol article > ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    margin: auto 0 0;
+    padding: var(--space-sm) 0 0;
+    list-style: none;
+}
+
+main > ol article > ul li {
+    padding: 0.4375rem 0.75rem;
+    border: 0.0625rem solid currentColor;
+    border-radius: var(--radius-pill);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+@media (max-width: 73.75rem) {
+    main > ol {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 38.75rem) {
+    main > ol {
+        grid-template-columns: 1fr;
+        row-gap: var(--space-xl);
+    }
+
+    main > ol h2 {
+        margin-top: var(--space-xs);
+        font-size: clamp(1.5rem, 8cqw, 2rem);
+    }
+}

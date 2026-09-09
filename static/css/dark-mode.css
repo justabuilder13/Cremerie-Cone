@@ -1,0 +1,68 @@
+/* Transitions de thème */
+
+body,
+header,
+main > form,
+fieldset,
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+    transition:
+        color var(--transition-theme),
+        background-color var(--transition-theme),
+        border-color var(--transition-theme);
+}
+
+/* Bouton qui change le texte "Clair" à "Sombre" */
+
+.dark-mode-toggle {
+    display: inline-flex;
+    width: 3rem;
+    height: 3rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem;
+    color: var(--white);
+    background-color: var(--black-strawberry);
+    border: 0.125rem solid transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    appearance: none;
+    transition:
+        color var(--transition-theme),
+        background-color var(--transition-theme),
+        border-color var(--transition-theme),
+        transform 180ms ease;
+}
+
+.dark-mode-toggle svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.dark-mode-toggle[hidden] {
+    display: none;
+}
+
+body.darkmode .dark-mode-toggle {
+    color: #fff6ef;
+    background-color: transparent;
+    border-color: currentColor;
+}
+
+.dark-mode-toggle:hover {
+    color: var(--black-strawberry);
+    background-color: var(--white);
+    border-color: var(--white);
+    transform: translateY(-0.125rem);
+}
+
+.dark-mode-toggle:active {
+    transform: translateY(0);
+}
+
+.dark-mode-toggle:focus-visible {
+    outline: 0.1875rem solid var(--white);
+    outline-offset: 0.25rem;
+}

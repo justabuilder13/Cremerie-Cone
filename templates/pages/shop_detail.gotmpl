@@ -1,83 +1,159 @@
 {{ define "title" }}{{ .Shop.Name }}{{ end }}
 
 {{ define "main" }}
-<article>
-    <header>
-        <h1>{{ .Shop.Name }}</h1>
+<div class="shop-page">
+    <div class="shop-toolbar">
+        <a class="shop-back" href="/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h13" /></svg>
+            Toutes les crèmeries
+        </a>
         {{ if .CanEdit }}
-        <a href="/shops/{{ .Shop.ID }}/edit">Modifier la crèmerie</a>
+        <a class="shop-edit" href="/shops/{{ .Shop.ID }}/edit">Modifier la crèmerie <span aria-hidden="true">↗</span></a>
         {{ end }}
-        {{ if .IsAuthenticated }}
-        <form method="post" action="/shops/{{ .Shop.ID }}/favorites{{ if .IsFavorite }}/delete{{ end }}">
-            <button type="submit">
-                {{ if .IsFavorite }}Retirer des favoris{{ else }}Ajouter aux favoris{{ end }}
-            </button>
-        </form>
-        {{ end }}
-    </header>
+    </div>
 
-    <section>
-        <h2>Adresse</h2>
-        {{ template "shop-address" .Shop.Address }}
-    </section>
-
-    {{ with .Shop.Images }}
-    <section>
-        <h2>Photos</h2>
-        <ul>
-            {{ range . }}
-            <li>
-                <figure>
-                    <img src="{{ .URL }}" alt="{{ .Caption }}" loading="lazy">
-                    <figcaption>{{ .Caption }}</figcaption>
-                </figure>
-            </li>
+    <article class="shop-detail" aria-labelledby="shop-title">
+        <header class="shop-heading">
+            <div>
+                <p class="shop-eyebrow">Les adresses Cône <span aria-hidden="true">/</span> {{ .Shop.Address.City.Name }}</p>
+                <h1 id="shop-title">{{ .Shop.Name }}</h1>
+            </div>
+            {{ if .Reviews }}
+            <a class="shop-rating" href="#avis" aria-label="Note moyenne : {{ printf "%.1f" .Shop.AverageRating }} sur 5. Lire les {{ len .Reviews }} avis.">
+                <span class="shop-rating__value"><span aria-hidden="true">★</span> {{ printf "%.1f" .Shop.AverageRating }}<small>/5</small></span>
+                <span>{{ len .Reviews }} avis <span aria-hidden="true">↗</span></span>
+            </a>
+            {{ else }}
+            <a class="shop-rating shop-rating--new" href="#avis">Une adresse à découvrir <span aria-hidden="true">↗</span></a>
             {{ end }}
-        </ul>
+        </header>
+
+        <div class="shop-layout">
+            <section class="shop-gallery" aria-label="Photos de {{ .Shop.Name }}">
+                {{ with .Shop.Images }}
+                <ul class="shop-gallery__grid" data-count="{{ len . }}">
+                    {{ range $index, $image := . }}
+                    <li>
+                        <figure>
+                            <a class="shop-photo" href="{{ .URL }}" target="_blank" rel="noopener noreferrer" aria-label="Agrandir la photo {{ if .Caption }}: {{ .Caption }}{{ else }}de {{ $.Shop.Name }}{{ end }} (nouvel onglet)">
+                                <img src="{{ .URL }}" alt="{{ if .Caption }}{{ .Caption }}{{ else }}Photo de {{ $.Shop.Name }}{{ end }}" {{ if eq $index 0 }}loading="eager" fetchpriority="high"{{ else }}loading="lazy"{{ end }} decoding="async">
+                                <span class="shop-photo__expand" aria-hidden="true">↗</span>
+                            </a>
+                            {{ with .Caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+                        </figure>
+                    </li>
+                    {{ end }}
+                </ul>
+                {{ else }}
+                <div class="shop-gallery__empty">
+                    <svg viewBox="0 0 100 130" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                        <path d="m25 63 25 57 25-57H25Zm8 18 32 22M42 64l28 20M64 64 39 96M74 69l-29 41" />
+                        <path d="M25 63c-15 0-16-23-2-28-2-19 22-31 36-18 19-2 29 14 23 27 10 11 4 20-7 19" />
+                    </svg>
+                    <p>Une pause glacée à découvrir.</p>
+                    <span>Cette crèmerie n’a pas encore de photo.</span>
+                </div>
+                {{ end }}
+            </section>
+
+            <div class="shop-info">
+                <section class="shop-about" aria-labelledby="shop-about-title">
+                    <p class="shop-eyebrow">La petite présentation</p>
+                    <h2 id="shop-about-title">À propos</h2>
+                    {{ with .Shop.Description }}
+                    <p class="shop-description">{{ . }}</p>
+                    {{ else }}
+                    <p class="shop-description">Cette crèmerie n’a pas encore ajouté de description.</p>
+                    {{ end }}
+                </section>
+
+                {{ with .Shop.Categories }}
+                <section class="shop-specialties" aria-labelledby="shop-specialties-title">
+                    <h3 id="shop-specialties-title">Les spécialités</h3>
+                    <ul class="shop-tags">{{ range . }}<li>{{ .Name }}</li>{{ end }}</ul>
+                </section>
+                {{ end }}
+
+                <section class="shop-address" aria-labelledby="shop-address-title">
+                    <div class="shop-address__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+                    </div>
+                    <div>
+                        <h3 id="shop-address-title">On se retrouve ici</h3>
+                        {{ template "shop-address" .Shop.Address }}
+                        <a class="shop-map" href="https://www.google.com/maps/search/?api=1&amp;query={{ printf "%s, %s, %s" .Shop.Address.Street .Shop.Address.City.Name .Shop.Address.City.Province.Name | urlquery }}" target="_blank" rel="noopener noreferrer">Voir sur la carte <span aria-hidden="true">↗</span><span class="shop-sr-only"> (nouvel onglet)</span></a>
+                    </div>
+                </section>
+
+                <div class="shop-save">
+                    {{ if .IsAuthenticated }}
+                    <form method="post" action="/shops/{{ .Shop.ID }}/favorites{{ if .IsFavorite }}/delete{{ end }}">
+                        <button class="shop-button shop-favorite{{ if .IsFavorite }} is-favorite{{ end }}" type="submit">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" /></svg>
+                            {{ if .IsFavorite }}Retirer des favoris{{ else }}Ajouter aux favoris{{ end }}
+                        </button>
+                    </form>
+                    {{ else }}
+                    <a class="shop-button" href="/login">Se connecter pour ajouter aux favoris</a>
+                    {{ end }}
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <section class="shop-reviews" id="avis" aria-labelledby="shop-reviews-title">
+        <header class="shop-reviews__heading">
+            <div>
+                <p class="shop-eyebrow">La communauté Cône</p>
+                <h2 id="shop-reviews-title">Le mot des gourmands</h2>
+            </div>
+            <span class="shop-review-count">{{ len .Reviews }} avis</span>
+        </header>
+
+        <div class="shop-reviews__layout">
+            <div class="shop-review-summary">
+                {{ if .Reviews }}
+                <p class="shop-eyebrow">Note moyenne</p>
+                <p class="shop-review-summary__score">{{ printf "%.1f" .Shop.AverageRating }}<span>/5</span></p>
+                <p>Basée sur {{ len .Reviews }} avis de la communauté.</p>
+                {{ else }}
+                <span class="shop-review-summary__star" aria-hidden="true">✳</span>
+                <h3>Vous avez goûté ?</h3>
+                <p>Racontez votre pause glacée.</p>
+                {{ end }}
+
+                {{ if .CanReview }}
+                <a class="shop-button shop-button--light" href="/shops/{{ .Shop.ID }}/reviews/create">Écrire un avis <span aria-hidden="true">↗</span></a>
+                {{ else if not .IsAuthenticated }}
+                <a class="shop-button shop-button--light" href="/login">Se connecter pour donner son avis <span aria-hidden="true">↗</span></a>
+                {{ end }}
+            </div>
+
+            {{ with .Reviews }}
+            <ol class="shop-review-list">
+                {{ range . }}
+                <li>
+                    <article class="shop-review-card">
+                        <header>
+                            <span class="shop-review-avatar" aria-hidden="true">{{ printf "%.1s" .Author }}</span>
+                            <div class="shop-review-author">
+                                <p>{{ .Author }}</p>
+                                <time datetime="{{ .Created.Format "2006-01-02" }}">{{ .Created.Format "02/01/2006" }}</time>
+                            </div>
+                            <p class="shop-review-score"><span aria-hidden="true">★</span> {{ .Rating }}/5</p>
+                        </header>
+                        {{ with .Text }}<p class="shop-review-text">{{ . }}</p>{{ end }}
+                    </article>
+                </li>
+                {{ end }}
+            </ol>
+            {{ else }}
+            <div class="shop-reviews__empty">
+                <h3>La première impression, c’est la vôtre.</h3>
+                <p>Aucun avis pour le moment.</p>
+            </div>
+            {{ end }}
+        </div>
     </section>
-    {{ end }}
-
-    {{ with .Shop.Description }}
-    <section>
-        <h2>Description</h2>
-        <p>{{ . }}</p>
-    </section>
-    {{ end }}
-
-    {{ with .Shop.Categories }}
-    <section>
-        <h2>Catégories</h2>
-        <ul>{{ range . }}<li>{{ .Name }}</li>{{ end }}</ul>
-    </section>
-    {{ end }}
-</article>
-
-<section>
-    <h2>Avis</h2>
-    {{ with .Reviews }}
-    <p>Note moyenne : {{ printf "%.1f" $.Shop.AverageRating }}/5</p>
-    <ol>
-        {{ range . }}
-        <li>
-            <article>
-                <header>
-                    <p>{{ .Author }}</p>
-                    <p>{{ .Rating }}/5</p>
-                    <time datetime="{{ .Created.Format "2006-01-02" }}">
-                        {{ humanDate .Created }}
-                    </time>
-                </header>
-                <p>{{ .Text }}</p>
-            </article>
-        </li>
-        {{ end }}
-    </ol>
-    {{ else }}
-    <p>Aucun avis pour le moment.</p>
-    {{ end }}
-
-    {{ if .CanReview }}
-    <a href="/shops/{{ .Shop.ID }}/reviews/create">Écrire un avis</a>
-    {{ end }}
-</section>
+</div>
 {{ end }}

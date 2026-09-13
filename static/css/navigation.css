@@ -1,6 +1,4 @@
-/* ===== Barre de navigation ===== */
-
-header {
+body > header {
     position: sticky;
     top: 0;
     z-index: 50;
@@ -86,9 +84,7 @@ nav form {
     margin: 0;
 }
 
-.nav-cta,
-main button,
-main input[type="submit"] {
+.nav-cta {
     display: inline-flex;
     width: var(--button-width);
     max-width: 100%;

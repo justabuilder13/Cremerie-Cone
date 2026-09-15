@@ -26,7 +26,7 @@ Les consignes portent sur la liste et la recherche de crèmeries (`/`), Mes crè
 
 | Membre | Contribution |
 | --- | --- |
-| **Justin Lachapelle-Lévesque** | Intégration et mise en forme dans `forms.css`, `dark-mode.css` et `shop-detail.css`. Mise en forme du bouton de thème, définition des couleurs dans `:root` et importation des polices. |
+| **Justin Lachapelle-Lévesque** | Intégration et mise en forme dans `forms.css`, `dark-mode.css`. Mise en forme du bouton de thème, définition des couleurs dans `:root` et importation des polices. |
 | **Jacob Giasson** | Intégration et mise en forme dans `style.css` et `shops.css`. Création des variables d’espacement dans `:root`. |
 | **Dmytro Makarenko** | Intégration et mise en forme dans `navigation.css` et `favorites.css`. Réalisation d’une grande partie du CSS global selon la charte graphique. |
 

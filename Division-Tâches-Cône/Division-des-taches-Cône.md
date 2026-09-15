@@ -1,6 +1,6 @@
 # Division des tâches
 
-Ce document présente la répartition des tâches pour les volets UX/UI et programmation. Ces deux volets sont liés, mais les contributions de chaque membre demeurent clairement séparées.
+Ce document présente la répartition des tâches par étape pour les volets UX/UI et JavaScript du projet Cône Fraise.
 
 ---
 
@@ -12,19 +12,37 @@ Ce document présente la répartition des tâches pour les volets UX/UI et progr
 - Jacob Giasson
 - Dmytro Makarenko
 
-### Tâches accomplies
+### Étape 1 — Charte graphique et personas
 
 | Membre | Contribution |
 | --- | --- |
-| **Justin Lachapelle-Lévesque** | Réalisation et direction de la charte graphique : sélection des typographies et des tailles de police, création de la palette de couleurs avec les codes HEX, RVB et CMJN, ainsi que conception des composants du système de boutons. Il a également créé le persona représentant la clientèle cible et celui représentant le propriétaire de l’entreprise. Finalement, pour la partie #1 il a fait la conception et intégration de la page 'cities.js'. Pour la partie #2 CSS, forms.css, dark-mode.css, shop-detail.css |
-| **Jacob Giasson** | Création des combinaisons de couleurs et de contrastes respectant les normes d’accessibilité de niveau AA des WCAG pour les thèmes clair et sombre ainsi que la conception d’une grille de mise en page adaptée aux différents formats d’écran. Conception et intégration de la page 'reviews.js'. Pour la partie #2 CSS, style.css, shops.css |
-| **Dmytro Makarenko** | Réalisation des petits éléments de l’interface du site web. Conception et intégration de la page 'favorite.js'. Pour la partie #2 CSS, navigation.css, favorites.css.|
+| **Justin Lachapelle-Lévesque** | Direction et réalisation de la charte graphique : typographies, tailles de police, palette de couleurs (HEX, RVB et CMJN) et système de boutons. Création des personas client et propriétaire. |
+| **Jacob Giasson** | Définition des combinaisons de couleurs et des contrastes accessibles (WCAG AA) pour les thèmes clair et sombre. Conception de la grille adaptée aux différents formats d’écran. |
+| **Dmytro Makarenko** | Conception des petits éléments de l’interface. |
 
-> **NOTE :** Justin Bourdon ne fait pas partie de l’équipe UX/UI et n’a participé à aucune tâche liée à la conception visuelle, à la charte graphique, aux personas ou au design de l’interface. Sa contribution au projet se limite au volet programmation présenté ci-dessous.
+### Étape 2 — Conception et intégration des pages
+
+Les consignes portent sur la liste et la recherche de crèmeries (`/`), Mes crèmeries (`/shops/owned`) et Mes favoris (`/shops/favorites`), en versions ordinateur et mobile. La répartition des fichiers CSS ci-dessous reprend les contributions indiquées par l’équipe.
+
+| Membre | Contribution |
+| --- | --- |
+| **Justin Lachapelle-Lévesque** | Intégration et mise en forme dans `forms.css`, `dark-mode.css` et `shop-detail.css`. Mise en forme du bouton de thème, définition des couleurs dans `:root` et importation des polices. |
+| **Jacob Giasson** | Intégration et mise en forme dans `style.css` et `shops.css`. Création des variables d’espacement dans `:root`. |
+| **Dmytro Makarenko** | Intégration et mise en forme dans `navigation.css` et `favorites.css`. Réalisation d’une grande partie du CSS global selon la charte graphique. |
+
+### Étape 3
+
+| Membre | Contribution |
+| --- | --- |
+| **Justin Lachapelle-Lévesque** | |
+| **Jacob Giasson** | |
+| **Dmytro Makarenko** | |
+
+> **NOTE :** Justin Bourdon ne fait pas partie de l’équipe UX/UI. Sa contribution concerne uniquement le volet programmation ci-dessous.
 
 ---
 
-## Programmation de l’interface Web 2
+## Programmation de l’interface Web 2 — JavaScript
 
 ### Équipe de programmation
 
@@ -33,16 +51,20 @@ Ce document présente la répartition des tâches pour les volets UX/UI et progr
 - Justin Bourdon
 - Dmytro Makarenko
 
-### Tâches accomplies
+### Étape 1 — Fonctionnalités de base
 
 | Membre | Contribution |
 | --- | --- |
-| **Justin Lachapelle-Lévesque** | Développement de `nav.js` et du système de thèmes clair et sombre. Par défaut, l’interface adopte le thème du système de l’utilisateur. Un bouton permet également d’activer ou de désactiver manuellement le mode sombre. Le bouton a été conçu selon la charte graphique et les besoins des personas client et fondateur afin d’offrir une expérience simple, intuitive et agréable dans la navigation de Cône Fraise. Il a aussi contribué au CSS du bouton, au système de couleurs défini dans `:root` et à l’importation des polices de caractères. |
-| **Jacob Giasson** | Développement de `search.js` et du système d’historique de recherche. L’historique s’affiche lorsque l’utilisateur commence une nouvelle recherche et demeure accessible d’une session à l’autre grâce à l’API [`localStorage`](https://developer.mozilla.org/fr/docs/Web/API/Window/localStorage). Il a également créé les variables d’espacement définies dans le `:root` du CSS. |
-| **Justin Bourdon** | Développement de `images.js` pour la gestion dynamique des champs d’images. Le groupe de champs `fieldset` affiche initialement un seul champ. JavaScript permet ensuite d’ajouter ou de supprimer des champs tout en maintenant un minimum d’un champ et un maximum de trois. |
-| **Dmytro Makarenko** | Développement de `password.js`. Un bouton permet d’afficher ou de masquer les mots de passe saisis. Il a également réalisé une majeure partie du CSS global du site Web en respectant la charte graphique, la répartition des couleurs et la cohérence visuelle générale de l’interface. |
+| **Justin Lachapelle-Lévesque** | Développement de `nav.js` : thème du système par défaut et bouton pour changer manuellement de thème. |
+| **Jacob Giasson** | Développement de `search.js` : affichage de l’historique lors d’une nouvelle recherche et conservation avec `localStorage`. |
+| **Justin Bourdon** | Développement de `images.js` : un champ d’image affiché au départ, avec ajout et suppression de champs, pour un minimum de 1 et un maximum de 3. |
+| **Dmytro Makarenko** | Développement de `password.js` : bouton pour afficher ou masquer les mots de passe. |
 
-> **NOTE :** Chaque membre de l’équipe de programmation a développé une fonctionnalité JavaScript précise. Justin Lachapelle-Lévesque, Jacob Giasson et Dmytro Makarenko ont également contribué à différents aspects du CSS du projet.
+### Étape 2 — Fonctionnalités complémentaires
 
-
-
+| Membre | Contribution |
+| --- | --- |
+| **Justin Lachapelle-Lévesque** | Développement de `cities.js` : filtrage des villes selon la province sélectionnée dans les formulaires de création et de modification d’une crèmerie. |
+| **Jacob Giasson** | Développement de `reviews.js` : ajout d’un avis sur la page de détails d’une crèmerie sans rechargement, puis retrait du formulaire après l’ajout. |
+| **Justin Bourdon** | Développement de `proximity.js` : tri des crèmeries du plus proche au plus éloigné, avec transmission de la latitude et de la longitude de l’utilisateur au serveur. Validation et aperçu des adresses d’image avec `decode()`. |
+| **Dmytro Makarenko** | Développement de `favoris.js` : ajout et retrait des favoris sans rechargement, mise à jour du libellé du bouton et de l’action du formulaire, puis affichage d’un message de confirmation. |

@@ -34,9 +34,9 @@ Les consignes portent sur la liste et la recherche de crèmeries (`/`), Mes crè
 
 | Membre | Contribution |
 | --- | --- |
-| **Justin Lachapelle-Lévesque** | |
-| **Jacob Giasson** | |
-| **Dmytro Makarenko** | |
+| **Justin Lachapelle-Lévesque** | Modifier ou supprimer une crèmerie (/shops/{id}/edit) , permettre de mettre à jour les informations d’une crèmerie ou de la supprimer de la plateforme. |
+| **Jacob Giasson** | Ajouter une crèmerie (/shops/create) , qui permet aux utilisateurs d’ajouter une nouvelle crèmerie avec ses informations dans la base de données. |
+| **Dmytro Makarenko** | Se connecter (/login) et créer un compte (/register) , permettre aux utilisateurs de créer un compte et de se connecter pour accéder aux fonctionnalités réservées aux membres. |
 
 > **NOTE :** Justin Bourdon ne fait pas partie de l’équipe UX/UI. Sa contribution concerne uniquement le volet programmation ci-dessous.
 

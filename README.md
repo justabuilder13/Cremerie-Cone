@@ -53,4 +53,3 @@ Pour réinitialiser la base de données :
 ```sh
 docker compose run --rm reset
 ```
->>>>>>> feature/code-base

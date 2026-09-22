@@ -4,9 +4,10 @@
 @import url("dark-mode.css");
 @import url("favorites.css");
 @import url("shop-detail.css");
+@import url("scroll-tools.css");
+@import url("search-history.css");
 
 :root {
-    --transition-theme: 300ms ease;
     --black-strawberry: #33141a;
     --lobster-pink: #d45e5e;
     --light-sorbet: #f08080;
@@ -17,24 +18,28 @@
     --peach-fuzz: #fbc4ab;
     --white: #ffffff;
 
+    --foreground: #35272b;
+    --background: #faf7f2;
+
     --color-text: var(--foreground);
     --color-background: var(--background);
-    --color-surface: rgba(255, 255, 255, 0.34);
-    --color-border: rgba(51, 20, 26, 0.24);
-    --color-header: var(--lobster-pink);
-    --color-header-text: #fff6ef;
-    --color-focus: var(--black-strawberry);
-    --color-input-background: var(--white);
-    --color-placeholder: rgba(51, 20, 26, 0.62);
+    --color-surface: #ffffff;
+    --color-border: #ded6d1;
+    --color-header: #a83f4b;
+    --color-header-text: #ffffff;
+    --color-focus: #a83f4b;
+    --color-input-background: #ffffff;
+    --color-placeholder: #776970;
+    --color-muted: #706269;
 
-    --clr-light: #fff6ef;
-    --clr-dark: #1f1114;
-    --clr-primary: var(--black-strawberry);
-    --clr-secondary: var(--black-strawberry);
-    --clr-accent: var(--light-sorbet);
+    --clr-light: #faf7f2;
+    --clr-dark: #211a1d;
+    --clr-primary: var(--foreground);
+    --clr-secondary: var(--color-muted);
+    --clr-accent: var(--color-focus);
 
-    --foreground: var(--black-strawberry);
-    --background: var(--soft-apricot);
+    --font-body: "Gotham";
+    --font-display: "ABC Maxi Round";
 
     --space-3xs: 0.25rem;
     --space-2xs: 0.5rem;
@@ -48,10 +53,13 @@
     --content-width: 100rem;
     --page-gutter: clamp(1rem, 4vw, 3rem);
     --grid-gap: clamp(1rem, 2vw, 1.5rem);
+
     --radius-sm: 0.5rem;
     --radius-md: 1rem;
     --radius-pill: 999px;
+
     --transition-fast: 180ms ease;
+    --transition-theme: 300ms ease;
 
     --button-width: 12rem;
     --button-height: 3.25rem;
@@ -71,6 +79,10 @@ body.darkmode {
     --color-focus: var(--light-sorbet);
     --color-input-background: var(--black-strawberry);
     --color-placeholder: rgba(255, 246, 239, 0.68);
+
+    /* Textes secondaires des nouvelles cartes */
+    --color-muted: rgba(255, 246, 239, 0.75);
+    --clr-secondary: var(--color-muted);
 
     color-scheme: dark;
 }
@@ -109,14 +121,6 @@ body.darkmode {
 
 @font-face {
     font-family: "Gotham";
-    src: url("/static/fonts/GothamRegular.otf") format("opentype");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Gotham";
     src: url("/static/fonts/GothamBold.otf") format("opentype");
     font-weight: 700;
     font-style: normal;
@@ -138,11 +142,14 @@ body {
     min-width: 20rem;
     min-height: 100vh;
     margin: 0;
-    color: var(--foreground);
-    background-color: var(--background);
-    font-family: "Gotham", Arial, sans-serif;
-    line-height: 1.575;
-    text-rendering: optimizeLegibility;
+
+    color: var(--color-text);
+    background: var(--color-background);
+
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.6;
 }
 
 img,
@@ -163,14 +170,14 @@ main,
 footer {
     width: 100%;
     max-width: calc(
-        var(--content-width) + var(--page-gutter) + var(--page-gutter)
+        var(--content-width) + var(--page-gutter) * 2
     );
     margin-inline: auto;
     padding-inline: var(--page-gutter);
 }
 
 main {
-    padding-block: clamp(var(--space-lg), 8vw, var(--space-2xl)) 8rem;
+    padding-block: clamp(1.5rem, 4vw, 3rem) 7rem;
 }
 
 footer {
@@ -182,51 +189,38 @@ h1,
 h2,
 h3 {
     margin-top: 0;
-    font-family: "ABC Maxi Round", Arial, sans-serif;
-    line-height: 1.1;
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.2;
 }
 
 h1 {
-    max-width: 56.25rem;
-    margin-bottom: var(--space-sm);
-    font-size: clamp(2.5rem, 6vw, 3.5rem);
-    font-weight: 300;
+    margin-bottom: 1.5rem;
+    font-size: clamp(2rem, 5vw, 3.5rem);
     text-wrap: balance;
 }
 
 h2 {
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 300;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
 }
 
 h3 {
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    font-weight: 400;
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
 }
 
 p {
     margin-top: 0;
-    font-size: 1rem;
+    font-weight: 400;
 }
 
 a {
-    color: currentColor;
+    color: inherit;
     text-underline-offset: 0.2em;
 }
 
-:where(a, button, input, select, textarea):focus-visible {
-    outline: 0.1875rem solid var(--color-focus);
-    outline-offset: 0.25rem;
-}
-
-@media (max-width: 38.75rem) {
-    main {
-        padding-block: var(--space-md) var(--space-2xl);
-    }
-
-    h1 {
-        margin-bottom: var(--space-xs);
-    }
+:where(a, button, input, select, textarea, summary):focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {

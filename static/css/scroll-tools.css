@@ -1,0 +1,101 @@
+.scroll-tool {
+    position: fixed;
+    inset-inline-end: max(1.25rem, env(safe-area-inset-right));
+    bottom: calc(1.25rem + env(safe-area-inset-bottom));
+    z-index: 100;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0;
+
+    color: #ffffff;
+    background: #33141a;
+    border: 1px solid rgb(255 255 255 / 18%);
+    border-radius: 50%;
+    box-shadow: 0 6px 24px rgb(0 0 0 / 16%);
+
+    font-family: "Gotham";
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1;
+
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(0.75rem);
+    pointer-events: none;
+
+    transition:
+        opacity 180ms ease,
+        transform 180ms ease,
+        visibility 180ms ease;
+}
+
+.scroll-tool.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.scroll-tool svg {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.scroll-tool__search,
+.scroll-tool__label {
+    display: none;
+}
+
+.scroll-tool:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 4px;
+}
+
+.scroll-tool:active {
+    transform: scale(0.96);
+}
+
+body.darkmode .scroll-tool {
+    color: #33141a;
+    background: #fff6ef;
+    border-color: transparent;
+}
+
+@media (hover: hover) {
+    .scroll-tool:hover {
+        transform: translateY(-3px);
+    }
+}
+
+@media (max-width: 48rem) {
+    .scroll-tool {
+        width: auto;
+        min-height: 3.25rem;
+        height: auto;
+        padding: 1rem 1.25rem;
+        border-radius: 999px;
+    }
+
+    .scroll-tool__arrow {
+        display: none;
+    }
+
+    .scroll-tool__search,
+    .scroll-tool__label {
+        display: block;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-tool {
+        transition: none;
+    }
+}

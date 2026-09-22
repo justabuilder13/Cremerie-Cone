@@ -1,37 +1,90 @@
 {{ define "shop-list" }}
-{{ if .Shops }}
-	<p>{{ len .Shops }} crèmerie(s)</p>
-	<ol>
-		{{ range .Shops }}
-			<li>
-				<article>
-					{{ $shop := . }}
-					{{ with .Images }}
-						{{ with index . 0 }}
-							<figure>
-								<a href="/shops/{{ $shop.ID }}">
-									<img src="{{ .URL }}" alt="{{ .Caption }}" loading="lazy">
-								</a>
-								<figcaption>{{ .Caption }}</figcaption>
-							</figure>
+	{{ if .Shops }}
+		<p class="shop-count">
+			{{ len .Shops }}
+			{{ if eq (len .Shops) 1 }}crèmerie trouvée{{ else }}crèmeries trouvées{{ end }}
+		</p>
+
+		<ol class="shop-list">
+			{{ range .Shops }}
+				<li>
+					<article class="shop-card">
+						{{ $shop := . }}
+
+						{{ with .Images }}
+							{{ with index . 0 }}
+								<figure class="shop-card__image">
+									<a
+										href="/shops/{{ $shop.ID }}"
+										aria-label="Découvrir {{ $shop.Name }}"
+										tabindex="-1"
+									>
+										<img
+											src="{{ .URL }}"
+											alt="{{ .Caption }}"
+											loading="lazy"
+											decoding="async"
+										>
+									</a>
+
+									<figcaption>{{ .Caption }}</figcaption>
+								</figure>
+							{{ end }}
 						{{ end }}
-					{{ end }}
-					<h2><a href="/shops/{{ .ID }}">{{ .Name }}</a></h2>
-					{{ template "shop-address" .Address }}
-					{{ if .AverageRating }}
-						<p>Note moyenne : {{ printf "%.1f" .AverageRating }}/5</p>
-					{{ end }}
-					{{ with .Description }}<p>{{ . }}</p>{{ end }}
-					{{ with .Categories }}
-						<ul>
-							{{ range . }}<li>{{ .Name }}</li>{{ end }}
-						</ul>
-					{{ end }}
-				</article>
-			</li>
-		{{ end }}
-	</ol>
-{{ else }}
-	<p>Aucune crèmerie trouvée.</p>
-{{ end }}
+
+						<div class="shop-card__body">
+							<div class="shop-card__heading">
+								<h2>
+									<a href="/shops/{{ .ID }}">{{ .Name }}</a>
+								</h2>
+
+								{{ if .AverageRating }}
+									<p class="shop-card__rating">
+										<svg
+											width="16"
+											height="16"
+											viewBox="0 0 24 24"
+											fill="currentColor"
+											aria-hidden="true"
+										>
+											<path d="m12 2.5 2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5Z"/>
+										</svg>
+
+										<span class="shop-card__sr-only">
+											Note moyenne :
+										</span>
+
+										<span>{{ printf "%.1f" .AverageRating }}</span>
+										<span class="shop-card__rating-max">/ 5</span>
+									</p>
+								{{ end }}
+							</div>
+
+							<div class="shop-card__address">
+								{{ template "shop-address" .Address }}
+							</div>
+
+							{{ with .Description }}
+								<p class="shop-card__description">{{ . }}</p>
+							{{ end }}
+
+							{{ with .Categories }}
+								<ul class="shop-card__categories" aria-label="Catégories">
+									{{ range . }}
+										<li>{{ .Name }}</li>
+									{{ end }}
+								</ul>
+							{{ end }}
+						</div>
+					</article>
+				</li>
+			{{ end }}
+		</ol>
+	{{ else }}
+		<div class="shop-empty">
+			<h2>Aucune crèmerie trouvée</h2>
+			<p>Essayez une autre ville ou retirez quelques filtres.</p>
+			<a href="/">Voir toutes les crèmeries</a>
+		</div>
+	{{ end }}
 {{ end }}

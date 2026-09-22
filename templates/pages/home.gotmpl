@@ -2,28 +2,34 @@
 
 {{ define "scripts" }}
 <script type="module" src="/static/js/search.js"></script>
-
+<script type="module" src="/static/js/cities.js"></script>
+<script type="module" src="/static/js/scroll-tools.js"></script>
 {{ end }}
 
 {{ define "main" }}
+<h1 class="search-title">Trouvez votre crèmerie.</h1>
 
-<form method="get" action="/" role="search">
-	<div>
+<form class="shop-search" method="get" action="/" role="search">
+	<div class="shop-search__field shop-search__query">
 		<label for="search">Rechercher</label>
+
 		<input
 			type="search"
 			id="search"
 			name="search"
 			value="{{ .Form.Search }}"
-			placeholder="Rechercher une crèmerie"
+			placeholder="Nom d’une crèmerie"
 			autocomplete="off"
+			enterkeyhint="search"
 		>
 	</div>
 
-	<div>
+	<div class="shop-search__field shop-search__city">
 		<label for="city">Ville</label>
+
 		<select id="city" name="city_id">
 			<option value="">Toutes les villes</option>
+
 			{{ range .Cities }}
 				<option
 					value="{{ .ID }}"
@@ -35,10 +41,27 @@
 		</select>
 	</div>
 
-	<fieldset>
+	<button class="shop-search__submit" type="submit">
+		<svg
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="1.8"
+			stroke-linecap="round"
+			aria-hidden="true"
+		>
+			<circle cx="10.5" cy="10.5" r="6.5"></circle>
+			<path d="m16 16 4.5 4.5"></path>
+		</svg>
+
+		Rechercher
+	</button>
+
+	<fieldset class="shop-search__categories">
 		<legend>Catégories</legend>
+
 		{{ range .Categories }}
-			<div>
+			<div class="shop-search__category">
 				<input
 					type="checkbox"
 					id="category-{{ .ID }}"
@@ -46,35 +69,61 @@
 					value="{{ .ID }}"
 					{{ if $.Form.HasCategory .ID }}checked{{ end }}
 				>
-				<label for="category-{{ .ID }}">{{ .Name }}</label>
+
+				<label for="category-{{ .ID }}">
+					<svg
+						viewBox="0 0 16 16"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.6"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<path class="filter-plus" d="M8 3v10M3 8h10"></path>
+						<path class="filter-check" d="m3 8 3 3 7-7"></path>
+					</svg>
+
+					{{ .Name }}
+				</label>
 			</div>
 		{{ end }}
 	</fieldset>
 
-	<div>
-		<label for="sort">Trier par</label>
-		<select id="sort" name="sort">
-			<option value="name" {{ if eq .Form.Sort "name" }}selected{{ end }}>
-				Nom (A à Z)
-			</option>
-			<option
-				value="rating"
-				{{ if eq .Form.Sort "rating" }}selected{{ end }}
-			>
-				Note (plus élevée d'abord)
-			</option>
-			<option
-				value="newest"
-				{{ if eq .Form.Sort "newest" }}selected{{ end }}
-			>
-				Date d'ajout (plus récente d'abord)
-			</option>
-		</select>
-	</div>
+	<div class="shop-search__footer">
+		<div class="shop-search__sort">
+			<label for="sort">Trier par</label>
 
-	<button type="submit">Appliquer</button>
-	<a href="/">Effacer</a>
+			<select id="sort" name="sort">
+				<option
+					value="name"
+					{{ if eq .Form.Sort "name" }}selected{{ end }}
+				>
+					Nom : A à Z
+				</option>
+
+				<option
+					value="rating"
+					{{ if eq .Form.Sort "rating" }}selected{{ end }}
+				>
+					Mieux notées
+				</option>
+
+				<option
+					value="newest"
+					{{ if eq .Form.Sort "newest" }}selected{{ end }}
+				>
+					Plus récentes
+				</option>
+			</select>
+		</div>
+
+		<a class="shop-search__reset" href="/">
+			Effacer les filtres
+		</a>
+	</div>
 </form>
 
 {{ template "shop-list" . }}
+
 {{ end }}

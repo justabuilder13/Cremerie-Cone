@@ -1,0 +1,131 @@
+{{ define "shop-form-fields" }}
+
+{{ $root := . }}
+{{ $form := .Form }}
+
+{{ with $form.NonFieldErrors }}
+	<ul class="form-errors">
+		{{ range . }}
+			<li>{{ . }}</li>
+		{{ end }}
+	</ul>
+{{ end }}
+
+<div class="shop-form-layout">
+	<div class="shop-form-layout__left">
+		<div class="shop-form__field">
+			<label for="name">Nom</label>
+			<input
+				type="text"
+				id="name"
+				name="name"
+				value="{{ $form.Name }}"
+				required
+			>
+
+			{{ with index $form.FieldErrors "name" }}
+				<p class="form-error">{{ . }}</p>
+			{{ end }}
+		</div>
+
+		<div class="shop-form__field">
+			<label for="street-address">Adresse</label>
+			<input
+				type="text"
+				id="street-address"
+				name="street_address"
+				value="{{ $form.StreetAddress }}"
+				required
+			>
+
+			{{ with index $form.FieldErrors "street_address" }}
+				<p class="form-error">{{ . }}</p>
+			{{ end }}
+		</div>
+
+		<div class="shop-form__field">
+			<label for="city">Ville</label>
+			<select id="city" name="city_id" required>
+				<option value="">Choisir une ville</option>
+
+				{{ range $root.Cities }}
+					<option
+						value="{{ .ID }}"
+						{{ if eq $form.CityID .ID }}selected{{ end }}
+					>
+						{{ .Name }}
+					</option>
+				{{ end }}
+			</select>
+
+			{{ with index $form.FieldErrors "city_id" }}
+				<p class="form-error">{{ . }}</p>
+			{{ end }}
+		</div>
+
+		<div class="shop-form__field">
+			<label for="province">Province</label>
+			<select id="province" name="province_id" required>
+				<option value="">Choisir une province</option>
+
+				{{ range $root.Provinces }}
+					<option
+						value="{{ .ID }}"
+						{{ if eq $form.ProvinceID .ID }}selected{{ end }}
+					>
+						{{ .Name }}
+					</option>
+				{{ end }}
+			</select>
+
+			{{ with index $form.FieldErrors "province_id" }}
+				<p class="form-error">{{ . }}</p>
+			{{ end }}
+		</div>
+	</div>
+
+	<div class="shop-form-layout__right">
+		<div class="shop-form__field shop-form__field--description">
+			<label for="description">Description</label>
+
+			<textarea
+				id="description"
+				name="description"
+				rows="8"
+			>{{ $form.Description }}</textarea>
+
+			{{ with index $form.FieldErrors "description" }}
+				<p class="form-error">{{ . }}</p>
+			{{ end }}
+		</div>
+	</div>
+</div>
+
+{{ template "shop-image-fields" $form }}
+
+{{ with .Categories }}
+	<fieldset class="shop-form__categories">
+		<legend>Catégories (au moins une)</legend>
+
+		{{ range . }}
+			<div>
+				<input
+					type="checkbox"
+					id="category-{{ .ID }}"
+					name="categories"
+					value="{{ .ID }}"
+					{{ if $form.HasCategory .ID }}checked{{ end }}
+				>
+				<label for="category-{{ .ID }}">
+					{{ .Name }}
+				</label>
+			</div>
+		{{ end }}
+	</fieldset>
+{{ end }}
+
+{{ with index $form.FieldErrors "categories" }}
+	<p class="form-error">{{ . }}</p>
+{{ end }}
+
+{{ end }}

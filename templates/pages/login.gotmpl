@@ -5,41 +5,81 @@
 {{ end }}
 
 {{ define "main" }}
-<h1>Se connecter</h1>
+<section class="auth-page" aria-labelledby="auth-title">
+    <header class="auth-intro">
+        <p class="auth-eyebrow">Votre espace Cône</p>
+        <h1 id="auth-title">Se connecter</h1>
+        <p class="auth-lead">
+            Retrouvez vos crèmeries préférées et partagez vos découvertes
+            avec la communauté.
+        </p>
+        <p class="auth-intro__note">
+            Un seul compte pour conserver vos favoris, publier des avis
+            et gérer vos crèmeries.
+        </p>
+    </header>
 
-<form method="post" action="/login">
+    <div class="auth-card">
+        <header class="auth-card__header">
+            <p class="auth-eyebrow">Déjà membre?</p>
+            <h2>Bon retour!</h2>
+            <p>Entrez vos informations pour accéder à votre compte.</p>
+        </header>
 
-    {{ with .Form }}
-        {{ with .NonFieldErrors }}
-            <ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
-        {{ end }}
+        <form class="auth-form" method="post" action="/login">
+            {{ with .Form }}
+                {{ with .NonFieldErrors }}
+                    <ul class="form-errors" role="alert">
+                        {{ range . }}<li>{{ . }}</li>{{ end }}
+                    </ul>
+                {{ end }}
 
-        <div>
-            <label for="email">Courriel</label>
-            <input
-                type="email"
-                id="email"
-                name="email"
-                value="{{ .Email }}"
-                autocomplete="email"
-                required
-            >
-            {{ with index .FieldErrors "email" }}<p>{{ . }}</p>{{ end }}
-        </div>
+                <div class="auth-form__field">
+                    <label for="email">Courriel</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ .Email }}"
+                        autocomplete="email"
+                        {{ if index .FieldErrors "email" }}
+                            aria-invalid="true"
+                            aria-describedby="email-error"
+                        {{ end }}
+                        required
+                    >
+                    {{ with index .FieldErrors "email" }}
+                        <p class="form-error" id="email-error">{{ . }}</p>
+                    {{ end }}
+                </div>
 
-        <div>
-            <label for="password">Mot de passe</label>
-            <input
-                type="password"
-                id="password"
-                name="password"
-                autocomplete="current-password"
-                required
-            >
-            {{ with index .FieldErrors "password" }}<p>{{ . }}</p>{{ end }}
-        </div>
-    {{ end }}
+                <div class="auth-form__field">
+                    <label for="password">Mot de passe</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        autocomplete="current-password"
+                        {{ if index .FieldErrors "password" }}
+                            aria-invalid="true"
+                            aria-describedby="password-error"
+                        {{ end }}
+                        required
+                    >
+                    {{ with index .FieldErrors "password" }}
+                        <p class="form-error" id="password-error">{{ . }}</p>
+                    {{ end }}
+                </div>
+            {{ end }}
 
-    <button type="submit">Se connecter</button>
-</form>
+            <div class="auth-form__actions">
+                <button type="submit">Se connecter</button>
+                <p>
+                    Pas encore de compte?
+                    <a href="/register">Créer un compte</a>
+                </p>
+            </div>
+        </form>
+    </div>
+</section>
 {{ end }}

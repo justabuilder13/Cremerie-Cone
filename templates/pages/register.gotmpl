@@ -5,67 +5,103 @@
 {{ end }}
 
 {{ define "main" }}
-<h1>Créer un compte</h1>
+<section class="auth-page" aria-labelledby="auth-title">
+    <header class="auth-intro">
+        <p class="auth-eyebrow">Rejoignez la communauté</p>
+        <h1 id="auth-title">Créer un compte</h1>
+        <p class="auth-lead">
+            Gardez vos meilleures adresses à portée de main et partagez
+            vos expériences gourmandes.
+        </p>
+        <p class="auth-intro__note">
+            Votre compte vous permet d’ajouter des favoris, de publier
+            des avis et de gérer vos propres crèmeries.
+        </p>
+    </header>
 
-<form method="post" action="/register">
+    <div class="auth-card">
+        <header class="auth-card__header">
+            <p class="auth-eyebrow">Nouveau chez Cône?</p>
+            <h2>Bienvenue!</h2>
+            <p>Quelques informations suffisent pour créer votre compte.</p>
+        </header>
 
-	{{ with .Form }}
-		{{ with .NonFieldErrors }}
-			<ul>
-				{{ range . }}<li>{{ . }}</li>{{ end }}
-			</ul>
-		{{ end }}
+        <form class="auth-form" method="post" action="/register">
+            {{ with .Form }}
+                {{ with .NonFieldErrors }}
+                    <ul class="form-errors" role="alert">
+                        {{ range . }}<li>{{ . }}</li>{{ end }}
+                    </ul>
+                {{ end }}
 
-		<div>
-			<label for="email">Courriel</label>
-			<input
-				type="email"
-				id="email"
-				name="email"
-				value="{{ .Email }}"
-				autocomplete="email"
-				required
-			>
-			{{ with index .FieldErrors "email" }}
-				<p>{{ . }}</p>
-			{{ end }}
-		</div>
+                <div class="auth-form__field">
+                    <label for="email">Courriel</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ .Email }}"
+                        autocomplete="email"
+                        {{ if index .FieldErrors "email" }}
+                            aria-invalid="true"
+                            aria-describedby="email-error"
+                        {{ end }}
+                        required
+                    >
+                    {{ with index .FieldErrors "email" }}
+                        <p class="form-error" id="email-error">{{ . }}</p>
+                    {{ end }}
+                </div>
 
-		<div>
-			<label for="name">Nom</label>
-			<input
-				type="text"
-				id="name"
-				name="name"
-				value="{{ .Name }}"
-				autocomplete="name"
-				required
-			>
-			{{ with index .FieldErrors "name" }}
-				<p>{{ . }}</p>
-			{{ end }}
-		</div>
+                <div class="auth-form__field">
+                    <label for="name">Nom</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        value="{{ .Name }}"
+                        autocomplete="name"
+                        {{ if index .FieldErrors "name" }}
+                            aria-invalid="true"
+                            aria-describedby="name-error"
+                        {{ end }}
+                        required
+                    >
+                    {{ with index .FieldErrors "name" }}
+                        <p class="form-error" id="name-error">{{ . }}</p>
+                    {{ end }}
+                </div>
 
-		<div>
-			<label for="password">
-				Mot de passe
-				<span>
-					(au moins 8 caractères, une lettre majuscule et un chiffre)
-				</span>
-			</label>
-			<input
-				type="password"
-				id="password"
-				name="password"
-				autocomplete="new-password"
-				required
-			>
-			{{ with index .FieldErrors "password" }}
-				<p>{{ . }}</p>
-			{{ end }}
-		</div>
-	{{ end }}
+                <div class="auth-form__field">
+                    <label for="password">Mot de passe</label>
+                    <p class="auth-form__hint" id="password-hint">
+                        Au moins 8 caractères, une lettre majuscule et un chiffre.
+                    </p>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        autocomplete="new-password"
+                        aria-describedby="password-hint{{ if index .FieldErrors "password" }} password-error{{ end }}"
+                        {{ if index .FieldErrors "password" }}
+                            aria-invalid="true"
+                        {{ end }}
+                        required
+                    >
+                    {{ with index .FieldErrors "password" }}
+                        <p class="form-error" id="password-error">{{ . }}</p>
+                    {{ end }}
+                </div>
+            {{ end }}
 
-	<button type="submit">Créer le compte</button>
-</form>
+            <div class="auth-form__actions">
+                <button type="submit">Créer le compte</button>
+                <p>
+                    Vous avez déjà un compte?
+                    <a href="/login">Se connecter</a>
+                </p>
+            </div>
+        </form>
+    </div>
+</section>
 {{ end }}

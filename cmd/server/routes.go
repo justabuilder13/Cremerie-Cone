@@ -6,6 +6,20 @@ import (
 
 func (a *App) routes() http.Handler {
 	mux := http.NewServeMux()
+	docs := http.FileServer(http.Dir("cmd/server/docs"))
+
+	mux.Handle(
+    "GET /api/docs/",
+    http.StripPrefix("/api/docs/", docs),
+)
+
+	mux.HandleFunc("GET /api/docs", func(w http.ResponseWriter, r *http.Request) {
+    http.Redirect(w, r, "/api/docs/", http.StatusMovedPermanently)
+})
+
+mux.HandleFunc("GET /api/openapi.json", func(w http.ResponseWriter, r *http.Request) {
+    http.ServeFile(w, r, "cmd/server/docs/openapi.json")
+})
 
 	static := http.FileServer(http.Dir("static"))
 	mux.Handle("GET /static/", http.StripPrefix("/static/", static))

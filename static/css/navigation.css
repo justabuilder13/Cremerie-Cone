@@ -148,6 +148,7 @@ nav :where(a, button):focus-visible {
     display: block;
     width: 1.625rem;
     height: 0.1875rem;
+    margin: 0;
     background-color: var(--white);
     border-radius: var(--radius-pill);
     transition: transform var(--transition-fast), opacity var(--transition-fast);

@@ -68,3 +68,12 @@ Les consignes portent sur la liste et la recherche de crèmeries (`/`), Mes crè
 | **Jacob Giasson** | Développement de `reviews.js` : ajout d’un avis sur la page de détails d’une crèmerie sans rechargement, puis retrait du formulaire après l’ajout. |
 | **Justin Bourdon** | Développement de `proximity.js` : tri des crèmeries du plus proche au plus éloigné, avec transmission de la latitude et de la longitude de l’utilisateur au serveur. Validation et aperçu des adresses d’image avec `decode()`. |
 | **Dmytro Makarenko** | Développement de `favoris.js` : ajout et retrait des favoris sans rechargement, mise à jour du libellé du bouton et de l’action du formulaire, puis affichage d’un message de confirmation. |
+
+## Étape 3 — Fonctionnalités avancées
+
+| Membre                     | Contribution                                                                                                              |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Justin Lachapelle-Lévesque | Adaptation de `/api/cities` au nouveau format JSON.                                                                       |
+| Dmytro Makarenko           | Validation du mot de passe lors de la création d’un compte.                                                               |
+| Jacob Giasson              | Développement de la recherche, du filtrage et du tri des crèmeries sur la page d’accueil.                                 |
+| Justin Bourdon             | Refactorisation du JavaScript existant, gestion des erreurs et utilisation de l’API `URL` pour la gestion des paramètres. |

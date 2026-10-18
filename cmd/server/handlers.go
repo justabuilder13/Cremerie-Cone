@@ -1,13 +1,64 @@
 package main
 
 import (
-	"errors"
-	"fmt"
-	"net/http"
-
 	"cone/internal/assert"
 	"cone/internal/models"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"mime"
+	"net/http"
+	"strings"
 )
+
+func (a *App) handleCitiesAPI(w http.ResponseWriter, r *http.Request) {
+	mediaType, _, err := mime.ParseMediaType(r.Header.Get("Content-Type"))
+	if err != nil || mediaType != "application/json" {
+		http.Error(w, "Content-Type must be application/json", http.StatusUnsupportedMediaType)
+		return
+	}
+
+	var input struct {
+		ProvinceID string `json:"province_id"`
+	}
+
+	decoder := json.NewDecoder(r.Body)
+	if err := decoder.Decode(&input); err != nil {
+		http.Error(w, "Invalid JSON", http.StatusBadRequest)
+		return
+	}
+
+	if err := decoder.Decode(&struct{}{}); err != io.EOF {
+		http.Error(w, "Invalid JSON", http.StatusBadRequest)
+		return
+	}
+
+	input.ProvinceID = strings.TrimSpace(input.ProvinceID)
+	if input.ProvinceID == "" {
+		http.Error(w, "Province ID is required", http.StatusBadRequest)
+		return
+	}
+
+	cityIDs, err := a.shops.GetCityIDsByProvince(input.ProvinceID)
+	if err != nil {
+		if errors.Is(err, models.ErrProvinceNotFound) {
+			http.Error(w, "Province not found", http.StatusNotFound)
+			return
+		}
+
+		a.logger.Error("failed to retrieve cities", "error", err)
+		http.Error(w, "Internal server error", http.StatusInternalServerError)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	if err := json.NewEncoder(w).Encode(struct {
+		CityIDs []int64 `json:"city_ids"`
+	}{CityIDs: cityIDs}); err != nil {
+		a.logger.Error("failed to encode cities response", "error", err)
+	}
+}
 
 func (a *App) handleHome(w http.ResponseWriter, r *http.Request) {
 	var form HomeForm

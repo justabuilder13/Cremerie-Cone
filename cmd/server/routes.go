@@ -9,17 +9,17 @@ func (a *App) routes() http.Handler {
 	docs := http.FileServer(http.Dir("cmd/server/docs"))
 
 	mux.Handle(
-    "GET /api/docs/",
-    http.StripPrefix("/api/docs/", docs),
-)
+		"GET /api/docs/",
+		http.StripPrefix("/api/docs/", docs),
+	)
 
 	mux.HandleFunc("GET /api/docs", func(w http.ResponseWriter, r *http.Request) {
-    http.Redirect(w, r, "/api/docs/", http.StatusMovedPermanently)
-})
+		http.Redirect(w, r, "/api/docs/", http.StatusMovedPermanently)
+	})
 
-mux.HandleFunc("GET /api/openapi.json", func(w http.ResponseWriter, r *http.Request) {
-    http.ServeFile(w, r, "cmd/server/docs/openapi.json")
-})
+	mux.HandleFunc("GET /api/openapi.json", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "cmd/server/docs/openapi.json")
+	})
 
 	static := http.FileServer(http.Dir("static"))
 	mux.Handle("GET /static/", http.StripPrefix("/static/", static))
@@ -30,6 +30,7 @@ mux.HandleFunc("GET /api/openapi.json", func(w http.ResponseWriter, r *http.Requ
 	mux.HandleFunc("GET /login", a.handleLogin)
 	mux.HandleFunc("POST /login", a.handleLoginPost)
 	mux.HandleFunc("GET /shops/{id}", a.handleShopDetail)
+	mux.HandleFunc("POST /api/cities", a.handleCitiesAPI)
 
 	mux.Handle("GET /shops/owned", a.requireAuthentication(http.HandlerFunc(a.handleOwnedShops)))
 	mux.Handle("GET /shops/favorites", a.requireAuthentication(http.HandlerFunc(a.handleFavoriteShops)))

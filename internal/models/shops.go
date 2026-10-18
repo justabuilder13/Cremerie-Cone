@@ -74,6 +74,47 @@ const (
 	SortByDate   SortOrder = "newest"
 )
 
+func (m *ShopModel) GetCityIDsByProvince(provinceID string) ([]int64, error) {
+	var provinceExists bool
+	err := m.DB.QueryRow(
+		"SELECT EXISTS(SELECT 1 FROM provinces WHERE id = ?)",
+		provinceID,
+	).Scan(&provinceExists)
+	if err != nil {
+		return nil, fmt.Errorf("check province %s exists: %w", provinceID, err)
+	}
+
+	if !provinceExists {
+		return nil, ErrProvinceNotFound
+	}
+
+	rows, err := m.DB.Query(`
+		SELECT id
+		FROM cities
+		WHERE province_id = ?
+		ORDER BY name COLLATE NOCASE, id
+	`, provinceID)
+	if err != nil {
+		return nil, fmt.Errorf("query city IDs for province %s: %w", provinceID, err)
+	}
+	defer rows.Close()
+
+	var cityIDs []int64
+	for rows.Next() {
+		var cityID int64
+		if err := rows.Scan(&cityID); err != nil {
+			return nil, fmt.Errorf("scan city ID for province %s: %w", provinceID, err)
+		}
+		cityIDs = append(cityIDs, cityID)
+	}
+
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("iterate city IDs for province %s: %w", provinceID, err)
+	}
+
+	return cityIDs, nil
+}
+
 func (m *ShopModel) All(filters Filters, order SortOrder) ([]Shop, error) {
 	if filters.CityID != 0 && !recordExists(m.DB, "cities", filters.CityID) {
 		return nil, ErrCityNotFound

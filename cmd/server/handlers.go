@@ -3,6 +3,7 @@ package main
 import (
 	"cone/internal/assert"
 	"cone/internal/models"
+	"cone/internal/validator"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -59,7 +60,49 @@ func (a *App) handleCitiesAPI(w http.ResponseWriter, r *http.Request) {
 		a.logger.Error("failed to encode cities response", "error", err)
 	}
 }
+func (a *App) handlePasswordValidateAPI(w http.ResponseWriter, r *http.Request) {
+	mediaType, _, err := mime.ParseMediaType(r.Header.Get("Content-Type"))
+	if err != nil || mediaType != "application/json" {
+		http.Error(w, "Content-Type must be application/json", http.StatusUnsupportedMediaType)
+		return
+	}
 
+	var input *struct {
+		Password string `json:"password"`
+	}
+
+	decoder := json.NewDecoder(r.Body)
+	if err := decoder.Decode(&input); err != nil || input == nil {
+		http.Error(w, "Invalid JSON", http.StatusBadRequest)
+		return
+	}
+
+	if err := decoder.Decode(&struct{}{}); err != io.EOF {
+		http.Error(w, "Invalid JSON", http.StatusBadRequest)
+		return
+	}
+
+	var v validator.Validator
+	validatePassword(&v, "password", input.Password)
+
+	status := http.StatusOK
+	if !v.Valid() {
+		status = http.StatusUnprocessableEntity
+	}
+
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(status)
+
+	if err := json.NewEncoder(w).Encode(struct {
+		Valid       bool              `json:"valid"`
+		FieldErrors map[string]string `json:"field_errors,omitempty"`
+	}{
+		Valid:       v.Valid(),
+		FieldErrors: v.FieldErrors,
+	}); err != nil {
+		a.logger.Error("failed to encode password validation response", "error", err)
+	}
+}
 func (a *App) handleHome(w http.ResponseWriter, r *http.Request) {
 	var form HomeForm
 	if err := a.decodeGetForm(r, &form); err != nil {

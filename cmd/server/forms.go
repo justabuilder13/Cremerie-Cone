@@ -144,13 +144,17 @@ var (
 	digitRX     = regexp.MustCompile(`[0-9]`)
 )
 
+func validatePassword(v *validator.Validator, field, password string) {
+	v.CheckField(validator.NotBlank(password), field, passwordRequiredMsg)
+	v.CheckField(validator.MinChars(password, minPasswordChars), field, fmt.Sprintf(passwordTooShortMsg, minPasswordChars))
+	v.CheckField(validator.MaxChars(password, maxPasswordChars), field, fmt.Sprintf(passwordTooLongMsg, maxPasswordChars))
+	v.CheckField(validator.Matches(password, uppercaseRX) && validator.Matches(password, digitRX), field, passwordComplexityMsg)
+}
+
 func (f *userPasswordForm) Validate() {
 	f.CheckField(validator.NotBlank(f.OldPassword), "old_password", currentPasswordRequiredMsg)
 	f.CheckField(validator.MaxChars(f.OldPassword, maxPasswordChars), "old_password", fmt.Sprintf(passwordTooLongMsg, maxPasswordChars))
-	f.CheckField(validator.NotBlank(f.NewPassword), "new_password", passwordRequiredMsg)
-	f.CheckField(validator.MinChars(f.NewPassword, minPasswordChars), "new_password", fmt.Sprintf(passwordTooShortMsg, minPasswordChars))
-	f.CheckField(validator.MaxChars(f.NewPassword, maxPasswordChars), "new_password", fmt.Sprintf(passwordTooLongMsg, maxPasswordChars))
-	f.CheckField(validator.Matches(f.NewPassword, uppercaseRX) && validator.Matches(f.NewPassword, digitRX), "new_password", passwordComplexityMsg)
+	validatePassword(&f.Validator, "new_password", f.NewPassword)
 	f.CheckField(validator.NotBlank(f.PasswordConfirmation), "password_confirmation", passwordRequiredMsg)
 	f.CheckField(validator.MaxChars(f.PasswordConfirmation, maxPasswordChars), "password_confirmation", fmt.Sprintf(passwordTooLongMsg, maxPasswordChars))
 	f.CheckField(f.PasswordConfirmation == f.NewPassword, "password_confirmation", passwordConfirmationMismatchMsg)
@@ -167,10 +171,7 @@ func (f *registerForm) Validate() {
 	f.CheckField(validator.NotBlank(f.Name), "name", nameRequiredMsg)
 	f.CheckField(validator.NotBlank(f.Email), "email", emailRequiredMsg)
 	f.CheckField(validator.Matches(f.Email, validator.EmailRX), "email", invalidEmailMsg)
-	f.CheckField(validator.NotBlank(f.Password), "password", passwordRequiredMsg)
-	f.CheckField(validator.MinChars(f.Password, minPasswordChars), "password", fmt.Sprintf(passwordTooShortMsg, minPasswordChars))
-	f.CheckField(validator.MaxChars(f.Password, maxPasswordChars), "password", fmt.Sprintf(passwordTooLongMsg, maxPasswordChars))
-	f.CheckField(validator.Matches(f.Password, uppercaseRX) && validator.Matches(f.Password, digitRX), "password", passwordComplexityMsg)
+	validatePassword(&f.Validator, "password", f.Password)
 }
 
 func (a *App) decodeGetForm(r *http.Request, dst any) error {

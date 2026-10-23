@@ -2,6 +2,7 @@
 
 {{ define "scripts" }}
 <script type="module" src="/static/js/password.js"></script>
+<script type="module" src="/static/js/password-validation.js"></script>
 {{ end }}
 
 {{ define "main" }}
@@ -82,12 +83,19 @@
                         id="password"
                         name="password"
                         autocomplete="new-password"
-                        aria-describedby="password-hint{{ if index .FieldErrors "password" }} password-error{{ end }}"
+                        aria-describedby="password-hint password-validation-feedback{{ if index .FieldErrors "password" }} password-error{{ end }}"
                         {{ if index .FieldErrors "password" }}
                             aria-invalid="true"
                         {{ end }}
                         required
                     >
+                    <p
+                        class="password-validation-feedback"
+                        id="password-validation-feedback"
+                        aria-live="polite"
+                        aria-atomic="true"
+                        hidden
+                    ></p>
                     {{ with index .FieldErrors "password" }}
                         <p class="form-error" id="password-error">{{ . }}</p>
                     {{ end }}

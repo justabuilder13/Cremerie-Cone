@@ -191,10 +191,40 @@
     outline-offset: 0.25rem;
     border-radius: 0.125rem;
 }
+/* Validation progressive du mot de passe */
 
+.password-validation-feedback {
+    margin: var(--space-2xs) 0 0;
+
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.password-validation-feedback[data-state="valid"] {
+    color: #276749;
+}
+
+.password-validation-feedback[data-state="invalid"],
+.password-validation-feedback[data-state="error"] {
+    color: var(--color-focus);
+}
+
+.auth-form input[aria-invalid="false"] {
+    border-color: #276749;
+    box-shadow: 0 0 0 0.1875rem rgba(39, 103, 73, 0.18);
+}
 
 /* Mode sombre */
 
+body.darkmode .password-validation-feedback[data-state="valid"] {
+    color: #9ae6b4;
+}
+
+body.darkmode .auth-form input[aria-invalid="false"] {
+    border-color: #9ae6b4;
+    box-shadow: 0 0 0 0.1875rem rgba(154, 230, 180, 0.2);
+}
 body.darkmode .auth-intro__note,
 body.darkmode .auth-form .form-errors {
     background: rgba(240, 128, 128, 0.1);

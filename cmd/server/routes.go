@@ -31,6 +31,7 @@ func (a *App) routes() http.Handler {
 	mux.HandleFunc("POST /login", a.handleLoginPost)
 	mux.HandleFunc("GET /shops/{id}", a.handleShopDetail)
 	mux.HandleFunc("POST /api/cities", a.handleCitiesAPI)
+	mux.HandleFunc("POST /api/account/password/validate", a.handlePasswordValidateAPI)
 
 	mux.Handle("GET /shops/owned", a.requireAuthentication(http.HandlerFunc(a.handleOwnedShops)))
 	mux.Handle("GET /shops/favorites", a.requireAuthentication(http.HandlerFunc(a.handleFavoriteShops)))

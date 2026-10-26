@@ -1,47 +1,132 @@
+/**
+ * Détermine la position actuelle de l'utilisateur.
+ *
+ * @returns {Promise<GeolocationPosition>}
+ */
 function getCurrentPosition() {
-  // transforme geolocation en Promise
   return new Promise((resolve, reject) => {
-    navigator.geolocation.getCurrentPosition(resolve, reject);
+    navigator.geolocation.getCurrentPosition(
+      (position) => resolve(position),
+      (error) => reject(error),
+    );
   });
 }
 
+/**
+ * Ajoute l'option de tri par proximité.
+ *
+ * @param {HTMLSelectElement} sortSelect
+ * @returns {void}
+ */
 function addProximityOption(sortSelect) {
-  const option = document.createElement("option");
+  const existingOption = sortSelect.querySelector('option[value="proximity"]');
 
+  if (existingOption !== null) {
+    return;
+  }
+
+  const option = document.createElement("option");
   option.value = "proximity";
   option.textContent = "Proximité";
 
   sortSelect.append(option);
 }
 
-async function submitWithPosition(form) {
+/**
+ * Construit l'URL de recherche à partir du formulaire
+ * et de la position de l'utilisateur.
+ *
+ * @param {HTMLFormElement} form
+ * @param {GeolocationPosition} position
+ * @returns {URL}
+ */
+function createProximityURL(form, position) {
+  const url = new URL(form.action);
+  const formData = new FormData(form);
+
+  for (const [name, value] of formData) {
+    url.searchParams.append(name, value);
+  }
+
+  url.searchParams.set("latitude", position.coords.latitude);
+
+  url.searchParams.set("longitude", position.coords.longitude);
+
+  return url;
+}
+
+/**
+ * Crée l'élément utilisé pour afficher les erreurs.
+ *
+ * @param {HTMLFormElement} form
+ * @returns {HTMLParagraphElement}
+ */
+function createErrorElement(form) {
+  const errorElement = document.createElement("p");
+
+  errorElement.id = "proximity-error";
+  errorElement.setAttribute("role", "alert");
+  errorElement.hidden = true;
+
+  form.prepend(errorElement);
+
+  return errorElement;
+}
+
+/**
+ * Efface l'erreur de géolocalisation.
+ *
+ * @param {HTMLParagraphElement} errorElement
+ * @returns {void}
+ */
+function clearPositionError(errorElement) {
+  errorElement.textContent = "";
+  errorElement.hidden = true;
+}
+
+/**
+ * Affiche une erreur de géolocalisation.
+ *
+ * @param {HTMLParagraphElement} errorElement
+ * @returns {void}
+ */
+function displayPositionError(errorElement) {
+  errorElement.textContent =
+    "Impossible d’obtenir votre position. Vérifiez que la géolocalisation est autorisée.";
+
+  errorElement.hidden = false;
+}
+
+/**
+ * Soumet la recherche avec la position de l'utilisateur.
+ *
+ * @param {HTMLFormElement} form
+ * @param {HTMLParagraphElement} errorElement
+ * @returns {Promise<void>}
+ */
+async function submitWithPosition(form, errorElement) {
+  clearPositionError(errorElement);
+
   try {
-    // attend d'avoir la position
     const position = await getCurrentPosition();
+    const url = createProximityURL(form, position);
 
-    const url = new URL(form.action);
-    const formData = new FormData(form);
-
-    // remet les données du formulaire dans l'url
-    for (const [name, value] of formData) {
-      url.searchParams.append(name, value);
-    }
-
-    // ajoute la position
-    url.searchParams.set("latitude", position.coords.latitude);
-    url.searchParams.set("longitude", position.coords.longitude);
-
-    location.href = url;
+    location.href = url.href;
   } catch (error) {
-    console.error("Impossible d'obtenir la position.", error);
+    displayPositionError(errorElement);
+    console.error(error);
   }
 }
 
-function initializeProximity() {
+/**
+ * Initialise le tri par proximité.
+ *
+ * @returns {void}
+ */
+function main() {
   const sortSelect = document.querySelector("#sort");
   const form = document.querySelector(".shop-search");
 
-  // vérifie que les éléments sont présent
   if (
     !(sortSelect instanceof HTMLSelectElement) ||
     !(form instanceof HTMLFormElement)
@@ -51,17 +136,20 @@ function initializeProximity() {
 
   addProximityOption(sortSelect);
 
+  const errorElement = createErrorElement(form);
+
+  sortSelect.addEventListener("change", () => {
+    clearPositionError(errorElement);
+  });
+
   form.addEventListener("submit", (event) => {
-    // les autres tris fonctionnent normalement
     if (sortSelect.value !== "proximity") {
       return;
     }
 
-    // attend la position avant d'envoyer
     event.preventDefault();
-    submitWithPosition(form);
+    submitWithPosition(form, errorElement);
   });
 }
 
-initializeProximity();
-// et voila
+main();

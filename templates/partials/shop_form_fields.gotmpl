@@ -3,47 +3,39 @@
 {{ $root := . }}
 {{ $form := .Form }}
 
-{{ with $form.NonFieldErrors }}
-	<ul class="form-errors">
-		{{ range . }}
-			<li>{{ . }}</li>
-		{{ end }}
-	</ul>
-{{ end }}
+{{ template "form-errors" $form.NonFieldErrors }}
 
 <div class="shop-form-layout">
 	<div class="shop-form-layout__left">
-		<div class="shop-form__field">
+		<div class="form-field">
 			<label for="name">Nom</label>
 			<input
 				type="text"
 				id="name"
 				name="name"
 				value="{{ $form.Name }}"
-				required
-			>
+				required>
 
 			{{ with index $form.FieldErrors "name" }}
 				<p class="form-error">{{ . }}</p>
 			{{ end }}
 		</div>
 
-		<div class="shop-form__field">
+		<div class="form-field">
 			<label for="street-address">Adresse</label>
 			<input
 				type="text"
 				id="street-address"
 				name="street_address"
 				value="{{ $form.StreetAddress }}"
-				required
-			>
+				required>
 
 			{{ with index $form.FieldErrors "street_address" }}
 				<p class="form-error">{{ . }}</p>
 			{{ end }}
 		</div>
 
-		<div class="shop-form__field">
+		<div class="form-field">
 			<label for="city">Ville</label>
 			<select id="city" name="city_id" required>
 				<option value="">Choisir une ville</option>
@@ -51,8 +43,7 @@
 				{{ range $root.Cities }}
 					<option
 						value="{{ .ID }}"
-						{{ if eq $form.CityID .ID }}selected{{ end }}
-					>
+						{{ if eq $form.CityID .ID }}selected{{ end }}>
 						{{ .Name }}
 					</option>
 				{{ end }}
@@ -63,7 +54,7 @@
 			{{ end }}
 		</div>
 
-		<div class="shop-form__field">
+		<div class="form-field">
 			<label for="province">Province</label>
 			<select id="province" name="province_id" required>
 				<option value="">Choisir une province</option>
@@ -71,8 +62,7 @@
 				{{ range $root.Provinces }}
 					<option
 						value="{{ .ID }}"
-						{{ if eq $form.ProvinceID .ID }}selected{{ end }}
-					>
+						{{ if eq $form.ProvinceID .ID }}selected{{ end }}>
 						{{ .Name }}
 					</option>
 				{{ end }}
@@ -85,14 +75,13 @@
 	</div>
 
 	<div class="shop-form-layout__right">
-		<div class="shop-form__field shop-form__field--description">
+		<div class="form-field shop-form__field--description">
 			<label for="description">Description</label>
 
 			<textarea
 				id="description"
 				name="description"
-				rows="8"
-			>{{ $form.Description }}</textarea>
+				rows="8">{{ $form.Description }}</textarea>
 
 			{{ with index $form.FieldErrors "description" }}
 				<p class="form-error">{{ . }}</p>
@@ -104,19 +93,30 @@
 {{ template "shop-image-fields" $form }}
 
 {{ with .Categories }}
-	<fieldset class="shop-form__categories">
+	<fieldset class="form-choices">
 		<legend>Catégories (au moins une)</legend>
 
 		{{ range . }}
-			<div>
+			<div class="choice">
 				<input
 					type="checkbox"
 					id="category-{{ .ID }}"
 					name="categories"
 					value="{{ .ID }}"
-					{{ if $form.HasCategory .ID }}checked{{ end }}
-				>
+					{{ if $form.HasCategory .ID }}checked{{ end }}>
 				<label for="category-{{ .ID }}">
+					<svg
+						viewBox="0 0 16 16"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.6"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true">
+						<path class="filter-plus" d="M8 3v10M3 8h10"></path>
+						<path class="filter-check" d="m3 8 3 3 7-7"></path>
+					</svg>
+
 					{{ .Name }}
 				</label>
 			</div>

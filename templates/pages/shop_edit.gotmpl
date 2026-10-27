@@ -1,52 +1,34 @@
 {{ define "title" }}Modifier {{ .Shop.Name }}{{ end }}
 
-
 {{ define "scripts" }}
 <script type="module" src="/static/js/images.js"></script>
 <script type="module" src="/static/js/image-preview.js"></script>
 <script type="module" src="/static/js/cities.js"></script>
 {{ end }}
 
-
 {{ define "main" }}
-
 <h1>Modifier {{ .Shop.Name }}</h1>
 
 <form
-	class="shop-form"
+	class="shop-form form-card"
 	method="post"
-	action="/shops/{{ .Shop.ID }}/edit"
->
+	action="/shops/{{ .Shop.ID }}/edit">
 	{{ template "shop-form-fields" . }}
 
-	<button type="submit">
-		Enregistrer les modifications
-	</button>
+	<div class="form-actions">
+		<button class="button" type="submit">Enregistrer les modifications</button>
+	</div>
 </form>
 
-<section
-	class="shop-delete"
-	aria-labelledby="shop-delete-title"
->
-	<h2 id="shop-delete-title">
-		Supprimer la crèmerie
-	</h2>
+<section class="shop-delete" aria-labelledby="shop-delete-title">
+	<h2 id="shop-delete-title">Supprimer la crèmerie</h2>
 
-	<p>
-		Cette action supprimera définitivement la crèmerie.
-	</p>
+	<p>Cette action supprimera définitivement la crèmerie.</p>
 
-	<form
-		method="post"
-		action="/shops/{{ .Shop.ID }}/delete"
-	>
-		<button
-			class="shop-delete__button"
-			type="submit"
-		>
+	<form method="post" action="/shops/{{ .Shop.ID }}/delete">
+		<button class="button button--danger" type="submit">
 			Supprimer la crèmerie
 		</button>
 	</form>
 </section>
-
 {{ end }}

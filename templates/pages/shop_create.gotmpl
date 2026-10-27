@@ -9,9 +9,11 @@
 {{ define "main" }}
 <h1>Ajouter une crèmerie</h1>
 
-<form class="shop-form" method="post" action="/shops/create">
+<form class="shop-form form-card" method="post" action="/shops/create">
 	{{ template "shop-form-fields" . }}
 
-	<button class="shop-form__submit" type="submit">Ajouter la crèmerie</button>
+	<div class="form-actions">
+		<button class="button" type="submit">Ajouter la crèmerie</button>
+	</div>
 </form>
 {{ end }}

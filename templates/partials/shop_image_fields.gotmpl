@@ -10,10 +10,9 @@
 			id="image1_url"
 			name="image1_url"
 			value="{{ .Image1URL }}"
-			required
-		>
+			required>
 		{{ with index .FieldErrors "image1_url" }}
-			<p>{{ . }}</p>
+			<p class="form-error">{{ . }}</p>
 		{{ end }}
 
 		<label for="image1_caption">Légende</label>
@@ -22,8 +21,7 @@
 			id="image1_caption"
 			name="image1_caption"
 			value="{{ .Image1Caption }}"
-			required
-		>
+			required>
 	</div>
 
 	<div>
@@ -33,10 +31,9 @@
 			type="url"
 			id="image2_url"
 			name="image2_url"
-			value="{{ .Image2URL }}"
-		>
+			value="{{ .Image2URL }}">
 		{{ with index .FieldErrors "image2_url" }}
-			<p>{{ . }}</p>
+			<p class="form-error">{{ . }}</p>
 		{{ end }}
 
 		<label for="image2_caption">Légende</label>
@@ -44,8 +41,7 @@
 			type="text"
 			id="image2_caption"
 			name="image2_caption"
-			value="{{ .Image2Caption }}"
-		>
+			value="{{ .Image2Caption }}">
 	</div>
 
 	<div>
@@ -55,10 +51,9 @@
 			type="url"
 			id="image3_url"
 			name="image3_url"
-			value="{{ .Image3URL }}"
-		>
+			value="{{ .Image3URL }}">
 		{{ with index .FieldErrors "image3_url" }}
-			<p>{{ . }}</p>
+			<p class="form-error">{{ . }}</p>
 		{{ end }}
 
 		<label for="image3_caption">Légende</label>
@@ -66,8 +61,7 @@
 			type="text"
 			id="image3_caption"
 			name="image3_caption"
-			value="{{ .Image3Caption }}"
-		>
+			value="{{ .Image3Caption }}">
 	</div>
 </fieldset>
 {{ end }}

@@ -41,6 +41,7 @@ function main() {
   const addButton = document.createElement("button");
 
   addButton.type = "button";
+  addButton.className = "button button--secondary";
   addButton.textContent = "Ajouter une image";
   addButton.hidden = numberOfImages === 3;
 
@@ -49,6 +50,7 @@ function main() {
   const removeButton = document.createElement("button");
 
   removeButton.type = "button";
+  removeButton.className = "button button--danger";
   removeButton.textContent = "Supprimer une image";
   removeButton.hidden = numberOfImages === 1;
 

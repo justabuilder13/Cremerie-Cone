@@ -3,14 +3,12 @@
 {{ define "main" }}
 <h1>Modifier le compte</h1>
 
-<form method="post" action="/user/edit">
+<form class="form-card form-card--narrow" method="post" action="/user/edit">
 
     {{ with .Form }}
-        {{ with .NonFieldErrors }}
-            <ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
-        {{ end }}
+        {{ template "form-errors" .NonFieldErrors }}
 
-        <div>
+        <div class="form-field">
             <label for="email">Courriel</label>
             <input
                 type="email"
@@ -18,12 +16,11 @@
                 name="email"
                 value="{{ .Email }}"
                 autocomplete="email"
-                required
-            >
-            {{ with index .FieldErrors "email" }}<p>{{ . }}</p>{{ end }}
+                required>
+            {{ with index .FieldErrors "email" }}<p class="form-error">{{ . }}</p>{{ end }}
         </div>
 
-        <div>
+        <div class="form-field">
             <label for="name">Nom</label>
             <input
                 type="text"
@@ -31,15 +28,18 @@
                 name="name"
                 value="{{ .Name }}"
                 autocomplete="name"
-                required
-            >
-            {{ with index .FieldErrors "name" }}<p>{{ . }}</p>{{ end }}
+                required>
+            {{ with index .FieldErrors "name" }}<p class="form-error">{{ . }}</p>{{ end }}
         </div>
     {{ end }}
 
-    <button type="submit">Enregistrer</button>
+    <div class="form-actions">
+        <button class="button" type="submit">Enregistrer</button>
+    </div>
 </form>
 
-<a href="/user/password">Modifier le mot de passe</a>
-<a href="/user/delete">Supprimer le compte</a>
+<div class="form-actions">
+    <a class="button button--secondary" href="/user/password">Modifier le mot de passe</a>
+    <a class="button button--danger" href="/user/delete">Supprimer le compte</a>
+</div>
 {{ end }}

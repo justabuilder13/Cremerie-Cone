@@ -2,9 +2,14 @@
 
 {{ define "main" }}
 <h1>Supprimer le compte</h1>
-<p>Cette action supprimera définitivement votre compte.</p>
 
-<form method="post" action="/user/delete">
-    <button type="submit">Supprimer le compte</button>
+<form class="form-card form-card--narrow" method="post" action="/user/delete">
+    <p>Cette action supprimera définitivement votre compte.</p>
+
+    <div class="form-actions">
+        <button class="button button--danger" type="submit">Supprimer le compte</button>
+        <a href="/user">Annuler</a>
+    </div>
 </form>
 {{ end }}
+

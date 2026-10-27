@@ -3,13 +3,21 @@
 {{ define "main" }}
 <h1>Détails du compte</h1>
 
-<dl>
-    <dt>Courriel</dt>
-    <dd>{{ .User.Email }}</dd>
+<section class="form-card form-card--narrow" aria-label="Informations du compte">
+    <dl class="account-details">
+        <div>
+            <dt>Courriel</dt>
+            <dd>{{ .User.Email }}</dd>
+        </div>
 
-    <dt>Nom</dt>
-    <dd>{{ .User.Name }}</dd>
-</dl>
+        <div>
+            <dt>Nom</dt>
+            <dd>{{ .User.Name }}</dd>
+        </div>
+    </dl>
 
-<a href="/user/edit">Modifier le compte</a>
+    <div class="form-actions">
+        <a class="button" href="/user/edit">Modifier le compte</a>
+    </div>
+</section>
 {{ end }}

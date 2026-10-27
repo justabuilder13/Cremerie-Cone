@@ -1,134 +1,113 @@
-const navigation = document.querySelector("nav");
+const header = document.querySelector("header");
 const search = document.querySelector(".shop-search #search");
 
-if (navigation && search) {
-    const mobile = window.matchMedia("(max-width: 48rem)");
-    const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    );
+if (header instanceof HTMLElement && search instanceof HTMLInputElement) {
+  const mobile = window.matchMedia("(max-width: 48rem)");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    const button = document.createElement("button");
+  const button = document.createElement("button");
 
-    button.type = "button";
-    button.className = "scroll-tool";
-    button.tabIndex = -1;
-    button.setAttribute("aria-hidden", "true");
+  button.type = "button";
+  button.className = "scroll-tool";
+  button.tabIndex = -1;
+  button.setAttribute("aria-hidden", "true");
 
-    button.innerHTML = `
-        <svg
-            class="scroll-tool__search"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            aria-hidden="true"
-        >
-            <circle cx="10.5" cy="10.5" r="6.5"></circle>
-            <path d="m16 16 4.5 4.5"></path>
-        </svg>
+  const label = document.createElement("span");
+  label.className = "scroll-tool__label";
+  label.textContent = "Rechercher";
 
-        <span class="scroll-tool__label">Rechercher</span>
+  const arrow = document.createElement("span");
+  arrow.className = "scroll-tool__arrow";
+  arrow.setAttribute("aria-hidden", "true");
+  arrow.textContent = "↑";
 
-        <svg
-            class="scroll-tool__arrow"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-        >
-            <path d="M12 19V5M5 12l7-7 7 7"></path>
-        </svg>
-    `;
+  button.append(label, arrow);
 
-    document.body.append(button);
+  document.body.append(button);
 
-    // Mesure la position de la navigation dans la page.
-    // Le seuil reste fixe pendant le défilement.
-    const header = navigation.closest("header") || navigation;
-    let threshold = 0;
-    let framePending = false;
-    let visible = false;
+  // Mesure la position de la navigation dans la page.
+  // Le seuil reste fixe pendant le défilement.
 
-    function measureThreshold() {
-        let element = header;
-        let top = 0;
+  let threshold = 0;
+  let framePending = false;
+  let visible = false;
 
-        while (element) {
-            top += element.offsetTop;
-            element = element.offsetParent;
-        }
+  function measureThreshold() {
+    let element = header;
+    let top = 0;
 
-        threshold = top + header.offsetHeight;
-        updateVisibility();
+    while (element) {
+      top += element.offsetTop;
+      element = element.offsetParent;
     }
 
-    function updateVisibility() {
-        framePending = false;
+    threshold = top + header.offsetHeight;
+    updateVisibility();
+  }
 
-        const shouldShow = window.scrollY > threshold;
+  function updateVisibility() {
+    framePending = false;
 
-        if (shouldShow === visible) return;
+    const shouldShow = window.scrollY > threshold;
 
-        visible = shouldShow;
+    if (shouldShow === visible) return;
 
-        // Évite de masquer un élément qui conserve le focus.
-        if (!visible && document.activeElement === button) {
-            button.blur();
-        }
+    visible = shouldShow;
 
-        button.classList.toggle("is-visible", visible);
-        button.tabIndex = visible ? 0 : -1;
-        button.setAttribute("aria-hidden", String(!visible));
+    // Évite de masquer un élément qui conserve le focus.
+    if (!visible && document.activeElement === button) {
+      button.blur();
     }
 
-    function scheduleUpdate() {
-        if (framePending) return;
+    button.classList.toggle("is-visible", visible);
+    button.tabIndex = visible ? 0 : -1;
+    button.setAttribute("aria-hidden", String(!visible));
+  }
 
-        framePending = true;
-        requestAnimationFrame(updateVisibility);
+  function scheduleUpdate() {
+    if (framePending) return;
+
+    framePending = true;
+    requestAnimationFrame(updateVisibility);
+  }
+
+  function updateLabel() {
+    const label = mobile.matches
+      ? "Rechercher une crèmerie"
+      : "Revenir en haut de la page";
+
+    button.setAttribute("aria-label", label);
+    button.title = label;
+  }
+
+  button.addEventListener("click", () => {
+    if (mobile.matches) {
+      // Le focus est donné directement au clic pour permettre
+      // l'ouverture du clavier sur mobile.
+      search.focus({ preventScroll: true });
+
+      search.scrollIntoView({
+        behavior: "instant",
+        block: "center",
+      });
+
+      return;
     }
 
-    function updateLabel() {
-        const label = mobile.matches
-            ? "Rechercher une crèmerie"
-            : "Revenir en haut de la page";
-
-        button.setAttribute("aria-label", label);
-        button.title = label;
-    }
-
-    button.addEventListener("click", () => {
-        if (mobile.matches) {
-            // Le focus est donné directement au clic pour permettre
-            // l'ouverture du clavier sur mobile.
-            search.focus({ preventScroll: true });
-
-            search.scrollIntoView({
-                behavior: "instant",
-                block: "center",
-            });
-
-            return;
-        }
-
-        window.scrollTo({
-            top: 0,
-            behavior: reducedMotion.matches ? "instant" : "smooth",
-        });
+    window.scrollTo({
+      top: 0,
+      behavior: reducedMotion.matches ? "instant" : "smooth",
     });
+  });
 
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", measureThreshold);
-    window.addEventListener("pageshow", measureThreshold);
-    mobile.addEventListener("change", updateLabel);
+  window.addEventListener("scroll", scheduleUpdate, { passive: true });
+  window.addEventListener("resize", measureThreshold);
+  window.addEventListener("pageshow", measureThreshold);
+  mobile.addEventListener("change", updateLabel);
 
-    const observer = new ResizeObserver(measureThreshold);
-    observer.observe(header);
+  const observer = new ResizeObserver(measureThreshold);
+  observer.observe(header);
 
-    updateLabel();
-    measureThreshold();
+  updateLabel();
+  measureThreshold();
 }

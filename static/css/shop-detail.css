@@ -1,3 +1,4 @@
+/* Page détails */
 .shop-page {
     --shop-panel: #fff6ef;
     --shop-soft: var(--peach-fuzz);
@@ -47,6 +48,7 @@ body.darkmode .shop-page {
     text-decoration: underline;
 }
 
+/* Titre et note */
 .shop-heading {
     align-items: flex-end;
     margin-bottom: clamp(1.75rem, 3vw, 2.75rem);
@@ -56,26 +58,8 @@ body.darkmode .shop-page {
     min-width: 0;
 }
 
-.shop-eyebrow {
-    margin: 0 0 1rem;
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    line-height: 1.6;
-    text-transform: uppercase;
-}
-
-.shop-eyebrow > span {
-    margin-inline: 0.5rem;
-}
-
 .shop-heading h1 {
-    max-width: 62rem;
     margin: 0;
-    font-size: clamp(2.75rem, 6.5vw, 5.5rem);
-    font-weight: 300;
-    line-height: 0.98;
-    letter-spacing: -0.045em;
     overflow-wrap: anywhere;
 }
 
@@ -86,7 +70,7 @@ body.darkmode .shop-page {
     margin-bottom: 0.25rem;
     padding: 1rem 1.25rem;
     background-color: var(--shop-soft);
-    border: 0.0625rem solid var(--color-border);
+    border: 1px solid var(--color-border);
     border-radius: 1.125rem;
     font-size: 0.8125rem;
     text-align: center;
@@ -99,7 +83,7 @@ body.darkmode .shop-page {
 }
 
 .shop-rating__value {
-    font-family: "ABC Maxi Round";
+    font-family: var(--font-display);
     font-size: 2rem;
     line-height: 1.2;
 }
@@ -110,13 +94,15 @@ body.darkmode .shop-page {
 
 .shop-rating__value small {
     margin-left: 0.25rem;
-    font: 0.875rem "Gotham";
+    font-size: 0.875rem;
+    font-family: var(--font-body);
 }
 
 .shop-rating--new {
     max-width: 12rem;
 }
 
+/* Photos */
 .shop-layout {
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
@@ -178,20 +164,6 @@ body.darkmode .shop-page {
     transform: scale(1.025);
 }
 
-.shop-photo__expand {
-    position: absolute;
-    inset-inline-end: 1rem;
-    inset-block-end: 1rem;
-    display: grid;
-    width: 2.75rem;
-    height: 2.75rem;
-    place-items: center;
-    color: var(--black-strawberry);
-    background-color: #fff6ef;
-    border-radius: 50%;
-    font-size: 1.25rem;
-}
-
 .shop-gallery figcaption {
     padding: 0.75rem 0.125rem 0;
     font-size: 0.75rem;
@@ -209,7 +181,7 @@ body.darkmode .shop-page {
     justify-content: center;
     padding: var(--space-lg);
     background-color: var(--shop-soft);
-    border: 0.0625rem solid var(--color-border);
+    border: 1px solid var(--color-border);
     border-radius: 1.5rem;
     text-align: center;
 }
@@ -222,30 +194,21 @@ body.darkmode .shop-page {
 
 .shop-gallery__empty p {
     margin-bottom: 0.75rem;
-    font-family: "ABC Maxi Round";
+    font-family: var(--font-display);
     font-size: 1.75rem;
     line-height: 1.2;
 }
 
-.shop-gallery__empty > span {
-    font-size: 0.875rem;
-}
-
+/* Infos */
 .shop-info {
     padding: clamp(1.5rem, 3vw, 2.5rem);
     background-color: var(--shop-panel);
-    border: 0.0625rem solid var(--color-border);
+    border: 1px solid var(--color-border);
     border-radius: 1.5rem;
-}
-
-.shop-about .shop-eyebrow {
-    margin-bottom: 0.75rem;
 }
 
 .shop-about h2 {
     margin-bottom: 1rem;
-    font-size: clamp(2rem, 3vw, 2.75rem);
-    letter-spacing: -0.035em;
 }
 
 .shop-description {
@@ -257,7 +220,7 @@ body.darkmode .shop-page {
 
 .shop-info h3 {
     margin: 0 0 0.875rem;
-    font-family: "Gotham",;
+    font-family: var(--font-body);
     font-size: 0.875rem;
     font-weight: 700;
     line-height: 1.5;
@@ -279,7 +242,7 @@ body.darkmode .shop-page {
 .shop-tags li {
     padding: 0.5rem 0.875rem;
     background-color: var(--shop-soft);
-    border: 0.0625rem solid var(--color-border);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-pill);
     font-size: 0.75rem;
     font-weight: 700;
@@ -296,7 +259,7 @@ body.darkmode .shop-page {
     gap: 1rem;
     margin-top: 1.75rem;
     padding-top: 1.75rem;
-    border-top: 0.0625rem solid var(--color-border);
+    border-top: 1px solid var(--color-border);
 }
 
 .shop-address > div:last-child {
@@ -346,6 +309,7 @@ body.darkmode .shop-page {
     margin: 0;
 }
 
+/* Boutons */
 .shop-page .shop-button {
     display: inline-flex;
     align-items: center;
@@ -353,25 +317,24 @@ body.darkmode .shop-page {
     gap: 0.75rem;
     width: 100%;
     max-width: 100%;
-    min-height: 3.25rem;
-    padding: 0.875rem 1.25rem;
-    color: #fff6ef;
-    background-color: var(--black-strawberry);
-    border: 0.0625rem solid transparent;
+    min-height: var(--control-height);
+    padding: 0 var(--space-sm);
+    color: var(--button-text);
+    background-color: var(--button-background);
+    border: 1px solid var(--button-background);
     border-radius: var(--radius-pill);
-    font-size: 0.875rem;
+    font-size: var(--text-base);
     font-weight: 700;
-    line-height: 1.5;
+    line-height: 1.2;
     text-align: center;
     text-decoration: none;
     white-space: normal;
     cursor: pointer;
-    transition: background-color var(--transition-fast), transform var(--transition-fast);
+    transition: background-color var(--transition-fast);
 }
 
 .shop-page .shop-button:hover {
-    background-color: #4a2028;
-    transform: translateY(-0.125rem);
+    background-color: var(--button-hover);
 }
 
 .shop-button svg {
@@ -389,14 +352,11 @@ body.darkmode .shop-page {
     fill: currentColor;
 }
 
-body.darkmode .shop-save .shop-button {
-    border-color: var(--color-border);
-}
-
+/* Avis */
 .shop-reviews {
     margin-top: clamp(3.5rem, 7vw, 6rem);
     padding-top: clamp(2rem, 4vw, 3rem);
-    border-top: 0.0625rem solid var(--color-border);
+    border-top: 1px solid var(--color-border);
     scroll-margin-top: 6rem;
 }
 
@@ -404,21 +364,15 @@ body.darkmode .shop-save .shop-button {
     margin-bottom: 2rem;
 }
 
-.shop-reviews__heading .shop-eyebrow {
-    margin-bottom: 0.75rem;
-}
-
 .shop-reviews h2 {
     margin-bottom: 0;
-    font-size: clamp(2rem, 4vw, 3.25rem);
-    letter-spacing: -0.035em;
 }
 
 .shop-review-count {
     flex-shrink: 0;
     padding: 0.625rem 1rem;
     background-color: var(--shop-soft);
-    border: 0.0625rem solid var(--color-border);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-pill);
     font-size: 0.8125rem;
 }
@@ -434,17 +388,13 @@ body.darkmode .shop-save .shop-button {
     padding: clamp(1.5rem, 3vw, 2rem);
     color: #fff6ef;
     background-color: var(--black-strawberry);
-    border: 0.0625rem solid var(--color-border);
+    border: 1px solid var(--color-border);
     border-radius: 1.5rem;
-}
-
-.shop-review-summary .shop-eyebrow {
-    color: var(--powder-blush);
 }
 
 .shop-review-summary__score {
     margin: 0 0 0.75rem;
-    font-family: "ABC Maxi Round";
+    font-family: var(--font-display);
     font-size: clamp(4rem, 7vw, 5.5rem);
     font-weight: 300;
     line-height: 1;
@@ -469,14 +419,6 @@ body.darkmode .shop-save .shop-button {
     font-size: 1.75rem;
 }
 
-.shop-review-summary__star {
-    display: block;
-    margin-bottom: 1rem;
-    color: var(--powder-blush);
-    font-size: 4rem;
-    line-height: 1;
-}
-
 .shop-page .shop-button--light {
     margin-top: 1.75rem;
     color: var(--black-strawberry);
@@ -493,6 +435,11 @@ body.darkmode .shop-save .shop-button {
     outline-color: var(--powder-blush);
 }
 
+.shop-review-summary .form-card {
+    margin: var(--space-sm) 0 0;
+    padding: var(--space-xs);
+}
+
 .shop-review-list {
     display: grid;
     gap: 1rem;
@@ -505,7 +452,7 @@ body.darkmode .shop-save .shop-button {
     min-width: 0;
     padding: clamp(1.25rem, 2.5vw, 2rem);
     background-color: var(--shop-panel);
-    border: 0.0625rem solid var(--color-border);
+    border: 1px solid var(--color-border);
     border-radius: 1.25rem;
 }
 
@@ -523,7 +470,7 @@ body.darkmode .shop-save .shop-button {
     color: var(--black-strawberry);
     background-color: var(--powder-blush);
     border-radius: 50%;
-    font-family: "ABC Maxi Round";
+    font-family: var(--font-display);
     font-size: 1.25rem;
     text-transform: uppercase;
 }
@@ -565,15 +512,8 @@ body.darkmode .shop-save .shop-button {
     align-self: stretch;
     align-content: center;
     padding: clamp(1.5rem, 4vw, 3rem);
-    border: 0.0625rem dashed var(--color-border);
+    border: 1px dashed var(--color-border);
     border-radius: 1.5rem;
-}
-
-.shop-reviews__empty h3 {
-    max-width: 26rem;
-    margin-bottom: 1rem;
-    font-size: 1.75rem;
-    line-height: 1.2;
 }
 
 .shop-reviews__empty p {
@@ -590,6 +530,7 @@ body.darkmode .shop-save .shop-button {
     white-space: nowrap;
 }
 
+/* Tablette */
 @media (max-width: 53.125rem) {
     .shop-heading {
         align-items: flex-start;
@@ -609,6 +550,7 @@ body.darkmode .shop-save .shop-button {
     }
 }
 
+/* Mobile */
 @media (max-width: 38.75rem) {
     .shop-toolbar {
         gap: 0.25rem 1rem;
@@ -618,11 +560,8 @@ body.darkmode .shop-save .shop-button {
 
     .shop-heading {
         flex-direction: column;
+        align-items: center;
         gap: 1.25rem;
-    }
-
-    .shop-heading h1 {
-        font-size: clamp(2.75rem, 12vw, 4rem);
     }
 
     .shop-rating {

@@ -1,56 +1,99 @@
-//premiere etape ce que je dois faire, 1 chap d<image visible, ajouter champ avec java, supprimer champ js et respecter minimum 1 maximum 3
+main();
 
-const image1 = document.querySelector("#image1_url");
-const fieldset = image1.closest("fieldset");
-const imageFields = fieldset.querySelectorAll("div");
+/**
+ * Initialise l'ajout et la suppression des champs d'image.
+ *
+ * @returns {void}
+ */
+function main() {
+  const image1 = document.querySelector("#image1_url");
 
-let numberOfImages = 1;
+  if (!(image1 instanceof HTMLInputElement)) {
+    return;
+  }
 
-imageFields[1].hidden = true;
-imageFields[2].hidden = true;
-// etape 2 add bouton add image en cliquand bouton (note perso utilité,
-//quand click sur bouton ajouter une image, ça affiche image 2, reclique meme bouton
-// et Choix image 3 apparait, impossible afficher une 4ieme image
-const addButton = document.createElement("button");
-addButton.type = "button";
-addButton.textContent = "Ajouter une image";
+  const fieldset = image1.closest("fieldset");
 
-fieldset.append(addButton);
+  if (!(fieldset instanceof HTMLFieldSetElement)) {
+    return;
+  }
 
-// console.log("images.js fonctionne"); test personnel pas besoin
+  const imageFields = fieldset.querySelectorAll("div");
 
-// etape 3 ici, ajouter - supprimer une image
-const removeButton = document.createElement("button");
-removeButton.type = "button";
-removeButton.textContent = "Supprimer une image";
-removeButton.hidden = true;
+  if (imageFields.length !== 3) {
+    return;
+  }
 
-fieldset.append(removeButton);
+  let numberOfImages = 1;
 
-//etape 4 apparaitre - supprimer lors ajout
-addButton.addEventListener("click", () => {
-  if (numberOfImages < 3) {
+  for (let index = 1; index < 3; index++) {
+    const input = imageFields[index].querySelector('input[type="url"]');
+
+    if (input instanceof HTMLInputElement && input.value.trim() !== "") {
+      numberOfImages = index + 1;
+    }
+  }
+
+  for (let index = 1; index < 3; index++) {
+    imageFields[index].hidden = index >= numberOfImages;
+  }
+
+  const addButton = document.createElement("button");
+
+  addButton.type = "button";
+  addButton.textContent = "Ajouter une image";
+  addButton.hidden = numberOfImages === 3;
+
+  fieldset.append(addButton);
+
+  const removeButton = document.createElement("button");
+
+  removeButton.type = "button";
+  removeButton.textContent = "Supprimer une image";
+  removeButton.hidden = numberOfImages === 1;
+
+  fieldset.append(removeButton);
+
+  addButton.addEventListener("click", () => {
+    if (numberOfImages >= 3) {
+      return;
+    }
+
     imageFields[numberOfImages].hidden = false;
     numberOfImages++;
+
+    addButton.hidden = numberOfImages === 3;
     removeButton.hidden = false;
-  }
+  });
 
-  if (numberOfImages === 3) {
-    addButton.hidden = true;
-  }
-});
+  removeButton.addEventListener("click", () => {
+    if (numberOfImages <= 1) {
+      return;
+    }
 
-removeButton.hidden = false;
-
-//etape 5 devoir programmer suppression
-removeButton.addEventListener("click", () => {
-  if (numberOfImages > 1) {
     numberOfImages--;
-    imageFields[numberOfImages].hidden = true;
-    addButton.hidden = false;
-  }
 
-  if (numberOfImages === 1) {
-    removeButton.hidden = true;
-  }
-});
+    const imageField = imageFields[numberOfImages];
+
+    imageField.hidden = true;
+
+    const inputs = imageField.querySelectorAll("input");
+
+    for (const input of inputs) {
+      if (input instanceof HTMLInputElement) {
+        input.value = "";
+        input.setCustomValidity("");
+      }
+    }
+
+    const preview = imageField.querySelector("img[data-preview-for]");
+
+    if (preview instanceof HTMLImageElement) {
+      preview.removeAttribute("src");
+      preview.hidden = true;
+    }
+
+    addButton.hidden = false;
+    removeButton.hidden = numberOfImages === 1;
+  });
+}

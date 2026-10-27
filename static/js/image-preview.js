@@ -18,7 +18,7 @@ async function updateImagePreview(input) {
   if (!(preview instanceof HTMLImageElement)) {
     preview = document.createElement("img");
     preview.dataset.previewFor = input.id;
-    preview.alt = "Aperçu l'image";
+    preview.alt = "Aperçu de l'image";
     preview.hidden = true;
 
     input.after(preview);
@@ -36,20 +36,20 @@ async function updateImagePreview(input) {
   image.src = url;
 
   try {
-    // attend de voir si l'image peut être décoder
     await image.decode();
 
     preview.src = url;
     preview.hidden = false;
     input.setCustomValidity("");
   } catch {
-    // url n'est pas une image valide
     preview.removeAttribute("src");
     preview.hidden = true;
+
     input.setCustomValidity("L'adresse ne contient pas une image valide.");
+
+    input.reportValidity();
   }
 }
-
 /**
  * Initialise les aperçus des images.
  *
@@ -67,12 +67,12 @@ function initializeImagePreviews() {
 
     // vérifie l'image quand l'url change
     input.addEventListener("change", () => {
-      void updateImagePreview(input);
+      updateImagePreview(input);
     });
 
     // affiche aussi les images déja présente
     if (input.value.trim()) {
-      void updateImagePreview(input);
+      updateImagePreview(input);
     }
   }
 }

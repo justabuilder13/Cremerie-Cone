@@ -1,3 +1,4 @@
+/* Bouton flottant */
 .scroll-tool {
     position: fixed;
     inset-inline-end: max(1.25rem, env(safe-area-inset-right));
@@ -13,13 +14,13 @@
     height: 3.5rem;
     padding: 0;
 
-    color: #ffffff;
-    background: #33141a;
+    color: var(--white);
+    background: var(--black-strawberry);
     border: 1px solid rgb(255 255 255 / 18%);
     border-radius: 50%;
     box-shadow: 0 6px 24px rgb(0 0 0 / 16%);
 
-    font-family: "Gotham";
+    font-family: var(--font-body);
     font-size: 0.9375rem;
     font-weight: 700;
     line-height: 1;
@@ -63,9 +64,10 @@
     transform: scale(0.96);
 }
 
+/* Mode sombre */
 body.darkmode .scroll-tool {
-    color: #33141a;
-    background: #fff6ef;
+    color: var(--black-strawberry);
+    background: var(--foreground);
     border-color: transparent;
 }
 
@@ -75,13 +77,14 @@ body.darkmode .scroll-tool {
     }
 }
 
-@media (max-width: 48rem) {
+/* Tablette et mobile */
+@media (max-width: 53.125rem) {
     .scroll-tool {
         width: auto;
-        min-height: 3.25rem;
+        min-height: var(--control-height);
         height: auto;
         padding: 1rem 1.25rem;
-        border-radius: 999px;
+        border-radius: var(--radius-pill);
     }
 
     .scroll-tool__arrow {

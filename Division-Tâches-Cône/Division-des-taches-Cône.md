@@ -38,6 +38,14 @@ Les consignes portent sur la liste et la recherche de crèmeries (`/`), Mes crè
 | **Jacob Giasson** | Ajouter une crèmerie (/shops/create) , qui permet aux utilisateurs d’ajouter une nouvelle crèmerie avec ses informations dans la base de données. |
 | **Dmytro Makarenko** | Se connecter (/login) et créer un compte (/register) , permettre aux utilisateurs de créer un compte et de se connecter pour accéder aux fonctionnalités réservées aux membres. |
 
+## Étape 4 - Intégration des pages UX/UI
+
+| Membre                     | Contribution                                                                                 |
+| -------------------------- | -------------------------------------------------------------------------------------------- |
+| Justin Lachapelle-Lévesque | Détails d’une crèmerie (\`/shops/{id}\`) + Écrire un avis (\`/shops/{id}/reviews/create\`).  |
+| Dmytro Makarenko            | Détails du compte (\`/user\`) + Modifier le compte (\`/user/edit\`).                        |
+| Jacob Giasson               | Modifier le mot de passe (\`/user/password\`) + Supprimer le compte (\`/user/delete\`).     |
+
 > **NOTE :** Justin Bourdon ne fait pas partie de l’équipe UX/UI. Sa contribution concerne uniquement le volet programmation ci-dessous.
 
 ---
@@ -77,3 +85,12 @@ Les consignes portent sur la liste et la recherche de crèmeries (`/`), Mes crè
 | Dmytro Makarenko           | Validation du mot de passe lors de la création d’un compte.                                                               |
 | Jacob Giasson              | Développement de la recherche, du filtrage et du tri des crèmeries sur la page d’accueil.                                 |
 | Justin Bourdon             | Refactorisation du JavaScript existant, gestion des erreurs et utilisation de l’API `URL` pour la gestion des paramètres. |
+
+## Étape 4 - Création d’éléments personnalisés réutilisables en JavaScript
+
+| Membre                     | Contribution                                                                                                              |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Jacob Giasson              | <password-toggle> : afficher et masquer le mot de passe.                                                                  |
+| Dmytro Makarenko           | <image-preview> : aperçu d'image à partir d'une URL + <repeatable-fields> : ajout et suppression de champs répétés.       |
+| Justin Lachapelle-Lévesque | <search-history> : historique de recherche persistant + <favorite-toggle> : ajout et retrait de favoris sans rechargement.|
+| Justin Bourdon             | <live-search> : recherche, filtrage et tri sans rechargement.                                                             |

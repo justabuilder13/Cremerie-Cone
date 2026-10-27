@@ -1,7 +1,17 @@
 {{ define "messages" }}
 {{ with .Flash }}
-    <div role="status">
+    <div class="flash-message" role="status">
         <p>{{ . }}</p>
     </div>
+{{ end }}
+{{ end }}
+
+{{ define "form-errors" }}
+{{ with . }}
+    <ul class="form-errors" role="alert">
+        {{ range . }}
+            <li>{{ . }}</li>
+        {{ end }}
+    </ul>
 {{ end }}
 {{ end }}

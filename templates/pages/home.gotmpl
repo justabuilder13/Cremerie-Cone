@@ -8,10 +8,10 @@
 {{ end }}
 
 {{ define "main" }}
-<h1 class="search-title">Trouvez votre crèmerie.</h1>
+<h1>Trouvez votre crèmerie.</h1>
 
 <form class="shop-search" method="get" action="/" role="search">
-	<div class="shop-search__field shop-search__query">
+	<div class="form-field shop-search__query">
 		<label for="search">Rechercher</label>
 
 		<input
@@ -21,11 +21,10 @@
 			value="{{ .Form.Search }}"
 			placeholder="Nom d’une crèmerie"
 			autocomplete="off"
-			enterkeyhint="search"
-		>
+			enterkeyhint="search">
 	</div>
 
-	<div class="shop-search__field shop-search__city">
+	<div class="form-field">
 		<label for="city">Ville</label>
 
 		<select id="city" name="city_id">
@@ -34,23 +33,21 @@
 			{{ range .Cities }}
 				<option
 					value="{{ .ID }}"
-					{{ if eq $.Form.CityID .ID }}selected{{ end }}
-				>
+					{{ if eq $.Form.CityID .ID }}selected{{ end }}>
 					{{ .Name }}
 				</option>
 			{{ end }}
 		</select>
 	</div>
 
-	<button class="shop-search__submit" type="submit">
+	<button class="button shop-search__submit" type="submit">
 		<svg
 			viewBox="0 0 24 24"
 			fill="none"
 			stroke="currentColor"
 			stroke-width="1.8"
 			stroke-linecap="round"
-			aria-hidden="true"
-		>
+			aria-hidden="true">
 			<circle cx="10.5" cy="10.5" r="6.5"></circle>
 			<path d="m16 16 4.5 4.5"></path>
 		</svg>
@@ -58,18 +55,17 @@
 		Rechercher
 	</button>
 
-	<fieldset class="shop-search__categories">
+	<fieldset class="form-choices shop-search__categories">
 		<legend>Catégories</legend>
 
 		{{ range .Categories }}
-			<div class="shop-search__category">
+			<div class="choice">
 				<input
 					type="checkbox"
 					id="category-{{ .ID }}"
 					name="categories"
 					value="{{ .ID }}"
-					{{ if $.Form.HasCategory .ID }}checked{{ end }}
-				>
+					{{ if $.Form.HasCategory .ID }}checked{{ end }}>
 
 				<label for="category-{{ .ID }}">
 					<svg
@@ -79,8 +75,7 @@
 						stroke-width="1.6"
 						stroke-linecap="round"
 						stroke-linejoin="round"
-						aria-hidden="true"
-					>
+						aria-hidden="true">
 						<path class="filter-plus" d="M8 3v10M3 8h10"></path>
 						<path class="filter-check" d="m3 8 3 3 7-7"></path>
 					</svg>
@@ -98,22 +93,19 @@
 			<select id="sort" name="sort">
 				<option
 					value="name"
-					{{ if eq .Form.Sort "name" }}selected{{ end }}
-				>
+					{{ if eq .Form.Sort "name" }}selected{{ end }}>
 					Nom : A à Z
 				</option>
 
 				<option
 					value="rating"
-					{{ if eq .Form.Sort "rating" }}selected{{ end }}
-				>
+					{{ if eq .Form.Sort "rating" }}selected{{ end }}>
 					Mieux notées
 				</option>
 
 				<option
 					value="newest"
-					{{ if eq .Form.Sort "newest" }}selected{{ end }}
-				>
+					{{ if eq .Form.Sort "newest" }}selected{{ end }}>
 					Plus récentes
 				</option>
 			</select>

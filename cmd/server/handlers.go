@@ -141,6 +141,43 @@ func (a *App) handleHome(w http.ResponseWriter, r *http.Request) {
 	a.render(w, http.StatusOK, "home.gotmpl", data)
 }
 
+func (a *App) handleShopsAPI(w http.ResponseWriter, r *http.Request) {
+	var form HomeForm
+	if err := a.decodeGetForm(r, &form); err != nil {
+		http.Error(w, "Invalid filters", http.StatusBadRequest)
+		return
+	}
+	if form.Sort == "" {
+		form.Sort = string(models.SortByName)
+	}
+
+	form.Validate()
+	if !form.Valid() {
+		http.Error(w, "Invalid filters", http.StatusBadRequest)
+		return
+	}
+
+	shops, err := a.shops.All(models.Filters{
+		Search:      form.Search,
+		CityID:      form.CityID,
+		CategoryIDs: form.Categories,
+	}, models.SortOrder(form.Sort))
+	if err != nil {
+		if errors.Is(err, models.ErrCityNotFound) || errors.Is(err, models.ErrCategoryNotFound) {
+			http.Error(w, "Invalid filters", http.StatusBadRequest)
+			return
+		}
+		assert.Unreachable(err)
+	}
+
+	data := newShopsResponse(shops, a.shops.GetAllCategories(), a.shops.GetAllCities())
+
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	if err := json.NewEncoder(w).Encode(data); err != nil {
+		a.logger.Error("failed to encode shops response", "error", err)
+	}
+}
+
 func (a *App) handleOwnedShops(w http.ResponseWriter, r *http.Request) {
 	data := a.newTemplateData(r)
 	data.Shops = a.shops.Owned(a.authenticatedUserID(r))

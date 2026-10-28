@@ -25,6 +25,7 @@ func (a *App) routes() http.Handler {
 	mux.Handle("GET /static/", http.StripPrefix("/static/", static))
 
 	mux.HandleFunc("GET /{$}", a.handleHome)
+	mux.HandleFunc("GET /api/shops", a.handleShopsAPI)
 	mux.HandleFunc("GET /register", a.handleRegister)
 	mux.HandleFunc("POST /register", a.handleRegisterPost)
 	mux.HandleFunc("GET /login", a.handleLogin)

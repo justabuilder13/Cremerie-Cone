@@ -105,7 +105,9 @@ textarea::placeholder {
     opacity: 1;
 }
 
-[aria-invalid="true"] {
+input[aria-invalid="true"]:not([type="checkbox"]):not([type="radio"]),
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
     border-color: var(--color-focus);
 }
 

@@ -1,41 +1,82 @@
 {{ define "title" }}Écrire un avis sur {{ .Shop.Name }}{{ end }}
 
 {{ define "main" }}
-<h1>Écrire un avis sur {{ .Shop.Name }}</h1>
+<div class="review-page">
+    <a class="shop-back" href="/shops/{{ .Shop.ID }}">
+        ← Retour à la crèmerie
+    </a>
 
-<form class="form-card form-card--narrow" method="post" action="/shops/{{ .Shop.ID }}/reviews">
+    <header class="review-page-header">
+        <h1>Écrire un avis</h1>
+        <p>Partagez votre expérience chez {{ .Shop.Name }}.</p>
+    </header>
 
-    {{ with .Form }}
-        {{ template "form-errors" .NonFieldErrors }}
+    <form
+        class="form-card review-form"
+        method="post"
+        action="/shops/{{ .Shop.ID }}/reviews"
+    >
+        <p class="form-hint">Tous les champs sont obligatoires.</p>
 
-        <div class="form-field">
-            <label for="rating">Note</label>
-            <select id="rating" name="rating" required>
-                <option value="">Choisir une note</option>
-                <option value="1" {{ if eq .Rating 1 }}selected{{ end }}>1/5</option>
-                <option value="2" {{ if eq .Rating 2 }}selected{{ end }}>2/5</option>
-                <option value="3" {{ if eq .Rating 3 }}selected{{ end }}>3/5</option>
-                <option value="4" {{ if eq .Rating 4 }}selected{{ end }}>4/5</option>
-                <option value="5" {{ if eq .Rating 5 }}selected{{ end }}>5/5</option>
-            </select>
-            {{ with index .FieldErrors "rating" }}<p class="form-error">{{ . }}</p>{{ end }}
+        {{ with .Form }}
+            {{ template "form-errors" .NonFieldErrors }}
+
+            <div class="form-field">
+                <label for="rating">Votre note</label>
+
+                <select
+                    id="rating"
+                    name="rating"
+                    required
+                    {{ if index .FieldErrors "rating" }}
+                    aria-invalid="true"
+                    aria-describedby="rating-error"
+                    {{ end }}
+                >
+                    <option value="">Choisir une note</option>
+                    <option value="1" {{ if eq .Rating 1 }}selected{{ end }}>1/5</option>
+                    <option value="2" {{ if eq .Rating 2 }}selected{{ end }}>2/5</option>
+                    <option value="3" {{ if eq .Rating 3 }}selected{{ end }}>3/5</option>
+                    <option value="4" {{ if eq .Rating 4 }}selected{{ end }}>4/5</option>
+                    <option value="5" {{ if eq .Rating 5 }}selected{{ end }}>5/5</option>
+                </select>
+
+                {{ with index .FieldErrors "rating" }}
+                    <p class="form-error" id="rating-error">{{ . }}</p>
+                {{ end }}
+            </div>
+
+            <div class="form-field">
+                <label for="text">Votre avis</label>
+
+                <textarea
+                    id="text"
+                    name="text"
+                    rows="6"
+                    placeholder="Les saveurs, l'accueil, l'ambiance… Racontez votre visite."
+                    required
+                    {{ if index .FieldErrors "text" }}
+                    aria-invalid="true"
+                    aria-describedby="text-error"
+                    {{ end }}
+                >{{ .Text }}</textarea>
+
+                {{ with index .FieldErrors "text" }}
+                    <p class="form-error" id="text-error">{{ . }}</p>
+                {{ end }}
+            </div>
+        {{ end }}
+
+        <div class="form-actions">
+            <button class="button" type="submit">Publier l'avis</button>
+
+            <a
+                class="button button--secondary"
+                href="/shops/{{ .Shop.ID }}"
+            >
+                Annuler
+            </a>
         </div>
-
-        <div class="form-field">
-            <label for="text">Avis</label>
-            <textarea
-                id="text"
-                name="text"
-                rows="8"
-                required>
-                {{- .Text -}}
-            </textarea>
-            {{ with index .FieldErrors "text" }}<p class="form-error">{{ . }}</p>{{ end }}
-        </div>
-    {{ end }}
-
-    <div class="form-actions">
-        <button class="button" type="submit">Publier l'avis</button>
-    </div>
-</form>
+    </form>
+</div>
 {{ end }}

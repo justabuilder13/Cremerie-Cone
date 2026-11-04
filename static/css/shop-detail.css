@@ -614,3 +614,64 @@ body.darkmode .shop-page {
         flex: 1 1 7rem;
     }
 }
+
+.review-page {
+    width: 100%;
+    max-width: 42rem;
+    margin-inline: auto;
+}
+
+.review-page-header {
+    margin-block: var(--space-md);
+}
+
+.review-page-header h1 {
+    margin-bottom: var(--space-xs);
+}
+
+.review-page-header p {
+    margin: 0;
+    color: var(--color-muted);
+    overflow-wrap: anywhere;
+}
+
+.review-form {
+    min-width: 0;
+    gap: var(--space-sm);
+}
+
+.review-form .form-actions {
+    padding-top: var(--space-xs);
+    border-top: 1px solid var(--color-border);
+}
+
+
+.shop-review-summary .review-form {
+    background: var(--color-background);
+}
+
+.shop-review-summary .review-form .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.shop-review-summary .review-form .form-actions > * {
+    width: 100%;
+}
+
+
+.shop-review-summary,
+.shop-review-list {
+    min-width: 0;
+}
+
+
+@media (max-width: 38.75rem) {
+    .review-page-header {
+        text-align: center;
+    }
+
+    .review-form .form-actions > * {
+        width: 100%;
+    }
+}

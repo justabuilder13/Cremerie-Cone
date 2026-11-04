@@ -1,7 +1,7 @@
 {{ define "title" }}Créer un compte{{ end }}
 
 {{ define "scripts" }}
-<script type="module" src="/static/js/password.js"></script>
+<script type="module" src="/static/js/password-toggle.js"></script>
 <script type="module" src="/static/js/password-validation.js"></script>
 {{ end }}
 
@@ -50,21 +50,23 @@
                 {{ end }}
             </div>
 
-            <div class="form-field">
+                        <div class="form-field">
                 <label for="password">Mot de passe</label>
                 <p class="form-hint" id="password-hint">
                     Au moins 8 caractères, une lettre majuscule et un chiffre.
                 </p>
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    autocomplete="new-password"
-                    aria-describedby="password-hint password-validation-feedback{{ if index .FieldErrors "password" }} password-error{{ end }}"
-                    {{ if index .FieldErrors "password" }}
-                        aria-invalid="true"
-                    {{ end }}
-                    required>
+                <password-toggle>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        autocomplete="new-password"
+                        aria-describedby="password-hint password-validation-feedback{{ if index .FieldErrors "password" }} password-error{{ end }}"
+                        {{ if index .FieldErrors "password" }}
+                            aria-invalid="true"
+                        {{ end }}
+                        required>
+                </password-toggle>
                 <p
                     class="password-validation-feedback"
                     id="password-validation-feedback"

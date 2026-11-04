@@ -1,7 +1,7 @@
 {{ define "title" }}Se connecter{{ end }}
 
 {{ define "scripts" }}
-<script type="module" src="/static/js/password.js"></script>
+<script type="module" src="/static/js/password-toggle.js"></script>
 {{ end }}
 
 {{ define "main" }}
@@ -33,16 +33,18 @@
 
             <div class="form-field">
                 <label for="password">Mot de passe</label>
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    autocomplete="current-password"
-                    {{ if index .FieldErrors "password" }}
-                        aria-invalid="true"
-                        aria-describedby="password-error"
-                    {{ end }}
-                    required>
+                <password-toggle>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        autocomplete="current-password"
+                        {{ if index .FieldErrors "password" }}
+                            aria-invalid="true"
+                            aria-describedby="password-error"
+                        {{ end }}
+                        required>
+                </password-toggle>
                 {{ with index .FieldErrors "password" }}
                     <p class="form-error" id="password-error">{{ . }}</p>
                 {{ end }}

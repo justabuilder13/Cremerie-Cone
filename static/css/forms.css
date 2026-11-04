@@ -281,16 +281,18 @@ main button,
 }
 
 /* Mot de passe */
-.password-field {
+
+password-toggle {
     position: relative;
+    display: block;
     min-width: 0;
 }
 
-.password-field > input {
+password-toggle > input {
     padding-inline-end: 7.5rem;
 }
 
-main .password-toggle {
+main password-toggle > button {
     position: absolute;
     inset-block: var(--space-2xs);
     inset-inline-end: var(--space-2xs);
@@ -309,29 +311,14 @@ main .password-toggle {
 }
 
 @media (hover: hover) {
-    main .password-toggle:hover {
+    main password-toggle > button:hover {
         color: var(--color-text);
         background: var(--color-background);
         border-color: var(--color-focus);
     }
 }
 
-.password-toggle svg {
-    flex: 0 0 1.125rem;
-    width: 1.125rem;
-    height: 1.125rem;
-}
-
-.password-toggle__slash {
-    display: none;
-}
-
-.password-toggle.is-visible .password-toggle__slash {
-    display: block;
-}
-
-.password-field input::-ms-reveal,
-.password-field input::-ms-clear {
+password-toggle input::-ms-reveal {
     display: none;
 }
 

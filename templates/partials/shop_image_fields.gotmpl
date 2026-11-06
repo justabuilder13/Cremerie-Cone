@@ -1,67 +1,78 @@
 {{ define "shop-image-fields" }}
-<fieldset class="shop-images">
-	<legend>Images</legend>
+<repeatable-fields
+        minimum="1"
+        add-label="Ajouter une image"
+        remove-label="Supprimer une image">
+        <fieldset class="shop-images">
+                <legend>Images</legend>
 
-	<div>
-		<h2>Image 1 (obligatoire)</h2>
-		<label for="image1_url">URL</label>
-		<input
-			type="url"
-			id="image1_url"
-			name="image1_url"
-			value="{{ .Image1URL }}"
-			required>
-		{{ with index .FieldErrors "image1_url" }}
-			<p class="form-error">{{ . }}</p>
-		{{ end }}
+                <div>
+                        <h2>Image 1 (obligatoire)</h2>
+                        <label for="image1_url">URL</label>
+                        <image-preview>
+                                <input
+                                        type="url"
+                                        id="image1_url"
+                                        name="image1_url"
+                                        value="{{ .Image1URL }}"
+                                        required>
+                        </image-preview>
+                        {{ with index .FieldErrors "image1_url" }}
+                                <p class="form-error">{{ . }}</p>
+                        {{ end }}
 
-		<label for="image1_caption">Légende</label>
-		<input
-			type="text"
-			id="image1_caption"
-			name="image1_caption"
-			value="{{ .Image1Caption }}"
-			required>
-	</div>
+                        <label for="image1_caption">Légende</label>
+                        <input
+                                type="text"
+                                id="image1_caption"
+                                name="image1_caption"
+                                value="{{ .Image1Caption }}"
+                                required>
+                </div>
 
-	<div>
-		<h2>Image 2 (facultative)</h2>
-		<label for="image2_url">URL</label>
-		<input
-			type="url"
-			id="image2_url"
-			name="image2_url"
-			value="{{ .Image2URL }}">
-		{{ with index .FieldErrors "image2_url" }}
-			<p class="form-error">{{ . }}</p>
-		{{ end }}
+                <div>
+                        <h2>Image 2 (facultative)</h2>
+                        <label for="image2_url">URL</label>
+                        <image-preview>
+                                <input
+                                        type="url"
+                                        id="image2_url"
+                                        name="image2_url"
+                                        value="{{ .Image2URL }}">
+                        </image-preview>
+                        {{ with index .FieldErrors "image2_url" }}
+                                <p class="form-error">{{ . }}</p>
+                        {{ end }}
 
-		<label for="image2_caption">Légende</label>
-		<input
-			type="text"
-			id="image2_caption"
-			name="image2_caption"
-			value="{{ .Image2Caption }}">
-	</div>
+                        <label for="image2_caption">Légende</label>
+                        <input
+                                type="text"
+                                id="image2_caption"
+                                name="image2_caption"
+                                value="{{ .Image2Caption }}">
+                </div>
 
-	<div>
-		<h2>Image 3 (facultative)</h2>
-		<label for="image3_url">URL</label>
-		<input
-			type="url"
-			id="image3_url"
-			name="image3_url"
-			value="{{ .Image3URL }}">
-		{{ with index .FieldErrors "image3_url" }}
-			<p class="form-error">{{ . }}</p>
-		{{ end }}
+                <div>
+                        <h2>Image 3 (facultative)</h2>
+                        <label for="image3_url">URL</label>
+                        <image-preview>
+                                <input
+                                        type="url"
+                                        id="image3_url"
+                                        name="image3_url"
+                                        value="{{ .Image3URL }}">
+                        </image-preview>
+                        {{ with index .FieldErrors "image3_url" }}
+                                <p class="form-error">{{ . }}</p>
+                        {{ end }}
 
-		<label for="image3_caption">Légende</label>
-		<input
-			type="text"
-			id="image3_caption"
-			name="image3_caption"
-			value="{{ .Image3Caption }}">
-	</div>
-</fieldset>
+                        <label for="image3_caption">Légende</label>
+                        <input
+                                type="text"
+                                id="image3_caption"
+                                name="image3_caption"
+                                value="{{ .Image3Caption }}">
+                </div>
+        </fieldset>
+</repeatable-fields>
 {{ end }}

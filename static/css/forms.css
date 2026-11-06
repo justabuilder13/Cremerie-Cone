@@ -372,6 +372,16 @@ password-toggle input::-ms-reveal {
 }
 
 /* Images */
+
+repeatable-fields {
+    display: contents;
+}
+
+image-preview {
+    display: grid;
+    gap: var(--space-2xs);
+    min-width: 0;
+}
 .shop-images {
     display: grid;
     grid-template-columns: auto auto 1fr;

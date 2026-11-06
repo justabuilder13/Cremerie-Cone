@@ -1,80 +1,122 @@
 /**
- * Valide l'URL d'une image et affiche un aperçu.
- *
- * @param {HTMLInputElement} input
- * @returns {Promise<void>}
+ * Affiche un aperçu de l’image indiquée dans un champ URL.
  */
-async function updateImagePreview(input) {
-  const url = input.value.trim();
-  const container = input.parentElement;
+class ImagePreview extends HTMLElement {
+  #input;
+  #preview;
+  #error;
+  #validationID = 0;
+  #initialized = false;
 
-  if (!container) {
-    return;
-  }
-
-  let preview = container.querySelector(`[data-preview-for="${input.id}"]`);
-
-  // crée l'aperçu si il existe pas
-  if (!(preview instanceof HTMLImageElement)) {
-    preview = document.createElement("img");
-    preview.dataset.previewFor = input.id;
-    preview.alt = "Aperçu de l'image";
-    preview.hidden = true;
-
-    input.after(preview);
-  }
-
-  // cache l'aperçu si l'url est vide
-  if (!url) {
-    preview.removeAttribute("src");
-    preview.hidden = true;
-    input.setCustomValidity("");
-    return;
-  }
-
-  const image = new Image();
-  image.src = url;
-
-  try {
-    await image.decode();
-
-    preview.src = url;
-    preview.hidden = false;
-    input.setCustomValidity("");
-  } catch {
-    preview.removeAttribute("src");
-    preview.hidden = true;
-
-    input.setCustomValidity("L'adresse ne contient pas une image valide.");
-
-    input.reportValidity();
-  }
-}
-/**
- * Initialise les aperçus des images.
- *
- * @returns {void}
- */
-function initializeImagePreviews() {
-  const inputs = document.querySelectorAll(
-    "#image1_url, #image2_url, #image3_url",
-  );
-
-  for (const input of inputs) {
-    if (!(input instanceof HTMLInputElement)) {
-      continue;
+  /**
+   * Initialise le composant lorsqu’il est ajouté au document.
+   *
+   * @returns {void}
+   */
+  connectedCallback() {
+    if (this.#initialized) {
+      return;
     }
 
-    // vérifie l'image quand l'url change
+    const input = this.querySelector('input[type="url"]');
+
+    if (!(input instanceof HTMLInputElement)) {
+      console.error("<image-preview> doit contenir un champ URL.");
+      return;
+    }
+
+    this.#input = input;
+    this.#preview = document.createElement("img");
+    this.#preview.dataset.previewFor = input.id;
+    this.#preview.alt =
+      this.getAttribute("preview-alt") || "Aperçu de l’image";
+    this.#preview.hidden = true;
+
+    this.#error = document.createElement("p");
+    this.#error.className = "form-error";
+    this.#error.setAttribute("aria-live", "polite");
+    this.#error.hidden = true;
+
+    input.after(this.#preview, this.#error);
     input.addEventListener("change", () => {
-      updateImagePreview(input);
+     this.#update();
     });
 
-    // affiche aussi les images déja présente
-    if (input.value.trim()) {
-      updateImagePreview(input);
+    this.#initialized = true;
+
+    if (input.value.trim() !== "") {
+     this.#update();
     }
+  }
+
+  /**
+   * Valide l’URL et actualise l’aperçu.
+   *
+   *
+   * @returns {Promise<void>}
+   */
+  async #update() {
+    const url = this.#input.value.trim();
+    const validationID = ++this.#validationID;
+
+    if (url === "") {
+      this.#hidePreview();
+      this.#clearError();
+      return;
+    }
+
+    const image = new Image();
+    image.src = url;
+
+    try {
+      await image.decode();
+
+      if (validationID !== this.#validationID) {
+        return;
+      }
+
+      this.#preview.src = url;
+      this.#preview.hidden = false;
+      this.#clearError();
+    } catch {
+      if (validationID !== this.#validationID) {
+        return;
+      }
+
+      const message =
+        this.getAttribute("error-message") ||
+        "L’adresse ne contient pas une image valide.";
+
+      this.#hidePreview();
+      this.#input.setCustomValidity(message);
+      this.#input.setAttribute("aria-invalid", "true");
+      this.#error.textContent = message;
+      this.#error.hidden = false;
+
+      }
+  }
+
+  /**
+   * Cache l’aperçu et retire son adresse.
+   *
+   * @returns {void}
+   */
+  #hidePreview() {
+    this.#preview.removeAttribute("src");
+    this.#preview.hidden = true;
+  }
+
+  /**
+   * Efface l’erreur associée au champ.
+   *
+   * @returns {void}
+   */
+  #clearError() {
+    this.#input.setCustomValidity("");
+    this.#input.removeAttribute("aria-invalid");
+    this.#error.textContent = "";
+    this.#error.hidden = true;
   }
 }
 
-initializeImagePreviews();
+customElements.define("image-preview", ImagePreview);

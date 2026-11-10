@@ -1,6 +1,7 @@
 /* Conteneur du champ */
 
-.search-history {
+search-history {
+    display: block;
     position: relative;
     min-width: 0;
     width: 100%;
@@ -8,7 +9,7 @@
 
 /* Panneau sous le champ */
 
-.search-history > .search-history__list {
+search-history > .search-history__list {
     position: absolute;
     top: calc(100% + 0.5rem);
     inset-inline: 0;
@@ -30,7 +31,7 @@
     list-style: none;
 }
 
-.search-history > .search-history__list[hidden] {
+search-history > .search-history__list[hidden] {
     display: none;
 }
 

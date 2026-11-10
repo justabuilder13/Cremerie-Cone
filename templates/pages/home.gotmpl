@@ -1,6 +1,7 @@
 {{ define "title" }}Crèmeries Cône Fraise{{ end }}
 
 {{ define "scripts" }}
+<script type="module" src="/static/js/search-history.js"></script>
 <script type="module" src="/static/js/search.js"></script>
 <script type="module" src="/static/js/cities.js"></script>
 <script type="module" src="/static/js/scroll-tools.js"></script>
@@ -11,9 +12,10 @@
 <h1>Trouvez votre crèmerie.</h1>
 
 <form class="shop-search" method="get" action="/" role="search">
-	<div class="form-field shop-search__query">
-		<label for="search">Rechercher</label>
+<div class="form-field shop-search__query">
+	<label for="search">Rechercher</label>
 
+	<search-history>
 		<input
 			type="search"
 			id="search"
@@ -22,7 +24,8 @@
 			placeholder="Nom d’une crèmerie"
 			autocomplete="off"
 			enterkeyhint="search">
-	</div>
+	</search-history>
+</div>
 
 	<div class="form-field">
 		<label for="city">Ville</label>

@@ -26,3 +26,7 @@
     color: var(--white);
     background-color: var(--lobster-pink);
 }
+
+favorite-toggle {
+    display: block;
+}

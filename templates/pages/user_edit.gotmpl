@@ -16,8 +16,9 @@
                 name="email"
                 value="{{ .Email }}"
                 autocomplete="email"
+                {{ with index .FieldErrors "email" }}aria-invalid="true" aria-describedby="email-error"{{ end }}
                 required>
-            {{ with index .FieldErrors "email" }}<p class="form-error">{{ . }}</p>{{ end }}
+            {{ with index .FieldErrors "email" }}<p class="form-error" id="email-error">{{ . }}</p>{{ end }}
         </div>
 
         <div class="form-field">
@@ -28,13 +29,15 @@
                 name="name"
                 value="{{ .Name }}"
                 autocomplete="name"
+                {{ with index .FieldErrors "name" }}aria-invalid="true" aria-describedby="name-error"{{ end }}
                 required>
-            {{ with index .FieldErrors "name" }}<p class="form-error">{{ . }}</p>{{ end }}
+            {{ with index .FieldErrors "name" }}<p class="form-error" id="name-error">{{ . }}</p>{{ end }}
         </div>
     {{ end }}
 
     <div class="form-actions">
         <button class="button" type="submit">Enregistrer</button>
+        <a class="button button--secondary" href="/user">Annuler</a>
     </div>
 </form>
 

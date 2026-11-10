@@ -469,6 +469,7 @@ image-preview {
 
 .account-details dd {
     margin: 0;
+    overflow-wrap: anywhere;
 }
 
 /* Tablette */

@@ -1,19 +1,25 @@
-// Bouton pour afficher ou cacher le mot de passe
+/**
+ * Bouton pour afficher ou cacher le mot de passe du champ.
+ * Attributs optionnels : show-label et hide-label (textes du bouton).
+ */
 class PasswordToggle extends HTMLElement {
+    /**
+     * Crée le bouton pis l'ajoute à côté du champ.
+     * @returns {void}
+     */
     connectedCallback() {
         this.input = this.querySelector("input");
 
-        // Si y'a pas de champ dans la balise, on arrête
         if (!this.input) {
             console.error("<password-toggle> doit contenir un <input>.");
             return;
         }
 
-        // Textes du bouton ceux des attributs, sinon ceux par défaut
         this.showLabel = this.getAttribute("show-label") || "Afficher";
         this.hideLabel = this.getAttribute("hide-label") || "Masquer";
 
         this.button = document.createElement("button");
+        // Sinon le bouton envoie le formulaire
         this.button.type = "button";
         this.button.textContent = this.showLabel;
         this.button.setAttribute("aria-controls", this.input.id);
@@ -25,7 +31,10 @@ class PasswordToggle extends HTMLElement {
         this.append(this.button);
     }
 
-    // Change le champ entre caché et visible
+    /**
+     * Montre ou cache le mot de passe.
+     * @returns {void}
+     */
     #toggle() {
         if (this.input.type === "password") {
             this.input.type = "text";

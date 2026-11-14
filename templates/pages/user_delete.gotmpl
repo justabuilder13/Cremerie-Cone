@@ -4,12 +4,11 @@
 <h1>Supprimer le compte</h1>
 
 <form class="form-card form-card--narrow" method="post" action="/user/delete">
-    <p>Cette action supprimera définitivement votre compte.</p>
+	<p>Cette action supprimera définitivement votre compte. Elle ne peut pas être annulée.</p>
 
-    <div class="form-actions">
-        <button class="button button--danger" type="submit">Supprimer le compte</button>
-        <a href="/user">Annuler</a>
-    </div>
+	<div class="form-actions">
+		<button class="button button--danger" type="submit">Supprimer mon compte</button>
+		<a href="/user">Annuler</a>
+	</div>
 </form>
 {{ end }}
-

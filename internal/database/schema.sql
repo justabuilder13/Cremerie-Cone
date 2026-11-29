@@ -1,77 +1,134 @@
-create table if not exists users(
-    id integer primary key,
-    name text not null,
-    email text not null unique,
-    hashed_password text not null,
-    created datetime not null default (current_timestamp)
-);
+-- Cone Fraise - MySQL 8.0.16+
+-- Schema only. Select an empty database before running this script.
+-- No existing tables or data are deleted.
 
-create table if not exists shops(
-    id integer primary key,
-    owner_user_id integer,
-    name text not null,
-    description text not null default (''),
-    street_address text not null,
-    city_id integer not null,
-    created datetime not null default (current_timestamp),
-    foreign key(owner_user_id) references users(id) on delete set null,
-    foreign key(city_id) references cities(id)
-);
+CREATE TABLE provinces (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL UNIQUE,
+    code CHAR(2) NOT NULL UNIQUE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-create table if not exists categories(
-    id integer primary key,
-    name text not null unique
-);
+CREATE TABLE cities (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    province_id INT UNSIGNED NOT NULL,
+    name VARCHAR(150) NOT NULL,
+    latitude DECIMAL(9,6) NULL,
+    longitude DECIMAL(9,6) NULL,
+    UNIQUE KEY uq_cities_province_name (province_id, name),
+    FOREIGN KEY (province_id) REFERENCES provinces(id) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-insert or ignore into categories(id, name)
-values
-    (1, 'Crème glacée'),
-    (2, 'Gelato'),
-    (3, 'Molle'),
-    (4, 'Yogourt glacé'),
-    (5, 'Sorbet'),
-    (6, 'Roulée'),
-    (7, 'Kulfi'),
-    (8, 'Paletas'),
-    (9, 'Granita'),
-    (10, 'Végane'),
-    (11, 'Sans produits laitiers'),
-    (12, 'Sans gluten'),
-    (13, 'Sans noix');
+CREATE TABLE users (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    first_name VARCHAR(100) NOT NULL,
+    last_name VARCHAR(100) NOT NULL,
+    email VARCHAR(254) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    role ENUM('customer','owner','admin') NOT NULL DEFAULT 'customer',
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-create table if not exists shop_categories(
-    shop_id integer not null,
-    category_id integer not null,
-    primary key(shop_id, category_id),
-    foreign key(shop_id) references shops(id) on delete cascade,
-    foreign key(category_id) references categories(id) on delete cascade
-);
+CREATE TABLE customer_profiles (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    user_id INT UNSIGNED NOT NULL UNIQUE,
+    phone VARCHAR(30) NULL,
+    address VARCHAR(255) NULL,
+    birth_date DATE NULL,
+    city_id INT UNSIGNED NULL,
+    postal_code VARCHAR(10) NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (city_id) REFERENCES cities(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-create table if not exists shop_images(
-    id integer primary key,
-    shop_id integer not null,
-    url text not null,
-    caption text not null default (''),
-    foreign key(shop_id) references shops(id) on delete cascade
-);
+CREATE TABLE shops (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    owner_id INT UNSIGNED NULL,
+    city_id INT UNSIGNED NOT NULL,
+    name VARCHAR(150) NOT NULL,
+    description TEXT NOT NULL,
+    address VARCHAR(255) NOT NULL,
+    postal_code VARCHAR(10) NULL,
+    latitude DECIMAL(9,6) NULL,
+    longitude DECIMAL(9,6) NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    KEY idx_shops_name (name),
+    FOREIGN KEY (owner_id) REFERENCES users(id) ON DELETE SET NULL,
+    FOREIGN KEY (city_id) REFERENCES cities(id) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-create table if not exists reviews(
-    id integer primary key,
-    shop_id integer not null,
-    user_id integer not null,
-    rating integer not null,
-    text text not null default (''),
-    created datetime not null default (current_timestamp),
-    unique(shop_id, user_id),
-    foreign key(shop_id) references shops(id) on delete cascade,
-    foreign key(user_id) references users(id) on delete cascade
-);
+CREATE TABLE categories (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL UNIQUE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-create table if not exists favorites(
-    user_id integer not null,
-    shop_id integer not null,
-    created datetime not null default (current_timestamp),
-    primary key(user_id, shop_id),
-    foreign key(user_id) references users(id) on delete cascade,
-    foreign key(shop_id) references shops(id) on delete cascade
-);
+CREATE TABLE shop_categories (
+    shop_id INT UNSIGNED NOT NULL,
+    category_id INT UNSIGNED NOT NULL,
+    PRIMARY KEY (shop_id, category_id),
+    FOREIGN KEY (shop_id) REFERENCES shops(id) ON DELETE CASCADE,
+    FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE shop_images (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    shop_id INT UNSIGNED NOT NULL,
+    image_url VARCHAR(2048) NOT NULL,
+    caption VARCHAR(255) NULL,
+    position TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    UNIQUE KEY uq_shop_images_position (shop_id, position),
+    FOREIGN KEY (shop_id) REFERENCES shops(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE products (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    shop_id INT UNSIGNED NOT NULL,
+    name VARCHAR(150) NOT NULL,
+    price DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (shop_id) REFERENCES shops(id) ON DELETE RESTRICT,
+    CONSTRAINT chk_products_price CHECK (price >= 0)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE orders (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    user_id INT UNSIGNED NOT NULL,
+    order_number VARCHAR(40) NOT NULL UNIQUE,
+    status ENUM('pending','confirmed','completed','cancelled') NOT NULL DEFAULT 'pending',
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE order_items (
+    order_id INT UNSIGNED NOT NULL,
+    product_id INT UNSIGNED NOT NULL,
+    quantity INT UNSIGNED NOT NULL,
+    unit_price DECIMAL(10,2) NOT NULL,
+    PRIMARY KEY (order_id, product_id),
+    FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
+    FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE RESTRICT,
+    CONSTRAINT chk_order_items_quantity CHECK (quantity > 0),
+    CONSTRAINT chk_order_items_unit_price CHECK (unit_price >= 0)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE reviews (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    user_id INT UNSIGNED NOT NULL,
+    shop_id INT UNSIGNED NOT NULL,
+    rating TINYINT UNSIGNED NOT NULL,
+    comment TEXT NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY uq_reviews_user_shop (user_id, shop_id),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (shop_id) REFERENCES shops(id) ON DELETE CASCADE,
+    CONSTRAINT chk_reviews_rating CHECK (rating BETWEEN 1 AND 5)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE favorites (
+    user_id INT UNSIGNED NOT NULL,
+    shop_id INT UNSIGNED NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id, shop_id),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (shop_id) REFERENCES shops(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

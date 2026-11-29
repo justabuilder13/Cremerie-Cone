@@ -1,5 +1,22 @@
 <?php
 
-echo '<h1>PHP fonctionne!</h1>';
-echo '<p>Version de PHP : ' . phpversion() . '</p>';
-echo '<p>URL demandée : ' . htmlspecialchars($_SERVER['REQUEST_URI']) . '</p>';
+spl_autoload_register(function (string $class) {
+    $folders = ['Core', 'Controllers', 'Models'];
+
+    foreach ($folders as $folder) {
+        $file = DIR . '/../app/' . $folder . '/' . $class . '.php';
+
+        if (file_exists($file)) {
+            require $file;
+            return;
+        }
+    }
+});
+
+$router = new Router();
+
+$router->get('/', [HomeController::class, 'index']);
+$router->get('/shops/{id}', [ShopController::class, 'show']);
+$router->get('/login', [AuthController::class, 'showLogin']);
+
+$router->dispatch($_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI']);

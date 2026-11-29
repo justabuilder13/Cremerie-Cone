@@ -4,7 +4,6 @@ namespace App\Routes;
 
 use App\Providers\View;
 
-// Routeur du cours, adapté pour accepter les URL avec un id (ex. /shops/12).
 class Route {
 
     private static $routes = [];
@@ -27,7 +26,6 @@ class Route {
             $params = self::match(BASE . $route['url'], $urlPath);
 
             if ($params !== false && $route['method'] == $method) {
-                // 'ShopController@show' → contrôleur ShopController, méthode show
                 $controllerSegments = explode('@', $route['controller']);
                 $controllerName = 'App\\Controllers\\' . $controllerSegments[0];
                 $methodName = $controllerSegments[1];
@@ -48,8 +46,6 @@ class Route {
         View::render('error', ['msg' => 'Page introuvable']);
     }
 
-    // Ajout au code du cours : compare la route ('/shops/{id}') avec l'URL ('/shops/12').
-    // Retourne l'id trouvé (ex. ['12']) si ça correspond, sinon false.
     static private function match(string $routeUrl, string $urlPath) {
         $routeParts = explode('/', $routeUrl);
         $urlParts = explode('/', $urlPath);

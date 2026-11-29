@@ -1,7 +1,3 @@
--- Cone Fraise - MySQL 8.0.16+
--- Schema only. Select an empty database before running this script.
--- No existing tables or data are deleted.
-
 CREATE TABLE provinces (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL UNIQUE,

@@ -1,0 +1,8 @@
+RewriteEngine On
+
+# Bloque l'accès aux fichiers privés
+RewriteRule ^(\.env|\.git|database|docker|vendor|_reference-go|composer\.) - [R=404,L]
+
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.*)$ index.php [QSA,L]

@@ -7,7 +7,7 @@
 
 ## Documents
 
-- [Charte graphique et personas]([https://www.figma.com/design/d7nslF2ns0KFvq3X1YKpmy/Graphic-Chart-User-Persony---Cr%C3%A8merie-Cone?node-id=0-1&t=heOspJ2FfQstCbPU-1](https://www.figma.com/design/2z8hP8XlGwZb3EnFxgfDvp/Graphic-Chart---Cr%C3%A8merie-Cone?node-id=0-1&t=TDDGzPRBUOKyZeDH-1))
+- [Charte graphique et personas](https://www.figma.com/design/d7nslF2ns0KFvq3X1YKpmy/Graphic-Chart-User-Persony---Cr%C3%A8merie-Cone?node-id=0-1&t=heOspJ2FfQstCbPU-1](https://www.figma.com/design/2z8hP8XlGwZb3EnFxgfDvp/Graphic-Chart---Cr%C3%A8merie-Cone?node-id=0-1&t=TDDGzPRBUOKyZeDH-1))
 
 ## Démarrer le projet
 

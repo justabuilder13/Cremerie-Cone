@@ -1,5 +1,4 @@
 -- Provinces et villes du Canada
--- Généré à partir des données de notre ancien projet (Go/SQLite), converti pour MySQL.
 
 SET NAMES utf8mb4;
 

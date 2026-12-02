@@ -1,5 +1,3 @@
--- Structure de la base de données (selon notre ERD)
-
 SET NAMES utf8mb4;
 
 CREATE TABLE provinces (

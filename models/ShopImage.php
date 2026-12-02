@@ -10,7 +10,7 @@ class ShopImage extends CRUD {
 
     // Les images d'une crèmerie, dans l'ordre choisi (position)
     public function selectByShop($shopId) {
-        $sql = "SELECT FROM shop_images WHERE shop_id = :shop_id ORDER BY position";
+        $sql = "SELECT * FROM shop_images WHERE shop_id = :shop_id ORDER BY position";
         $stmt = $this->prepare($sql);
         $stmt->bindValue(':shop_id', $shopId);
         $stmt->execute();

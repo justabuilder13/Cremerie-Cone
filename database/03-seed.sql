@@ -1,9 +1,8 @@
--- Données de démonstration (mot de passe de tous les comptes : demo1234)
--- Généré à partir des données de notre ancien projet (Go/SQLite), converti pour MySQL.
+-- Données de démonstration
 
 SET NAMES utf8mb4;
 
--- Comptes : Camille et Alex sont des clients, Sofia et Thomas sont administrateurs
+-- Comptes: Camille et Alex sont des clients, Sofia et Thomas sont administrateurs
 INSERT INTO users (id, first_name, last_name, email, password_hash, role, created_at, updated_at) VALUES
     (1, 'Camille', 'Tremblay', 'camille@example.com', '$2y$10$VQLX1BIyQbMdlC.uluTr7uM/RlVD.mT07kRTU5gmX.CPbbKpw2/KG', 'customer', '2026-05-04 14:20:00', '2026-05-04 14:20:00'),
     (2, 'Alex', 'Nguyen', 'alex@example.com', '$2y$10$VQLX1BIyQbMdlC.uluTr7uM/RlVD.mT07kRTU5gmX.CPbbKpw2/KG', 'customer', '2026-05-11 09:45:00', '2026-05-11 09:45:00'),
@@ -14,7 +13,7 @@ INSERT INTO customer_profiles (user_id, phone, address, birth_date, city_id, pos
     (1, '514-555-0101', '4200, rue Saint-Denis', '1998-03-14', 171, 'H2J 2K8'),
     (2, '514-555-0102', '1500, rue Ontario Est', '2001-09-02', 171, 'H2L 1S3');
 
--- La latitude et la longitude sont celles de la ville (approximatif), pour le tri par proximité
+-- La latitude et la longitude sont celles de la ville
 INSERT INTO shops (id, owner_id, city_id, name, description, address, postal_code, latitude, longitude, created_at, updated_at) VALUES
     (1, 4, 171, 'Les Givrés', 'Artisan glacier montréalais proposant des crèmes glacées, des sorbets et des options véganes dans plusieurs quartiers.', '2730, rue Masson', NULL, 45.50884, -73.58781, '2026-04-01 10:00:00', '2026-04-01 10:00:00'),
     (2, 3, 171, 'Crèmerie Meu Meu', 'Crèmerie de la rue Saint-Denis connue pour ses parfums de crème glacée et ses sorbets.', '4458, rue Saint-Denis', NULL, 45.50884, -73.58781, '2026-04-02 10:00:00', '2026-04-02 10:00:00'),
@@ -182,7 +181,7 @@ INSERT INTO favorites (user_id, shop_id, created_at) VALUES
     (4, 15, '2026-07-26 19:10:00'),
     (4, 16, '2026-07-28 16:55:00');
 
--- Produits et commandes de démonstration (aucun paiement réel)
+-- Produits et commandes de démonstration
 INSERT INTO products (id, shop_id, name, price) VALUES
     (1, 1, 'Cornet une boule', 4.75),
     (2, 1, 'Sorbet framboise (pot)', 6.5),

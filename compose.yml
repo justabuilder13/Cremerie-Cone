@@ -22,6 +22,7 @@ services:
       MYSQL_PASSWORD: ${DB_PASS}
     volumes:
       - db-data:/var/lib/mysql
+      - ./database:/docker-entrypoint-initdb.d
 
   phpmyadmin:
     image: phpmyadmin

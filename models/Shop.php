@@ -8,8 +8,7 @@ class Shop extends CRUD {
     protected $table = 'shops';
     protected $primaryKey = 'id';
 
-    // Liste des crèmeries pour l'accueil, avec la ville, la province,
-    // la première image, la note moyenne et les catégories
+    // Liste des crèmeries pour l'accueil
     public function search() {
         $sql = "SELECT s.id, s.name, s.description, s.address,
                        c.name AS city_name,
@@ -29,9 +28,10 @@ class Shop extends CRUD {
         $stmt = $this->query($sql);
         return $stmt->fetchAll();
     }
-    // Une seule crèmerie pour sa fiche, avec la ville, la province et la note moyenne
+
+    // Une seule crèmerie pour sa fiche
     public function selectDetail($id) {
-        $sql = "SELECT s.,
+        $sql = "SELECT s.*,
                        c.name AS city_name,
                        p.name AS province_name,
                        (SELECT AVG(r.rating) FROM reviews r WHERE r.shop_id = s.id) AS average_rating

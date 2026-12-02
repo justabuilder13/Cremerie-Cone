@@ -2,10 +2,8 @@
 
     <h1>Trouvez votre crèmerie.</h1>
 
-    <ul>
-        {% for shop in shops %}
-            <li>{{ shop.name }}</li>
-        {% endfor %}
-    </ul>
+    <div id="results">
+        {{ include('shop/list.php') }}
+    </div>
 
 {{ include('layouts/footer.php') }}

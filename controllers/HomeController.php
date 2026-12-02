@@ -10,7 +10,7 @@ class HomeController {
     // Affiche la page d'accueil avec la liste des crèmeries
     public function index() {
         $shop = new Shop;
-        $shops = $shop->select('name');
+        $shops = $shop->search();
         View::render('home', ['shops' => $shops]);
     }
 }

@@ -29,4 +29,19 @@ class Shop extends CRUD {
         $stmt = $this->query($sql);
         return $stmt->fetchAll();
     }
+    // Une seule crèmerie pour sa fiche, avec la ville, la province et la note moyenne
+    public function selectDetail($id) {
+        $sql = "SELECT s.,
+                       c.name AS city_name,
+                       p.name AS province_name,
+                       (SELECT AVG(r.rating) FROM reviews r WHERE r.shop_id = s.id) AS average_rating
+                FROM shops s
+                INNER JOIN cities c ON c.id = s.city_id
+                INNER JOIN provinces p ON p.id = c.province_id
+                WHERE s.id = :id";
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':id', $id);
+        $stmt->execute();
+        return $stmt->fetch();
+    }
 }

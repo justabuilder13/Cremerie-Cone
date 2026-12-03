@@ -31,17 +31,16 @@ docker compose run --rm reset
 
 ### Comptes de démonstration
 
-Tous les comptes utilisent le mot de passe `demo1234`.
+Tous les comptes utilisateurs utilisent le mot de passe `demo1234`.
 
 | Nom              | Courriel              |
 | ---------------- | --------------------- |
 | Camille Tremblay | `camille@example.com` |
 | Alex Nguyen      | `alex@example.com`    |
-| Thomas Roy       | `thomas@example.com`  |
 
-### Comptes administrateur
+### Comptes administrateurs
 
-Tous les comptes utilisent le mot de passe `Demo1234$`.
+Tous les comptes administrateurs utilisent le mot de passe `Demo1234$`.
 
 | Nom               | Courriel              |
 | ----------------- | --------------------- |

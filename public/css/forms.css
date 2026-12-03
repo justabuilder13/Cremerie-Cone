@@ -327,8 +327,7 @@ password-toggle input::-ms-reveal {
 /* Accueil */
 .shop-search {
     display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(12rem, 1fr) auto;
-    align-items: end;
+    grid-template-columns: minmax(0, 1.5fr) minmax(10rem, 1fr) minmax(10rem, 1fr) auto;    align-items: end;
     gap: var(--space-sm) var(--space-xs);
 
     margin-bottom: var(--space-md);
@@ -475,7 +474,7 @@ image-preview {
 /* Tablette */
 @media (max-width: 53.125rem) {
     .shop-search {
-        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
     }
 
     .shop-search__query {

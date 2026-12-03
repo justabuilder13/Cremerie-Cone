@@ -1,68 +1,59 @@
 const form = document.querySelector("form[role='search']");
+const results = document.querySelector("#results");
 
-liveSearch();
-
-/**
- * Écoute le formulaire pour filtrer et trier sans recharger
- *
- * @returns {void}
- */
-function liveSearch() {
-    if (form === null) {
-        return;
-    }
-
-    const sort = form.querySelector("#sort");
-
+if (form !== null && results !== null) {
     form.addEventListener("submit", (event) => {
-        if (sort && sort.value === "proximity") {
-            return;
-        }
         event.preventDefault();
-        updateShops();
+        updateShops(true);
     });
 
     form.addEventListener("change", () => {
-        if (sort && sort.value === "proximity") {
-            return;
-        }
-        updateShops();
+        updateShops(true);
+    });
+
+    // Précédent / Suivant
+    window.addEventListener("popstate", () => {
+        const params = new URLSearchParams(location.search);
+        fillForm(params);
+        updateShops(false);
     });
 }
 
-/**
- * Va chercher les crèmeries filtrées et met à jour la page et l'URL
- *
- * @returns {Promise<void>}
- */
-async function updateShops() {
+// Charge les crèmeries filtrées
+async function updateShops(addToHistory) {
     const params = new URLSearchParams(new FormData(form));
 
     try {
-        const response = await fetch(`/api/shops?${params}`);
+        const response = await fetch(`/api/stores?${params}`);
         if (!response.ok) {
-            return;
+            throw new Error(`Erreur ${response.status}`);
         }
         const data = await response.json();
         showShops(data.shops);
-        history.replaceState(null, "", `?${params}`);
+
+        if (addToHistory) {
+            history.pushState(null, "", `?${params}`);
+        }
     } catch (error) {
-        console.error(error.message);
+        results.innerHTML = `<div class="shop-empty"><h2>Oups!</h2><p>Impossible de charger les crèmeries pour le moment. Réessayez dans quelques instants.</p></div>`;
     }
 }
 
-/**
- * Affiche les crèmeries reçues
- *
- * @param {Array<object>} shops
- * @returns {void}
- */
-function showShops(shops) {
-    const results = document.querySelector("#results");
-    if (results === null) {
-        return;
-    }
+// Remet les filtres de l'URL dans le formulaire
+function fillForm(params) {
+    form.querySelector("#search").value = params.get("search") ?? "";
+    form.querySelector("#province").value = params.get("province_id") ?? "";
+    form.querySelector("#city").value = params.get("city_id") ?? "";
+    form.querySelector("#sort").value = params.get("sort") ?? "name";
 
+    const checkedCategories = params.getAll("categories[]");
+    for (const checkbox of form.querySelectorAll("input[name='categories[]']")) {
+        checkbox.checked = checkedCategories.includes(checkbox.value);
+    }
+}
+
+// Affiche les crèmeries
+function showShops(shops) {
     if (shops.length === 0) {
         results.innerHTML = `<div class="shop-empty"><h2>Aucune crèmerie trouvée</h2><p>Essayez une autre ville ou retirez quelques filtres.</p><a href="/">Voir toutes les crèmeries</a></div>`;
         return;
@@ -77,54 +68,61 @@ function showShops(shops) {
     results.innerHTML = html;
 }
 
-/**
- * Construit le HTML d'une crèmerie
- *
- * @param {object} shop
- * @returns {string}
- */
+// Carte d'une crèmerie
 function shopToHTML(shop) {
+    const name = escapeHTML(shop.name);
     let html = `<li><article class="shop-card">`;
 
-    if (shop.image) {
+    if (shop.image_url) {
+        const caption = escapeHTML(shop.image_caption ?? "");
         html += `<figure class="shop-card__image">`;
-        html += `<a href="/shops/${shop.id}" aria-label="Découvrir ${shop.name}" tabindex="-1">`;
-        html += `<img src="${shop.image.url}" alt="${shop.image.caption}" loading="lazy" decoding="async">`;
+        html += `<a href="/shops/${shop.id}" aria-label="Découvrir ${name}" tabindex="-1">`;
+        html += `<img src="${escapeHTML(shop.image_url)}" alt="${caption}" loading="lazy" decoding="async">`;
         html += `</a>`;
-        html += `<figcaption>${shop.image.caption}</figcaption>`;
+        html += `<figcaption>${caption}</figcaption>`;
         html += `</figure>`;
     }
 
-    html += `<div class="shop-card__body">`;
-    html += `<div class="shop-card__heading">`;
-    html += `<h2><a href="/shops/${shop.id}">${shop.name}</a></h2>`;
+    html += `<div class="shop-card__body"><div class="shop-card__heading">`;
+    html += `<h2><a href="/shops/${shop.id}">${name}</a></h2>`;
 
     if (shop.average_rating) {
+        const rating = Number(shop.average_rating).toFixed(1).replace(".", ",");
         html += `<p class="shop-card__rating">`;
         html += `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.5 2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5Z"/></svg>`;
         html += `<span class="shop-card__sr-only">Note moyenne :</span>`;
-        html += `<span>${shop.average_rating.toFixed(1)}</span>`;
+        html += `<span>${rating}</span>`;
         html += `<span class="shop-card__rating-max">/ 5</span>`;
         html += `</p>`;
     }
-
     html += `</div>`;
 
-    html += `<div class="shop-card__address"><p>${shop.address.street}, ${shop.address.city}, ${shop.address.province}</p></div>`;
+    html += `<div class="shop-card__address"><address>`;
+    html += `${escapeHTML(shop.address)}<br>${escapeHTML(shop.city_name)}, ${escapeHTML(shop.province_name)}`;
+    html += `</address></div>`;
 
     if (shop.description) {
-        html += `<p class="shop-card__description">${shop.description}</p>`;
+        html += `<p class="shop-card__description">${escapeHTML(shop.description)}</p>`;
     }
 
-    if (shop.categories.length > 0) {
+    if (shop.categories) {
         html += `<ul class="shop-card__categories" aria-label="Catégories">`;
-        for (const category of shop.categories) {
-            html += `<li>${category}</li>`;
+        for (const category of shop.categories.split(", ")) {
+            html += `<li>${escapeHTML(category)}</li>`;
         }
         html += `</ul>`;
     }
 
-    html += `</div>`;
-    html += `</article></li>`;
+    html += `</div></article></li>`;
     return html;
+}
+
+// Protection XSS
+function escapeHTML(text) {
+    return String(text)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
 }

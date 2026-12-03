@@ -8,8 +8,8 @@ class Shop extends CRUD {
     protected $table = 'shops';
     protected $primaryKey = 'id';
 
-    // Liste des crèmeries pour l'accueil
-    public function search() {
+    // Liste des crèmeries avec filtres (nom, province, ville, catégories) et tri (nom, note, plus récent)
+    public function search($filters = []) {
         $sql = "SELECT s.id, s.name, s.description, s.address,
                        c.name AS city_name,
                        p.name AS province_name,
@@ -24,12 +24,82 @@ class Shop extends CRUD {
                 INNER JOIN cities c ON c.id = s.city_id
                 INNER JOIN provinces p ON p.id = c.province_id
                 LEFT JOIN shop_images i ON i.shop_id = s.id AND i.position = 1
-                ORDER BY s.name";
-        $stmt = $this->query($sql);
-        return $stmt->fetchAll();
+                WHERE 1 = 1";
+        $params = [];
+
+        // Nom
+        if (!empty($filters['search'])) {
+            $sql .= " AND s.name LIKE :search";
+            $params[':search'] = '%' . $filters['search'] . '%';
+        }
+
+        // Province
+        if (!empty($filters['province_id'])) {
+            $sql .= " AND c.province_id = :province_id";
+            $params[':province_id'] = $filters['province_id'];
+        }
+
+        // Ville
+        if (!empty($filters['city_id'])) {
+            $sql .= " AND s.city_id = :city_id";
+            $params[':city_id'] = $filters['city_id'];
+        }
+
+        // Catégories
+        if (!empty($filters['categories'])) {
+            foreach ($filters['categories'] as $index => $categoryId) {
+                $sql .= " AND EXISTS (SELECT 1 FROM shop_categories sc2
+                                      WHERE sc2.shop_id = s.id AND sc2.category_id = :category$index)";
+                $params[":category$index"] = $categoryId;
+            }
+        }
+
+        // Tri
+        $sort = $filters['sort'] ?? 'name';
+        if ($sort == 'rating') {
+            $sql .= " ORDER BY average_rating DESC, s.name";
+        } elseif ($sort == 'newest') {
+            $sql .= " ORDER BY s.created_at DESC";
+        } else {
+            $sql .= " ORDER BY s.name";
+        }
+
+        $stmt = $this->prepare($sql);
+        foreach ($params as $key => $value) {
+            $stmt->bindValue($key, $value);
+        }
+        $stmt->execute();
+        return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }
 
-    // Une seule crèmerie pour sa fiche
+    // Filtres valides de l'URL
+    static public function cleanFilters($get) {
+        $filters = [];
+
+        if (!empty($get['search']) && is_string($get['search'])) {
+            $filters['search'] = trim($get['search']);
+        }
+        if (!empty($get['province_id']) && is_string($get['province_id']) && ctype_digit($get['province_id'])) {
+            $filters['province_id'] = (int) $get['province_id'];
+        }
+        if (!empty($get['city_id']) && is_string($get['city_id']) && ctype_digit($get['city_id'])) {
+            $filters['city_id'] = (int) $get['city_id'];
+        }
+        if (!empty($get['categories']) && is_array($get['categories'])) {
+            foreach ($get['categories'] as $categoryId) {
+                if (is_string($categoryId) && ctype_digit($categoryId)) {
+                    $filters['categories'][] = (int) $categoryId;
+                }
+            }
+        }
+        if (isset($get['sort']) && in_array($get['sort'], ['name', 'rating', 'newest'])) {
+            $filters['sort'] = $get['sort'];
+        }
+
+        return $filters;
+    }
+
+    // Fiche d'une crèmerie
     public function selectDetail($id) {
         $sql = "SELECT s.*,
                        c.name AS city_name,

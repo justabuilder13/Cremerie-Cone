@@ -2,12 +2,12 @@
 
 SET NAMES utf8mb4;
 
--- Comptes: Camille et Alex sont des clients, Sofia et Thomas sont administrateurs
+-- Comptes: Camille et Alex sont des clients, Justin et Jacob sont administrateurs
 INSERT INTO users (id, first_name, last_name, email, password_hash, role, created_at, updated_at) VALUES
     (1, 'Camille', 'Tremblay', 'camille@example.com', '$2y$10$VQLX1BIyQbMdlC.uluTr7uM/RlVD.mT07kRTU5gmX.CPbbKpw2/KG', 'customer', '2026-05-04 14:20:00', '2026-05-04 14:20:00'),
     (2, 'Alex', 'Nguyen', 'alex@example.com', '$2y$10$VQLX1BIyQbMdlC.uluTr7uM/RlVD.mT07kRTU5gmX.CPbbKpw2/KG', 'customer', '2026-05-11 09:45:00', '2026-05-11 09:45:00'),
-    (3, 'Sofia', 'Benali', 'sofia@example.com', '$2y$10$VQLX1BIyQbMdlC.uluTr7uM/RlVD.mT07kRTU5gmX.CPbbKpw2/KG', 'admin', '2026-05-18 18:05:00', '2026-05-18 18:05:00'),
-    (4, 'Thomas', 'Roy', 'thomas@example.com', '$2y$10$VQLX1BIyQbMdlC.uluTr7uM/RlVD.mT07kRTU5gmX.CPbbKpw2/KG', 'admin', '2026-06-02 12:30:00', '2026-06-02 12:30:00');
+    (3, 'Justin', 'Lachapelle', 'justin@exemple.com', '$2y$10$VQLX1BIyQbMdlC.uluTr7uM/RlVD.mT07kRTU5gmX.CPbbKpw2/KG', 'admin', '2026-05-18 18:05:00', '2026-05-18 18:05:00'),
+    (4, 'Jacob', 'Giasson', 'jacob@exemple.com', '$2y$10$VQLX1BIyQbMdlC.uluTr7uM/RlVD.mT07kRTU5gmX.CPbbKpw2/KG', 'admin', '2026-06-02 12:30:00', '2026-06-02 12:30:00');
 
 INSERT INTO customer_profiles (user_id, phone, address, birth_date, city_id, postal_code) VALUES
     (1, '514-555-0101', '4200, rue Saint-Denis', '1998-03-14', 171, 'H2J 2K8'),

@@ -5,45 +5,37 @@
 - Jacob Giasson
 - Justin Lachapelle-Lévesque
 
-## Documents
+## Liens
 
-- [Charte graphique et personas](https://www.figma.com/design/d7nslF2ns0KFvq3X1YKpmy/Graphic-Chart-User-Persony---Cr%C3%A8merie-Cone?node-id=0-1&t=heOspJ2FfQstCbPU-1](https://www.figma.com/design/2z8hP8XlGwZb3EnFxgfDvp/Graphic-Chart---Cr%C3%A8merie-Cone?node-id=0-1&t=TDDGzPRBUOKyZeDH-1))
+- Site en ligne : https://cone-fraise.e2596219.webdevmaisonneuve.ca/
+- [Charte graphique (Figma)](https://www.figma.com/design/2z8hP8XlGwZb3EnFxgfDvp/Graphic-Chart---Cr%C3%A8merie-Cone?node-id=0-1&t=TDDGzPRBUOKyZeDH-1)
 
 ## Démarrer le projet
 
-Pour démarrer le serveur :
+Avec Docker Desktop ouvert, dans le dossier du projet :
 
 ```sh
+cp .env.example .env
+docker compose run --rm web composer install
 docker compose up
 ```
 
-Pour peupler la base de données :
+Le site est sur http://localhost:8080. La base de données se crée et se remplit toute seule au premier démarrage (attendre environ 30 secondes).
+
+Pour réinitialiser la base de données:
 
 ```sh
-docker compose run --rm seed
+docker compose down -v
+docker compose up
 ```
 
-Pour réinitialiser la base de données :
+## Comptes de démonstration
 
-```sh
-docker compose run --rm reset
-```
+Tous les comptes utilisent le mot de passe `demo1234`
 
-### Comptes de démonstration
-
-Tous les comptes utilisateurs utilisent le mot de passe `demo1234`.
-
-| Nom              | Courriel              |
-| ---------------- | --------------------- |
-| Camille Tremblay | `camille@example.com` |
-| Alex Nguyen      | `alex@example.com`    |
-
-### Comptes administrateurs
-
-Tous les comptes administrateurs utilisent le mot de passe `Demo1234$`.
-
-| Nom               | Courriel              |
-| ----------------- | --------------------- |
-| Justin Lachapelle | `justin@exemple.com`  |
-| Jacob Giasson     | `jacob@exemple.com`   |
-
+| Nom               | Courriel              | Rôle   |
+| ----------------- | --------------------- | ------ |
+| Camille Tremblay  | `camille@example.com` | Client |
+| Alex Nguyen       | `alex@example.com`    | Client |
+| Justin Lachapelle | `justin@exemple.com`  | Admin  |
+| Jacob Giasson     | `jacob@exemple.com`   | Admin  |

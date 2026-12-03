@@ -83,9 +83,11 @@
                 </section>
 
                 {# Le bouton des favoris pour un client connecté viendra à la tâche T16 #}
-                <div class="shop-save">
-                    <a class="shop-button" href="{{ base }}/login">Se connecter pour ajouter aux favoris</a>
-                </div>
+                {% if guest %}
+                    <div class="shop-save">
+                        <a class="shop-button" href="{{ base }}/login">Se connecter pour ajouter aux favoris</a>
+                    </div>
+                {% endif %}
             </div>
         </div>
     </article>
@@ -109,7 +111,9 @@
                 {% endif %}
 
                 {# Le formulaire d'avis pour un client connecté viendra à la tâche T17 #}
-                <a class="shop-button shop-button--light" href="{{ base }}/login">Se connecter pour donner son avis</a>
+                {% if guest %}
+                    <a class="shop-button shop-button--light" href="{{ base }}/login">Se connecter pour donner son avis</a>
+                {% endif %}
             </div>
 
             {% if reviews %}

@@ -3,14 +3,28 @@
 namespace App\Controllers;
 
 use App\Models\Shop;
+use App\Models\Province;
+use App\Models\City;
+use App\Models\Category;
 use App\Providers\View;
 
 class HomeController {
 
-    // Affiche la page d'accueil avec la liste des crèmeries
+    // Accueil avec recherche
     public function index() {
+        $filters = Shop::cleanFilters($_GET);
+
         $shop = new Shop;
-        $shops = $shop->search();
-        View::render('home', ['shops' => $shops]);
+        $province = new Province;
+        $city = new City;
+        $category = new Category;
+
+        View::render('home', [
+            'shops' => $shop->search($filters),
+            'provinces' => $province->selectWithShops(),
+            'cities' => $city->selectWithShops(),
+            'categories' => $category->select('name'),
+            'filters' => $filters
+        ]);
     }
 }

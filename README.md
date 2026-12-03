@@ -45,6 +45,6 @@ Tous les comptes utilisent le mot de passe `Demo1234$`.
 
 | Nom               | Courriel              |
 | ----------------- | --------------------- |
-| Justin Lachapelle | `justin@example.com`  |
-| Jacob Giasson     | `jacob@example.com`   |
+| Justin Lachapelle | `justin@exemple.com`  |
+| Jacob Giasson     | `jacob@exemple.com`   |
 

@@ -6,12 +6,7 @@ abstract class CRUD extends \PDO {
 
     // Connexion à MySQL avec les infos du fichier .env
     final public function __construct() {
-        $host = getenv('DB_HOST');
-        $dbname = getenv('DB_NAME');
-        $user = getenv('DB_USER');
-        $password = getenv('DB_PASS');
-
-        parent::__construct("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $user, $password);
+        parent::__construct("mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=utf8mb4", DB_USER, DB_PASS);
     }
 
     final public function select($field = null, $order = "ASC"): array {

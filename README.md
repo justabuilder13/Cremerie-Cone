@@ -41,6 +41,8 @@ Tous les comptes utilisent le mot de passe `demo1234`.
 
 ### Comptes administrateur
 
+Tous les comptes utilisent le mot de passe `Demo1234$`.
+
 | Nom               | Courriel              |
 | ----------------- | --------------------- |
 | Justin Lachapelle | `justin@example.com`  |

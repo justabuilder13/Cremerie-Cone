@@ -37,5 +37,12 @@ Tous les comptes utilisent le mot de passe `demo1234`.
 | ---------------- | --------------------- |
 | Camille Tremblay | `camille@example.com` |
 | Alex Nguyen      | `alex@example.com`    |
-| Sofia Benali     | `sofia@example.com`   |
 | Thomas Roy       | `thomas@example.com`  |
+
+### Comptes administrateur
+
+| Nom               | Courriel              |
+| ----------------- | --------------------- |
+| Justin Lachapelle | `justin@example.com`  |
+| Jacob Giasson     | `jacob@example.com`   |
+

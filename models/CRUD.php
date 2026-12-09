@@ -60,4 +60,36 @@ abstract class CRUD extends \PDO {
             return false;
         }
     }
+
+    final public function update(array $data, int|string $id) {
+        if ($this->selectId($id)) {
+            $data_keys = array_fill_keys($this->fillable, '');
+            $data = array_intersect_key($data, $data_keys);
+            $fieldName = null;
+            foreach ($data as $key => $value) {
+                $fieldName .= "$key = :$key, ";
+            }
+            $fieldName = rtrim($fieldName, ', ');
+            $sql = "UPDATE $this->table SET $fieldName WHERE $this->primaryKey = :$this->primaryKey";
+            $data[$this->primaryKey] = $id;
+            $stmt = $this->prepare($sql);
+            foreach ($data as $key => $value) {
+                $stmt->bindValue(":$key", $value);
+            }
+            return $stmt->execute();
+        } else {
+            return false;
+        }
+    }
+
+    final public function delete(int|string $value) {
+        if ($this->selectId($value)) {
+            $sql = "DELETE FROM $this->table WHERE $this->primaryKey = :$this->primaryKey";
+            $stmt = $this->prepare($sql);
+            $stmt->bindValue(":$this->primaryKey", $value);
+            return $stmt->execute();
+        } else {
+            return false;
+        }
+    }
 }

@@ -51,3 +51,26 @@ body.darkmode .auth-page input[aria-invalid="false"] {
         text-align: center;
     }
 }
+/* Critères du mot de passe */
+.password-criteria {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-sm);
+}
+
+.password-criteria li::before {
+    content: "○ ";
+}
+
+.password-criteria li.is-valid {
+    color: #276749;
+}
+
+.password-criteria li.is-valid::before {
+    content: "✓ ";
+}
+
+body.darkmode .password-criteria li.is-valid {
+    color: #9ae6b4;
+}

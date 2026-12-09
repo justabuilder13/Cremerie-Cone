@@ -5,6 +5,14 @@ use App\Routes\Route;
 Route::get('/', 'HomeController@index');
 Route::get('/shops/{id}', 'ShopController@show');
 
+// Gestion des crèmeries
+Route::get('/shops/owned', 'ShopController@owned');
+Route::get('/shops/create', 'ShopController@create');
+Route::post('/shops/create', 'ShopController@store');
+Route::get('/shops/{id}/edit', 'ShopController@edit');
+Route::post('/shops/{id}/edit', 'ShopController@update');
+Route::post('/shops/{id}/delete', 'ShopController@delete');
+
 Route::get('/login', 'AuthController@create');
 Route::post('/login', 'AuthController@store');
 Route::post('/logout', 'AuthController@delete');

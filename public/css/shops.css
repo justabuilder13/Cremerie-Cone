@@ -348,3 +348,32 @@
         transform: none;
     }
 }
+
+/* Mes crèmeries */
+.owned-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-sm);
+}
+
+.shop-card__edit {
+    align-self: start;
+}
+
+/* Rangée pour le bouton Modifier */
+@supports (grid-template-rows: subgrid) {
+    .shop-list--manage > li {
+        grid-row: span 6;
+    }
+
+    .shop-list--manage .shop-card__body {
+        grid-row: 2 / 7;
+    }
+
+    .shop-card__edit {
+        grid-row: 5;
+    }
+}

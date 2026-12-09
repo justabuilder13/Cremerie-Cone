@@ -6,6 +6,9 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h13" /></svg>
             Toutes les crèmeries
         </a>
+        {% if session.user_id is defined and session.user_id == shop.owner_id %}
+            <a class="shop-edit" href="{{ base }}/shops/{{ shop.id }}/edit">Modifier la crèmerie</a>
+        {% endif %}
     </div>
 
     <article class="shop-detail" aria-labelledby="shop-title">

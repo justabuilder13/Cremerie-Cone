@@ -204,6 +204,18 @@ class ShopController {
             }
         }
 
+        // Images 2 et 3 : l'URL et la légende vont ensemble
+        for ($i = 2; $i <= 3; $i++) {
+            $url = $data["image{$i}_url"] ?? '';
+            $caption = $data["image{$i}_caption"] ?? '';
+            if ($url && !$caption) {
+                $errors["image{$i}_caption"] = "Ajoutez une légende à l'image $i.";
+            }
+            if ($caption && !$url) {
+                $errors["image{$i}_url"] = "Ajoutez l'URL de l'image $i.";
+            }
+        }
+
         // Au moins une catégorie
         if (empty($data['categories'])) {
             $errors['categories'] = 'Choisissez au moins une catégorie.';

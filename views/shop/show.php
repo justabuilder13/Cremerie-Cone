@@ -117,9 +117,33 @@
                     <p>Donnez votre avis.</p>
                 {% endif %}
 
-                {# Le formulaire d'avis pour un client connecté viendra à la tâche T17 #}
+                {# Formulaire d'avis #}
                 {% if guest %}
                     <a class="shop-button shop-button--light" href="{{ base }}/login">Se connecter pour donner son avis</a>
+                {% elseif reviews|filter(review => review.user_id == session.user_id)|length > 0 %}
+                    <p class="review-done">Vous avez déjà donné votre avis. Merci!</p>
+                {% else %}
+                    <form class="review-form form-card" method="post" action="{{ base }}/shops/{{ shop.id }}/reviews" novalidate data-validate>
+                        <div class="form-field">
+                            <label for="rating">Note</label>
+                            <select id="rating" name="rating" required>
+                                <option value="">Choisir une note</option>
+                                {% for note in 5..1 %}
+                                    <option value="{{ note }}">{{ note }} / 5</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="comment">Commentaire</label>
+                            <textarea id="comment" name="comment" rows="4" maxlength="2000" required></textarea>
+                        </div>
+
+                        <button class="shop-button shop-button--light" type="submit">Publier mon avis</button>
+                        <p class="review-message" role="status"></p>
+                    </form>
+                    <script type="module" src="{{ asset }}/js/form-validation.js"></script>
+                    <script type="module" src="{{ asset }}/js/reviews.js"></script>
                 {% endif %}
             </div>
 

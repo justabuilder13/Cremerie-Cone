@@ -1,105 +1,76 @@
-/**
- * Affiche une erreur après un élément.
- *
- * @param {HTMLElement} element
- * @param {string} message
- * @returns {void}
- */
-function displayError(element, message) {
-  const errorElement = document.createElement("p");
+// Publier un avis sans recharger la page
+const form = document.querySelector(".review-form");
 
-  errorElement.setAttribute("role", "alert");
-  errorElement.textContent = message;
-
-  element.after(errorElement);
-}
-
-/**
- * Récupère le formulaire d'ajout d'un avis.
- *
- * @param {HTMLAnchorElement} link
- * @returns {Promise<HTMLFormElement>}
- */
-async function getReviewForm(link) {
-  const response = await fetch(link.href);
-
-  if (!response.ok) {
-    throw new Error(`Impossible de charger le formulaire : ${response.status}`);
-  }
-
-  const html = await response.text();
-  const temp = document.createElement("div");
-
-  temp.innerHTML = html;
-
-  const form = temp.querySelector("form[action$='/reviews']");
-
-  if (!(form instanceof HTMLFormElement)) {
-    throw new Error("Le formulaire d'avis est introuvable.");
-  }
-
-  return form;
-}
-
-/**
- * Envoie un avis au serveur.
- *
- * @param {HTMLFormElement} form
- * @returns {Promise<void>}
- */
-async function sendReview(form) {
-  const response = await fetch(form.action, {
-    method: "POST",
-    body: new URLSearchParams(new FormData(form)),
-  });
-
-  if (!response.ok) {
-    throw new Error(`Impossible de publier l'avis : ${response.status}`);
-  }
-}
-
-main();
-
-/**
- * Active l'ajout d'un avis sans recharger.
- *
- * @returns {void}
- */
-function main() {
-  const link = document.querySelector("a[href$='/reviews/create']");
-
-  if (link === null) {
-    return;
-  }
-
-  link.addEventListener("click", async (event) => {
+if (form) {
+  form.addEventListener("submit", async (event) => {
+    // form-validation.js a déjà bloqué l'envoi s'il y a des erreurs
+    if (event.defaultPrevented) {
+      return;
+    }
     event.preventDefault();
 
+    const button = form.querySelector("button");
+    const message = form.querySelector(".review-message");
+    button.disabled = true;
+
     try {
-      const form = await getReviewForm(link);
-
-      link.after(form);
-      link.hidden = true;
-
-      form.addEventListener("submit", async (submitEvent) => {
-        submitEvent.preventDefault();
-
-        try {
-          await sendReview(form);
-          form.remove();
-        } catch (error) {
-          displayError(
-            form,
-            "Impossible de publier l'avis. Veuillez réessayer.",
-          );
-
-          console.error(error);
-        }
+      const response = await fetch(form.action, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
       });
-    } catch (error) {
-      displayError(link, "Impossible de charger le formulaire d'avis.");
+      const data = await response.json();
 
-      console.error(error);
+      // Erreurs du serveur
+      if (!response.ok) {
+        message.textContent = Object.values(data.errors).join(" ");
+        button.disabled = false;
+        return;
+      }
+
+      addReview(data.review);
+      document.querySelector(".shop-review-count").textContent = `${data.count} avis`;
+
+      // On désactive le formulaire après l'envoi
+      for (const field of form.querySelectorAll("select, textarea")) {
+        field.disabled = true;
+      }
+      message.textContent = data.message;
+    } catch (error) {
+      message.textContent = "Impossible de publier l’avis. Réessayez.";
+      button.disabled = false;
     }
   });
+}
+
+// Ajoute la carte de l'avis en haut de la liste
+function addReview(review) {
+  let list = document.querySelector(".shop-review-list");
+
+  // Premier avis
+  if (!list) {
+    list = document.createElement("ol");
+    list.className = "shop-review-list";
+    document.querySelector(".shop-reviews__empty").replaceWith(list);
+  }
+
+  const item = document.createElement("li");
+  item.innerHTML = `
+    <article class="shop-review-card">
+      <header>
+        <span class="shop-review-avatar" aria-hidden="true"></span>
+        <div class="shop-review-author"><p></p><time></time></div>
+        <p class="shop-review-score"><span aria-hidden="true">★</span> <span></span>/5</p>
+      </header>
+      <p class="shop-review-text"></p>
+    </article>`;
+
+  // textContent
+  item.querySelector(".shop-review-avatar").textContent = review.name.charAt(0);
+  item.querySelector(".shop-review-author p").textContent = review.name;
+  item.querySelector("time").textContent = review.date;
+  item.querySelector(".shop-review-score span:last-child").textContent = review.rating;
+  item.querySelector(".shop-review-text").textContent = review.comment;
+
+  list.prepend(item);
 }

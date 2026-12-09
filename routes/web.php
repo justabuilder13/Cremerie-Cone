@@ -18,6 +18,9 @@ Route::get('/shops/favorites', 'FavoriteController@index');
 Route::post('/shops/{id}/favorite', 'FavoriteController@store');
 Route::post('/shops/{id}/favorite/delete', 'FavoriteController@delete');
 
+// Avis
+Route::post('/shops/{id}/reviews', 'ReviewController@store');
+
 Route::get('/login', 'AuthController@create');
 Route::post('/login', 'AuthController@store');
 Route::post('/logout', 'AuthController@delete');

@@ -675,3 +675,26 @@ body.darkmode .shop-page {
         width: 100%;
     }
 }
+
+
+/* Formulaire d'avis */
+.review-form {
+    display: grid;
+    margin-top: 1.5rem;
+}
+
+.review-message {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 700;
+}
+
+.review-message:empty {
+    display: none;
+}
+
+.review-done {
+    margin: 1.5rem 0 0;
+    color: var(--powder-blush);
+    font-weight: 700;
+}

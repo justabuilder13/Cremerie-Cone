@@ -52,6 +52,12 @@ class Shop extends CRUD {
             $params[':owner_id'] = $filters['owner_id'];
         }
 
+        // Mes favoris
+        if (!empty($filters['favorite_of'])) {
+            $sql .= " AND EXISTS (SELECT 1 FROM favorites f WHERE f.shop_id = s.id AND f.user_id = :favorite_of)";
+            $params[':favorite_of'] = $filters['favorite_of'];
+        }
+
         // Catégories
         if (!empty($filters['categories'])) {
             foreach ($filters['categories'] as $index => $categoryId) {

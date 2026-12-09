@@ -9,13 +9,14 @@ use App\Models\Category;
 use App\Models\Province;
 use App\Models\City;
 use App\Models\Review;
+use App\Models\Favorite;
 use App\Providers\View;
 use App\Providers\Validator;
 use App\Providers\Auth;
 
 class ShopController {
 
-    // Fiche d'une crèmerie
+// Fiche d'une crèmerie
     public function show($id) {
         $shopModel = new Shop;
         $shop = $shopModel->selectDetail($id);
@@ -29,11 +30,19 @@ class ShopController {
         $categoryModel = new Category;
         $reviewModel = new Review;
 
+        // Est-ce que la crèmerie est dans mes favoris?
+        $isFavorite = false;
+        if (isset($_SESSION['user_id'])) {
+            $favoriteModel = new Favorite;
+            $isFavorite = $favoriteModel->exists($_SESSION['user_id'], $id);
+        }
+
         View::render('shop/show', [
             'shop' => $shop,
             'images' => $imageModel->selectByShop($id),
             'categories' => $categoryModel->selectByShop($id),
-            'reviews' => $reviewModel->selectByShop($id)
+            'reviews' => $reviewModel->selectByShop($id),
+            'is_favorite' => $isFavorite
         ]);
     }
 

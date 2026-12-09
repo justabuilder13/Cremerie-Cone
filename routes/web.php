@@ -13,6 +13,11 @@ Route::get('/shops/{id}/edit', 'ShopController@edit');
 Route::post('/shops/{id}/edit', 'ShopController@update');
 Route::post('/shops/{id}/delete', 'ShopController@delete');
 
+// Favoris
+Route::get('/shops/favorites', 'FavoriteController@index');
+Route::post('/shops/{id}/favorite', 'FavoriteController@store');
+Route::post('/shops/{id}/favorite/delete', 'FavoriteController@delete');
+
 Route::get('/login', 'AuthController@create');
 Route::post('/login', 'AuthController@store');
 Route::post('/logout', 'AuthController@delete');

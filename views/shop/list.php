@@ -4,7 +4,7 @@
         {% if shops|length == 1 %}crèmerie trouvée{% else %}crèmeries trouvées{% endif %}
     </p>
 
-    <ol class="shop-list">
+    <ol class="shop-list{% if manage is defined %} shop-list--manage{% endif %}">
         {% for shop in shops %}
             <li>
                 <article class="shop-card">
@@ -53,11 +53,20 @@
                                 {% endfor %}
                             </ul>
                         {% endif %}
+
+                        {% if manage is defined %}
+                            <a class="button button--secondary shop-card__edit" href="{{ base }}/shops/{{ shop.id }}/edit">Modifier</a>
+                        {% endif %}
                     </div>
                 </article>
             </li>
         {% endfor %}
     </ol>
+{% elseif manage is defined %}
+    <div class="shop-empty">
+        <h2>Vous n’avez pas encore de crèmerie</h2>
+        <a href="{{ base }}/shops/create">Ajouter une crèmerie</a>
+    </div>
 {% else %}
     <div class="shop-empty">
         <h2>Aucune crèmerie trouvée</h2>

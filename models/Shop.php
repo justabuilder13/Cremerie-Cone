@@ -7,6 +7,7 @@ use App\Models\CRUD;
 class Shop extends CRUD {
     protected $table = 'shops';
     protected $primaryKey = 'id';
+    protected $fillable = ['owner_id', 'city_id', 'name', 'description', 'address'];
 
     // Liste des crèmeries avec filtres (nom, province, ville, catégories) et tri (nom, note, plus récent)
     public function search($filters = []) {
@@ -43,6 +44,12 @@ class Shop extends CRUD {
         if (!empty($filters['city_id'])) {
             $sql .= " AND s.city_id = :city_id";
             $params[':city_id'] = $filters['city_id'];
+        }
+
+        // Propriétaire
+        if (!empty($filters['owner_id'])) {
+            $sql .= " AND s.owner_id = :owner_id";
+            $params[':owner_id'] = $filters['owner_id'];
         }
 
         // Catégories

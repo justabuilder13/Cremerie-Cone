@@ -2,7 +2,7 @@
 
 <h1>Ajouter une crèmerie</h1>
 
-<form class="shop-form form-card" method="post" action="{{ base }}/shops/create">
+<form class="shop-form form-card" method="post" action="{{ base }}/shops/create" novalidate>
     {{ include('shop/form.php') }}
 
     <div class="form-actions">

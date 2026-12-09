@@ -1,8 +1,8 @@
-{{ include('layouts/header.php', {title: 'Modifier ' ~ shop.name, scripts: ['cities.js']}) }}
+{{ include('layouts/header.php', {title: 'Modifier ' ~ shop.name, scripts: ['cities.js', 'form-validation.js']}) }}
 
 <h1>Modifier {{ shop.name }}</h1>
 
-<form class="shop-form form-card" method="post" action="{{ base }}/shops/{{ shop.id }}/edit" novalidate>
+<form class="shop-form form-card" method="post" action="{{ base }}/shops/{{ shop.id }}/edit" novalidate data-validate>
     {{ include('shop/form.php') }}
 
     <div class="form-actions">

@@ -1,4 +1,4 @@
-{{ include('layouts/header.php', {title: 'Ajouter une crèmerie'}) }}
+{{ include('layouts/header.php', {title: 'Ajouter une crèmerie', scripts: ['cities.js']}) }}
 
 <h1>Ajouter une crèmerie</h1>
 

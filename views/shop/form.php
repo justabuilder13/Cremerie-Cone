@@ -81,7 +81,7 @@
             <p class="form-error" id="{{ url }}-load-error" aria-live="polite" hidden></p>
 
             <label for="{{ caption }}">Légende</label>
-            <input type="text" id="{{ caption }}" name="{{ caption }}" value="{{ shop[caption] ?? '' }}" maxlength="255" {% if errors[caption] is defined %}aria-invalid="true" aria-describedby="{{ caption }}-error"{% endif %} {% if number == 1 %}required{% endif %}>
+            <input type="text" id="{{ caption }}" name="{{ caption }}" value="{{ shop[caption] ?? '' }}" maxlength="255" {% if number > 1 %}data-required-if="{{ url }}"{% endif %} {% if errors[caption] is defined %}aria-invalid="true" aria-describedby="{{ caption }}-error"{% endif %} {% if number == 1 %}required{% endif %}>
             {% if errors[caption] is defined %}
                 <p class="form-error" id="{{ caption }}-error">{{ errors[caption] }}</p>
             {% endif %}
@@ -93,7 +93,7 @@
     <button type="button" id="remove-image" class="button button--danger" hidden>Retirer une image</button>
 </fieldset>
 
-<fieldset class="form-choices" {% if errors.categories is defined %}aria-describedby="categories-error"{% endif %}>
+<fieldset class="form-choices" data-required="categories" data-message="Choisissez au moins une catégorie." {% if errors.categories is defined %}aria-describedby="categories-error"{% endif %}>
     <legend>Catégories (au moins une)</legend>
     {% for category in categories %}
         <div class="choice">

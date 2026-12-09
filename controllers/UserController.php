@@ -21,6 +21,7 @@ class UserController {
         $val->field('last_name', $data['last_name'] ?? '', 'nom')->required()->max(100);
         $val->field('email', $data['email'] ?? '', 'courriel')->required()->email()->max(254)->unique('User');
         $val->field('password', $data['password'] ?? '', 'mot de passe')->required()->password();
+        $val->field('password_confirmation', $data['password_confirmation'] ?? '', 'confirmation')->required()->match($data['password'] ?? '');        
 
         if ($val->isSuccess()) {
             $user = new User;

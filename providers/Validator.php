@@ -74,6 +74,14 @@ class Validator {
         return $this;
     }
 
+    // Pareil à une autre valeur (confirmation du mot de passe)
+    public function match(string $other) {
+        if ($this->value !== $other) {
+            $this->errors[$this->key] = "Les mots de passe ne correspondent pas.";
+        }
+        return $this;
+    }   
+
     // Au moins 8 caractères, une majuscule et un chiffre
     public function password() {
         if (mb_strlen($this->value) < 8 || !preg_match('/[A-Z]/', $this->value) || !preg_match('/[0-9]/', $this->value)) {

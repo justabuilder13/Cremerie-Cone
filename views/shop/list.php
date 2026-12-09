@@ -4,7 +4,7 @@
         {% if shops|length == 1 %}crèmerie trouvée{% else %}crèmeries trouvées{% endif %}
     </p>
 
-    <ol class="shop-list{% if manage is defined %} shop-list--manage{% endif %}">
+    <ol class="shop-list{% if manage is defined or favorites is defined %} shop-list--manage{% endif %}">
         {% for shop in shops %}
             <li>
                 <article class="shop-card">
@@ -57,11 +57,25 @@
                         {% if manage is defined %}
                             <a class="button button--secondary shop-card__edit" href="{{ base }}/shops/{{ shop.id }}/edit">Modifier</a>
                         {% endif %}
+
+                        {% if favorites is defined %}
+                            <form class="favorite-form shop-card__edit" method="post" action="{{ base }}/shops/{{ shop.id }}/favorite/delete" data-remove-card>
+                                <input type="hidden" name="from" value="favorites">
+                                <button class="button button--secondary" type="submit">Retirer des favoris</button>
+                                <p class="favorite-message" role="status"></p>
+                            </form>
+                        {% endif %}
                     </div>
                 </article>
             </li>
         {% endfor %}
     </ol>
+{% elseif favorites is defined %}
+    <div class="shop-empty">
+        <h2>Aucun favori pour l’instant</h2>
+        <p>Ajoutez des crèmeries à vos favoris à partir de leur fiche.</p>
+        <a href="{{ base }}/">Voir toutes les crèmeries</a>
+    </div>
 {% elseif manage is defined %}
     <div class="shop-empty">
         <h2>Vous n’avez pas encore de crèmerie</h2>

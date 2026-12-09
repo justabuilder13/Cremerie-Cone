@@ -84,12 +84,16 @@
                         <a class="shop-map" href="https://www.google.com/maps/search/?api=1&amp;query={{ (shop.address ~ ', ' ~ shop.city_name ~ ', ' ~ shop.province_name)|url_encode }}" target="_blank" rel="noopener noreferrer">Voir sur la carte<span class="shop-sr-only"> (nouvel onglet)</span></a>
                     </div>
                 </section>
-
-                {# Le bouton des favoris pour un client connecté viendra à la tâche T16 #}
                 {% if guest %}
                     <div class="shop-save">
                         <a class="shop-button" href="{{ base }}/login">Se connecter pour ajouter aux favoris</a>
                     </div>
+                {% else %}
+                    <form class="shop-save favorite-form" method="post" action="{{ base }}/shops/{{ shop.id }}/favorite{% if is_favorite %}/delete{% endif %}">
+                        <button class="shop-button" type="submit" aria-pressed="{{ is_favorite ? 'true' : 'false' }}">{% if is_favorite %}Retirer des favoris{% else %}Ajouter aux favoris{% endif %}</button>
+                        <p class="favorite-message" role="status"></p>
+                    </form>
+                    <script type="module" src="{{ asset }}/js/favorite-toggle.js"></script>
                 {% endif %}
             </div>
         </div>

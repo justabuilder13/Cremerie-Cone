@@ -56,6 +56,14 @@ class Validator {
         return $this;
     }
 
+    // Adresse qui commence par http:// ou https://
+    public function url() {
+        if (!empty($this->value) && (!filter_var($this->value, FILTER_VALIDATE_URL) || !preg_match('/^https?:\/\//', $this->value))) {
+            $this->errors[$this->key] = "Le champ $this->name doit être une adresse URL valide (https://...).";
+        }
+        return $this;
+    }
+
     public function unique(string $model) {
         $model = 'App\\Models\\' . $model;
         $model = new $model;
@@ -73,8 +81,8 @@ class Validator {
         }
         return $this;
     }
+    
     // Fin des règles
-
     public function isSuccess() {
         if (empty($this->errors)) return true;
     }

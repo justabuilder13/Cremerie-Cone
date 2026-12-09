@@ -21,5 +21,6 @@ Route::get('/register', 'UserController@create');
 Route::post('/register', 'UserController@store');
 
 Route::get('/api/stores', 'ApiController@stores');
+Route::post('/api/cities', 'ApiController@cities');
 
 Route::dispatch();

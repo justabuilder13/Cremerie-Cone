@@ -17,4 +17,13 @@ class City extends CRUD {
         $stmt = $this->query($sql);
         return $stmt->fetchAll();
     }
+
+    // Villes d'une province
+    public function selectByProvince($provinceId) {
+        $sql = "SELECT id, name FROM cities WHERE province_id = :province_id ORDER BY name";
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':province_id', $provinceId);
+        $stmt->execute();
+        return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+    }
 }

@@ -1,7 +1,16 @@
 const form = document.querySelector("form[role='search']");
 const results = document.querySelector("#results");
+const province = document.querySelector("#province");
+const city = document.querySelector("#city");
+
+// Toutes les villes, gardées en mémoire
+const allCities = city !== null ? [...city.options].slice(1) : [];
 
 if (form !== null && results !== null) {
+    // Province choisie : on garde juste ses villes
+    province.addEventListener("change", filterCities);
+    filterCities();
+
     form.addEventListener("submit", (event) => {
         event.preventDefault();
         updateShops(true);
@@ -42,13 +51,27 @@ async function updateShops(addToHistory) {
 // Remet les filtres de l'URL dans le formulaire
 function fillForm(params) {
     form.querySelector("#search").value = params.get("search") ?? "";
-    form.querySelector("#province").value = params.get("province_id") ?? "";
-    form.querySelector("#city").value = params.get("city_id") ?? "";
+    province.value = params.get("province_id") ?? "";
+    filterCities();
+    city.value = params.get("city_id") ?? "";
     form.querySelector("#sort").value = params.get("sort") ?? "name";
 
     const checkedCategories = params.getAll("categories[]");
     for (const checkbox of form.querySelectorAll("input[name='categories[]']")) {
         checkbox.checked = checkedCategories.includes(checkbox.value);
+    }
+}
+
+// Montre seulement les villes de la province choisie
+function filterCities() {
+    const selected = city.value;
+    const cities = allCities.filter((option) => province.value === "" || option.dataset.province === province.value);
+    city.replaceChildren(city.options[0], ...cities);
+    city.value = selected;
+
+    // La ville choisie n'est pas dans cette province
+    if (city.selectedIndex === -1) {
+        city.value = "";
     }
 }
 

@@ -225,9 +225,13 @@ class ShopController {
             }
         }
 
-        // Au moins une catégorie
-        if (empty($data['categories'])) {
+        // Au moins une catégorie, et seulement des catégories qui existent
+        $categoryModel = new Category;
+        $categoryIds = array_column($categoryModel->select(), 'id');
+        if (empty($data['categories']) || !is_array($data['categories'])) {
             $errors['categories'] = 'Choisissez au moins une catégorie.';
+        } elseif (array_diff($data['categories'], $categoryIds)) {
+            $errors['categories'] = 'Cette catégorie n\'existe pas.';
         }
 
         return $errors;

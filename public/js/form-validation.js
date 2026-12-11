@@ -32,6 +32,14 @@ for (const form of document.querySelectorAll("form[data-validate]")) {
       validateField(event.target);
     }
   });
+
+  // Pendant qu'on tape, on efface l'erreur dès que le champ est bon
+  // (sinon le bouton bouge au moment du clic)
+  form.addEventListener("input", (event) => {
+    if (event.target.getAttribute("aria-invalid") === "true") {
+      validateField(event.target);
+    }
+  });
 }
 
 // Vérifie un champ et affiche son erreur

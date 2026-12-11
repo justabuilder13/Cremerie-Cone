@@ -23,7 +23,7 @@
             <select id="city" name="city_id">
                 <option value="">Toutes les villes</option>
                 {% for city in cities %}
-                    <option value="{{ city.id }}" {% if city.id == (filters.city_id ?? '') %}selected{% endif %}>{{ city.name }}</option>
+                    <option value="{{ city.id }}" data-province="{{ city.province_id }}" {% if city.id == (filters.city_id ?? '') %}selected{% endif %}>{{ city.name }}</option>
                 {% endfor %}
             </select>
         </div>

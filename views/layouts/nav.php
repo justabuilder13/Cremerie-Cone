@@ -13,6 +13,7 @@
     <ul id="nav-menu">
         {% if guest is defined and not guest %}
             <li><a href="{{ base }}/shops/favorites">Mes favoris</a></li>
+            <li><a href="{{ base }}/orders">Mes commandes</a></li>
             <li><a href="{{ base }}/account">Mon compte</a></li>
             {% if session.user_role == 'admin' %}
                 <li><a href="{{ base }}/shops/owned">Mes crèmeries</a></li>

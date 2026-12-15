@@ -33,6 +33,10 @@ Route::get('/account', 'AccountController@show');
 Route::get('/account/edit', 'AccountController@edit');
 Route::post('/account/edit', 'AccountController@update');
 
+// Commandes
+Route::get('/orders', 'OrderController@index');
+Route::get('/orders/{id}', 'OrderController@show');
+
 Route::get('/api/stores', 'ApiController@stores');
 Route::post('/api/cities', 'ApiController@cities');
 Route::post('/api/account/password/validate', 'AccountController@validatePassword');

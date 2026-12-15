@@ -65,30 +65,37 @@
     <legend>Images</legend>
 
     {% for number in 1..3 %}
+        {% set file = 'image' ~ number %}
         {% set url = 'image' ~ number ~ '_url' %}
         {% set caption = 'image' ~ number ~ '_caption' %}
+        {% set saved = shop[url] ?? '' %}
         <div class="shop-image">
             <h2>Image {{ number }} {% if number == 1 %}(obligatoire){% else %}(facultative){% endif %}</h2>
 
-            <label for="{{ url }}">URL</label>
-            <input type="url" id="{{ url }}" name="{{ url }}" value="{{ shop[url] ?? '' }}" placeholder="https://" {% if errors[url] is defined %}aria-invalid="true" aria-describedby="{{ url }}-error"{% endif %} {% if number == 1 %}required{% endif %}>
-            {% if errors[url] is defined %}
-                <p class="form-error" id="{{ url }}-error">{{ errors[url] }}</p>
+            {# Image déjà enregistrée #}
+            {% if saved %}
+                <input type="hidden" name="{{ file }}_keep" value="1">
             {% endif %}
 
-            {# Aperçu et erreur de chargement #}
-            <img class="image-preview" data-preview-for="{{ url }}" alt="Aperçu de l’image {{ number }}" hidden>
-            <p class="form-error" id="{{ url }}-load-error" aria-live="polite" hidden></p>
+            <label for="{{ file }}">Fichier (JPG, PNG ou WebP, 2 Mo maximum)</label>
+            <input type="file" id="{{ file }}" name="{{ file }}" accept="image/jpeg,image/png,image/webp" {% if errors[file] is defined %}aria-invalid="true" aria-describedby="{{ file }}-error"{% endif %} {% if number == 1 and not saved %}required{% endif %}>
+            {% if errors[file] is defined %}
+                <p class="form-error" id="{{ file }}-error">{{ errors[file] }}</p>
+            {% endif %}
+
+            {# Aperçu et erreur #}
+            <img class="image-preview" data-preview-for="{{ file }}" {% if saved %}src="{{ saved }}"{% else %}hidden{% endif %} alt="Aperçu de l’image {{ number }}">
+            <p class="form-error" id="{{ file }}-load-error" aria-live="polite" hidden></p>
 
             <label for="{{ caption }}">Légende</label>
-            <input type="text" id="{{ caption }}" name="{{ caption }}" value="{{ shop[caption] ?? '' }}" maxlength="255" {% if number > 1 %}data-required-if="{{ url }}"{% endif %} {% if errors[caption] is defined %}aria-invalid="true" aria-describedby="{{ caption }}-error"{% endif %} {% if number == 1 %}required{% endif %}>
+            <input type="text" id="{{ caption }}" name="{{ caption }}" value="{{ shop[caption] ?? '' }}" maxlength="255" {% if number > 1 %}data-required-if="{{ file }}"{% endif %} {% if errors[caption] is defined %}aria-invalid="true" aria-describedby="{{ caption }}-error"{% endif %} {% if number == 1 %}required{% endif %}>
             {% if errors[caption] is defined %}
                 <p class="form-error" id="{{ caption }}-error">{{ errors[caption] }}</p>
             {% endif %}
         </div>
     {% endfor %}
 
-    {# Cachés sans JS : les 3 images restent affichées #}
+    {# Cachés sans JS #}
     <button type="button" id="add-image" class="button button--secondary" hidden>Ajouter une image</button>
     <button type="button" id="remove-image" class="button button--danger" hidden>Retirer une image</button>
 </fieldset>

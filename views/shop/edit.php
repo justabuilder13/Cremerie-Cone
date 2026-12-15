@@ -2,7 +2,7 @@
 
 <h1>Modifier {{ shop.name }}</h1>
 
-<form class="shop-form form-card" method="post" action="{{ base }}/shops/{{ shop.id }}/edit" novalidate data-validate>
+<form class="shop-form form-card" method="post" action="{{ base }}/shops/{{ shop.id }}/edit" enctype="multipart/form-data" novalidate data-validate>
     {{ include('shop/form.php') }}
 
     <div class="form-actions">

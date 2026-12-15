@@ -16,7 +16,7 @@ use App\Providers\Auth;
 
 class ShopController {
 
-// Fiche d'une crèmerie
+    // Fiche d'une crèmerie
     public function show($id) {
         $shopModel = new Shop;
         $shop = $shopModel->selectDetail($id);
@@ -30,7 +30,7 @@ class ShopController {
         $categoryModel = new Category;
         $reviewModel = new Review;
 
-        // Est-ce que la crèmerie est dans mes favoris?
+        // Dans mes favoris?
         $isFavorite = false;
         if (isset($_SESSION['user_id'])) {
             $favoriteModel = new Favorite;
@@ -127,18 +127,25 @@ class ShopController {
             return;
         }
 
-        $errors = $this->validate($data);
+        $saved = $this->savedImages($id);
+        $errors = $this->validate($data, $saved);
         if ($errors) {
             $data['id'] = $id;
+            // Remet les images gardées
+            for ($i = 1; $i <= 3; $i++) {
+                if (!empty($data["image{$i}_keep"]) && !empty($saved[$i])) {
+                    $data["image{$i}_url"] = $saved[$i];
+                }
+            }
             return $this->renderForm('shop/edit', $data, $errors);
         }
 
-        // Garde le même propriétaire
+        // Même propriétaire
         $data['owner_id'] = $_SESSION['user_id'];
         $shopModel = new Shop;
         $shopModel->update($data, $id);
 
-        $this->saveDetails($id, $data);
+        $this->saveDetails($id, $data, $saved);
 
         $_SESSION['flash'] = 'La crèmerie a été modifiée.';
         return View::redirect('shops/' . $id);
@@ -154,7 +161,7 @@ class ShopController {
             return;
         }
 
-        // Impossible si la crèmerie a des commandes
+        // Pas possible si elle a des commandes
         try {
             $shopModel = new Shop;
             $shopModel->delete($id);
@@ -167,7 +174,7 @@ class ShopController {
         return View::redirect('shops/owned');
     }
 
-    // Vérifie que la crèmerie existe et qu'elle est à moi
+    // Vérifie que la crèmerie est à moi
     private function ownedShop($id) {
         $shopModel = new Shop;
         $shop = $shopModel->selectId($id);
@@ -187,24 +194,21 @@ class ShopController {
         return $shop;
     }
 
-    // Validation du formulaire
-    private function validate($data) {
+    // Validation
+    private function validate($data, $saved = []) {
         $val = new Validator;
         $val->field('name', $data['name'] ?? '', 'nom')->required()->max(150);
         $val->field('address', $data['address'] ?? '', 'adresse')->required()->max(255);
         $val->field('province_id', $data['province_id'] ?? '', 'province')->int()->required();
         $val->field('city_id', $data['city_id'] ?? '', 'ville')->int()->required();
         $val->field('description', $data['description'] ?? '', 'description')->required()->max(2000);
-        $val->field('image1_url', $data['image1_url'] ?? '', 'URL de l\'image 1')->required()->url()->max(2048);
         $val->field('image1_caption', $data['image1_caption'] ?? '', 'légende de l\'image 1')->required()->max(255);
-        $val->field('image2_url', $data['image2_url'] ?? '', 'URL de l\'image 2')->url()->max(2048);
         $val->field('image2_caption', $data['image2_caption'] ?? '', 'légende de l\'image 2')->max(255);
-        $val->field('image3_url', $data['image3_url'] ?? '', 'URL de l\'image 3')->url()->max(2048);
         $val->field('image3_caption', $data['image3_caption'] ?? '', 'légende de l\'image 3')->max(255);
 
         $errors = $val->getErrors() ?? [];
 
-        // Ville dans la bonne province
+        // Ville dans la province
         if (!isset($errors['province_id']) && !isset($errors['city_id'])) {
             $cityModel = new City;
             $city = $cityModel->selectId($data['city_id']);
@@ -213,19 +217,29 @@ class ShopController {
             }
         }
 
-        // Images 2 et 3 : l'URL et la légende vont ensemble
-        for ($i = 2; $i <= 3; $i++) {
-            $url = $data["image{$i}_url"] ?? '';
+        // Images
+        for ($i = 1; $i <= 3; $i++) {
+            $file = $_FILES["image$i"] ?? null;
+            $hasFile = $file && $file['error'] !== UPLOAD_ERR_NO_FILE;
+            $hasImage = $hasFile || (!empty($data["image{$i}_keep"]) && !empty($saved[$i]));
             $caption = $data["image{$i}_caption"] ?? '';
-            if ($url && !$caption) {
+
+            if ($hasFile && !$this->imageExtension($file)) {
+                $errors["image$i"] = 'Choisissez une image JPG, PNG ou WebP de 2 Mo maximum.';
+            } elseif ($i == 1 && !$hasImage) {
+                $errors['image1'] = 'Choisissez une image.';
+            }
+
+            // Image et légende ensemble
+            if ($i > 1 && $hasImage && !$caption) {
                 $errors["image{$i}_caption"] = "Ajoutez une légende à l'image $i.";
             }
-            if ($caption && !$url) {
-                $errors["image{$i}_url"] = "Ajoutez l'URL de l'image $i.";
+            if ($i > 1 && $caption && !$hasImage) {
+                $errors["image$i"] = "Choisissez l'image $i.";
             }
         }
 
-        // Au moins une catégorie, et seulement des catégories qui existent
+        // Catégories
         $categoryModel = new Category;
         $categoryIds = array_column($categoryModel->select(), 'id');
         if (empty($data['categories']) || !is_array($data['categories'])) {
@@ -238,7 +252,7 @@ class ShopController {
     }
 
     // Catégories et images
-    private function saveDetails($shopId, $data) {
+    private function saveDetails($shopId, $data, $saved = []) {
         $shopCategory = new ShopCategory;
         $shopCategory->deleteByShop($shopId);
         foreach ($data['categories'] as $categoryId) {
@@ -249,16 +263,57 @@ class ShopController {
         $shopImage->deleteByShop($shopId);
         $position = 1;
         for ($i = 1; $i <= 3; $i++) {
-            if (!empty($data["image{$i}_url"])) {
+            $url = $this->imageUrl($i, $data, $saved);
+            if ($url) {
                 $shopImage->insert([
                     'shop_id' => $shopId,
-                    'image_url' => $data["image{$i}_url"],
+                    'image_url' => $url,
                     'caption' => $data["image{$i}_caption"] ?? '',
                     'position' => $position
                 ]);
                 $position++;
             }
         }
+    }
+
+    // Images déjà enregistrées
+    private function savedImages($shopId) {
+        $imageModel = new ShopImage;
+        $images = [];
+        foreach ($imageModel->selectByShop($shopId) as $index => $image) {
+            $images[$index + 1] = $image['image_url'];
+        }
+        return $images;
+    }
+
+    // Vraie image de 2 Mo max
+    private function imageExtension($file) {
+        if ($file['error'] !== UPLOAD_ERR_OK || $file['size'] == 0 || $file['size'] > 2 * 1024 * 1024) {
+            return false;
+        }
+
+        $types = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
+        $info = getimagesize($file['tmp_name']);
+        return $types[$info['mime'] ?? ''] ?? false;
+    }
+
+    // Chemin de l'image
+    private function imageUrl($i, $data, $saved) {
+        $file = $_FILES["image$i"] ?? null;
+
+        // Nouveau fichier
+        if ($file && $file['error'] === UPLOAD_ERR_OK) {
+            $name = uniqid('shop_') . '.' . $this->imageExtension($file);
+            move_uploaded_file($file['tmp_name'], 'public/uploads/' . $name);
+            return ASSET . '/uploads/' . $name;
+        }
+
+        // Image déjà enregistrée
+        if (!empty($data["image{$i}_keep"]) && !empty($saved[$i])) {
+            return $saved[$i];
+        }
+
+        return null;
     }
 
     // Affiche le formulaire

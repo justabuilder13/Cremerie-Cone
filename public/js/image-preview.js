@@ -1,36 +1,48 @@
-// Aperçu de l'image quand on entre une URL
-const urlInputs = document.querySelectorAll('.shop-images input[type="url"]');
+// Aperçu de l'image
+const fileInputs = document.querySelectorAll('.shop-images input[type="file"]');
+const types = ["image/jpeg", "image/png", "image/webp"];
+const maxSize = 2 * 1024 * 1024; // 2 Mo
 
-for (const input of urlInputs) {
+for (const input of fileInputs) {
   const preview = document.querySelector(`[data-preview-for="${input.id}"]`);
   const error = document.querySelector(`#${input.id}-load-error`);
+  const keep = input.form.querySelector(`[name="${input.id}_keep"]`);
+  const saved = preview.getAttribute("src");
 
-  function showPreview() {
-    preview.hidden = true;
+  input.addEventListener("change", () => {
+    const file = input.files[0];
     error.hidden = true;
 
-    if (input.value.trim() === "") {
+    // Mauvais type ou trop gros
+    if (file && (!types.includes(file.type) || file.size > maxSize)) {
+      error.textContent = "Choisissez une image JPG, PNG ou WebP de 2 Mo maximum.";
+      error.hidden = false;
+      input.value = "";
+    }
+
+    if (input.files[0]) {
+      // Nouveau fichier
+      preview.src = URL.createObjectURL(input.files[0]);
+      preview.hidden = false;
+    } else if (keep && keep.value === "1") {
+      // Image déjà enregistrée
+      preview.src = saved;
+      preview.hidden = false;
+    } else {
+      // Aucune image
       preview.removeAttribute("src");
-      return;
+      preview.hidden = true;
     }
-
-    preview.src = input.value.trim();
-  }
-
-  // L'image a chargé : on l'affiche
-  preview.addEventListener("load", () => {
-    preview.hidden = false;
   });
 
-  // L'image n'a pas chargé : on affiche une erreur
+  // Pas une vraie image
   preview.addEventListener("error", () => {
-    if (input.value.trim() === "") {
-      return;
+    if (input.files[0]) {
+      error.textContent = "Choisissez une image JPG, PNG ou WebP de 2 Mo maximum.";
+      error.hidden = false;
+      input.value = "";
+      preview.removeAttribute("src");
+      preview.hidden = true;
     }
-    error.textContent = "Cette adresse ne contient pas une image valide.";
-    error.hidden = false;
   });
-
-  input.addEventListener("change", showPreview);
-  showPreview();
 }

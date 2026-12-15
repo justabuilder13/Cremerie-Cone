@@ -14,7 +14,23 @@ class User extends CRUD {
         return password_hash($password, PASSWORD_BCRYPT, ['cost' => 10]);
     }
 
-    // Vérifie le courriel et le mot de passe, puis ouvre la session
+    // Mon profil
+    public function selectProfile($id) {
+        $sql = "SELECT u.id, u.first_name, u.last_name, u.email,
+                       p.phone, p.address, p.birth_date, p.postal_code, p.city_id,
+                       c.name AS city_name, c.province_id, pr.name AS province_name
+                FROM users u
+                LEFT JOIN customer_profiles p ON p.user_id = u.id
+                LEFT JOIN cities c ON c.id = p.city_id
+                LEFT JOIN provinces pr ON pr.id = c.province_id
+                WHERE u.id = :id";
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':id', $id);
+        $stmt->execute();
+        return $stmt->fetch();
+    }
+
+    // Vérifie le courriel et le mot de passe
     public function checkUser($email, $password) {
         $user = $this->unique('email', $email);
 

@@ -1,5 +1,7 @@
 # Cône (équipe Fraise)
 
+Un site pour trouver des crèmeries, les mettre en favoris et laisser des avis.
+
 ## Membres
 
 - Jacob Giasson
@@ -20,9 +22,9 @@ docker compose run --rm web composer install
 docker compose up
 ```
 
-Le site est sur http://localhost:8080. La base de données se crée et se remplit toute seule au premier démarrage (attendre environ 30 secondes).
+Le site est sur http://localhost:8080 (attendre environ 30 secondes la première fois).
 
-Pour réinitialiser la base de données:
+Pour réinitialiser la base de données :
 
 ```sh
 docker compose down -v
@@ -31,7 +33,7 @@ docker compose up
 
 ## Comptes de démonstration
 
-Tous les comptes utilisent le mot de passe `demo1234`
+Mot de passe : `demo1234`
 
 | Nom               | Courriel              | Rôle   |
 | ----------------- | --------------------- | ------ |
@@ -39,3 +41,11 @@ Tous les comptes utilisent le mot de passe `demo1234`
 | Alex Nguyen       | `alex@example.com`    | Client |
 | Justin Lachapelle | `justin@exemple.com`  | Admin  |
 | Jacob Giasson     | `jacob@exemple.com`   | Admin  |
+
+## Mettre en ligne
+
+Créer le dossier `public/uploads` sur le serveur, avec la permission d'écriture (755). Les photos des crèmeries y sont enregistrées.
+
+## Documentation
+
+Voir le dossier `docs` : API, guide, tests, sécurité, bilan et démo.

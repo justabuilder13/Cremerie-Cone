@@ -59,7 +59,9 @@
                     <option value="name" {% if (filters.sort ?? 'name') == 'name' %}selected{% endif %}>Nom : A à Z</option>
                     <option value="rating" {% if (filters.sort ?? '') == 'rating' %}selected{% endif %}>Mieux notées</option>
                     <option value="newest" {% if (filters.sort ?? '') == 'newest' %}selected{% endif %}>Plus récentes</option>
+                    <option value="proximity" {% if (filters.sort ?? '') == 'proximity' %}selected{% endif %}>Plus proches</option>
                 </select>
+                <p id="sort-error" class="form-error" role="alert" hidden></p>
             </div>
             <a class="shop-search__reset" href="{{ base }}/">Effacer les filtres</a>
         </div>

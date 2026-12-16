@@ -2,6 +2,10 @@ const form = document.querySelector("form[role='search']");
 const results = document.querySelector("#results");
 const province = document.querySelector("#province");
 const city = document.querySelector("#city");
+const sortError = document.querySelector("#sort-error");
+
+// Position du visiteur, demandée une seule fois
+let position = null;
 
 // Toutes les villes, gardées en mémoire
 const allCities = city !== null ? [...city.options].slice(1) : [];
@@ -31,6 +35,22 @@ if (form !== null && results !== null) {
 // Charge les crèmeries filtrées
 async function updateShops(addToHistory) {
     const params = new URLSearchParams(new FormData(form));
+    sortError.hidden = true;
+
+    // Tri par proximité
+    if (params.get("sort") === "proximity") {
+        try {
+            const coords = await getPosition();
+            params.set("latitude", coords.latitude);
+            params.set("longitude", coords.longitude);
+        } catch (error) {
+            // Refusé, on revient au tri par nom
+            sortError.textContent = "Impossible d’obtenir votre position. Les crèmeries sont triées par nom.";
+            sortError.hidden = false;
+            form.querySelector("#sort").value = "name";
+            params.set("sort", "name");
+        }
+    }
 
     try {
         const response = await fetch(`/api/stores?${params}`);
@@ -46,6 +66,28 @@ async function updateShops(addToHistory) {
     } catch (error) {
         results.innerHTML = `<div class="shop-empty"><h2>Oups!</h2><p>Impossible de charger les crèmeries pour le moment. Réessayez dans quelques instants.</p></div>`;
     }
+}
+
+// Demande la position au navigateur
+function getPosition() {
+    return new Promise((resolve, reject) => {
+        if (position !== null) {
+            resolve(position);
+            return;
+        }
+        if (!("geolocation" in navigator)) {
+            reject(new Error("Géolocalisation non disponible"));
+            return;
+        }
+        navigator.geolocation.getCurrentPosition(
+            (result) => {
+                position = result.coords;
+                resolve(position);
+            },
+            (error) => reject(error),
+            { timeout: 10000 }
+        );
+    });
 }
 
 // Remet les filtres de l'URL dans le formulaire
@@ -122,7 +164,14 @@ function shopToHTML(shop) {
 
     html += `<div class="shop-card__address"><address>`;
     html += `${escapeHTML(shop.address)}<br>${escapeHTML(shop.city_name)}, ${escapeHTML(shop.province_name)}`;
-    html += `</address></div>`;
+    html += `</address>`;
+
+    // Distance (tri par proximité)
+    if (shop.distance !== undefined) {
+        const distance = Number(shop.distance).toFixed(1).replace(".", ",");
+        html += `<p>À ${distance} km</p>`;
+    }
+    html += `</div>`;
 
     if (shop.description) {
         html += `<p class="shop-card__description">${escapeHTML(shop.description)}</p>`;

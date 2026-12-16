@@ -40,6 +40,9 @@
                                 {{ shop.address }}<br>
                                 {{ shop.city_name }}, {{ shop.province_name }}
                             </address>
+                            {% if shop.distance is defined %}
+                                <p>À {{ shop.distance|number_format(1, ',', ' ') }} km</p>
+                            {% endif %}
                         </div>
 
                         {% if shop.description %}

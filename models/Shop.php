@@ -9,13 +9,15 @@ class Shop extends CRUD {
     protected $primaryKey = 'id';
     protected $fillable = ['owner_id', 'city_id', 'name', 'description', 'address'];
 
-    // Liste des crèmeries avec filtres (nom, province, ville, catégories) et tri (nom, note, plus récent)
+    // Liste des crèmeries avec filtres (nom, province, ville, catégories) et tri (nom, note, plus récent, proximité)
     public function search($filters = []) {
         $sql = "SELECT s.id, s.name, s.description, s.address,
                        c.name AS city_name,
                        p.name AS province_name,
                        i.image_url,
                        i.caption AS image_caption,
+                       COALESCE(s.latitude, c.latitude) AS latitude,
+                       COALESCE(s.longitude, c.longitude) AS longitude,
                        (SELECT AVG(r.rating) FROM reviews r WHERE r.shop_id = s.id) AS average_rating,
                        (SELECT GROUP_CONCAT(cat.name ORDER BY cat.name SEPARATOR ', ')
                           FROM shop_categories sc
@@ -82,7 +84,26 @@ class Shop extends CRUD {
             $stmt->bindValue($key, $value);
         }
         $stmt->execute();
-        return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+        $shops = $stmt->fetchAll(\PDO::FETCH_ASSOC);
+
+        // Proximité
+        if ($sort == 'proximity') {
+            foreach ($shops as $index => $shop) {
+                $shops[$index]['distance'] = self::distance($filters['latitude'], $filters['longitude'], $shop['latitude'], $shop['longitude']);
+            }
+            usort($shops, fn($a, $b) => $a['distance'] <=> $b['distance']);
+        }
+
+        return $shops;
+    }
+
+    // Distance en km entre deux points (formule de Haversine)
+    static public function distance($lat1, $lon1, $lat2, $lon2) {
+        $earthRadius = 6371;
+        $dLat = deg2rad($lat2 - $lat1);
+        $dLon = deg2rad($lon2 - $lon1);
+        $a = sin($dLat / 2) ** 2 + cos(deg2rad($lat1)) * cos(deg2rad($lat2)) * sin($dLon / 2) ** 2;
+        return $earthRadius * 2 * atan2(sqrt($a), sqrt(1 - $a));
     }
 
     // Filtres valides de l'URL
@@ -105,8 +126,21 @@ class Shop extends CRUD {
                 }
             }
         }
-        if (isset($get['sort']) && in_array($get['sort'], ['name', 'rating', 'newest'])) {
+        if (isset($get['sort']) && in_array($get['sort'], ['name', 'rating', 'newest', 'proximity'])) {
             $filters['sort'] = $get['sort'];
+        }
+
+        // Position du visiteur
+        $latitude = filter_var($get['latitude'] ?? '', FILTER_VALIDATE_FLOAT);
+        $longitude = filter_var($get['longitude'] ?? '', FILTER_VALIDATE_FLOAT);
+        if ($latitude !== false && $longitude !== false && abs($latitude) <= 90 && abs($longitude) <= 180) {
+            $filters['latitude'] = $latitude;
+            $filters['longitude'] = $longitude;
+        }
+
+        // Pas de position, on trie par nom
+        if (($filters['sort'] ?? '') == 'proximity' && !isset($filters['latitude'])) {
+            unset($filters['sort']);
         }
 
         return $filters;
